@@ -18,7 +18,7 @@
     matchCity: null,
     selected: new Set(),
     catalog: null,
-    zoneMinimum: { A: 100, B: 145 },
+    zoneMinimum: { A: 170, B: 215 },
     cities: [],
     zoneLabels: {
       A: 'Zone A (within ~20 miles)',
@@ -46,8 +46,8 @@
               '<input id="quote-zip" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" maxlength="5" placeholder="e.g. 48327" ' +
                 'aria-label="Zip code" class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-red-600 text-base font-semibold" />' +
               '<div class="grid grid-cols-2 gap-2 sm:w-64" role="group" aria-label="Choose service zone">' +
-                '<button type="button" data-zone="A" class="quote-zone-btn px-3 py-3 rounded-xl border-2 font-bold text-sm transition">Zone A<span class="block text-[11px] font-semibold opacity-80">' + money(state.zoneMinimum.A) + ' first hour</span></button>' +
-                '<button type="button" data-zone="B" class="quote-zone-btn px-3 py-3 rounded-xl border-2 font-bold text-sm transition">Zone B<span class="block text-[11px] font-semibold opacity-80">' + money(state.zoneMinimum.B) + ' first hour</span></button>' +
+                '<button type="button" data-zone="A" class="quote-zone-btn px-3 py-3 rounded-xl border-2 font-bold text-sm transition">Zone A<span class="block text-[11px] font-semibold opacity-80">' + money(state.zoneMinimum.A) + ' 2-hour min</span></button>' +
+                '<button type="button" data-zone="B" class="quote-zone-btn px-3 py-3 rounded-xl border-2 font-bold text-sm transition">Zone B<span class="block text-[11px] font-semibold opacity-80">' + money(state.zoneMinimum.B) + ' 2-hour min</span></button>' +
               '</div>' +
             '</div>' +
             '<p id="quote-zone-msg" class="mt-3 text-sm font-semibold hidden" role="status" aria-live="polite"></p>' +
@@ -175,7 +175,7 @@
         '</li>'
       ).join('') +
       (sum < minimum
-        ? '<li class="flex items-center justify-between gap-3 text-slate-400 text-xs pt-1"><span>Zone minimum applied</span><span>' + money(minimum) + '</span></li>'
+        ? '<li class="flex items-center justify-between gap-3 text-slate-400 text-xs pt-1"><span>2-hour minimum applied</span><span>' + money(minimum) + '</span></li>'
         : '');
       clearBtn.classList.remove('hidden');
     }

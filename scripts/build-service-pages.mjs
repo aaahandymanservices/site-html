@@ -60,13 +60,13 @@ function serviceFaq(service) {
     },
     {
       q: `How much does ${service.name.toLowerCase().replace(/ services$/, '')} cost?`,
-      a: `Pricing starts with a minimum service call: $100 in Zone A (within about 20 miles of our Waterford base) or $145 in Zone B (extended county, 20+ miles). That covers travel, diagnostics, and up to the first hour of labor. Continuous labor after the first hour is billed at a flat $70 per hour in quarter-hour increments, and materials are billed separately.`
+      a: `Pricing starts with a 2-hour minimum service call: $170 in Zone A (within about 20 miles of our Waterford base) or $215 in Zone B (extended county, 20+ miles). That covers travel, diagnostics, and the first two hours of labor. Continuous labor after the first two hours is billed at a flat $70 per hour in quarter-hour increments, and materials are billed separately.`
     }
   ];
   if (service.faq) faqs.push({ q: service.faq.q, a: service.faq.a });
   faqs.push({
     q: `Do you offer emergency service for urgent issues?`,
-    a: `Yes. After-hours emergency service is available 7 days a week for urgent repairs that affect home safety or security, such as leaks or door and window problems ($155 first hour / $100 per hour after). Call ${PHONE_DISPLAY} for priority response.`
+    a: `Yes. After-hours emergency service is available 7 days a week for urgent repairs that affect home safety or security, such as leaks or door and window problems ($255 2-hour minimum / $100 per hour after). Call ${PHONE_DISPLAY} for priority response.`
   });
   return faqs;
 }
@@ -303,7 +303,7 @@ function powerWashingCostGuide() {
                     </div>
                     <div class="mt-5 flex items-start gap-3 bg-blue-50 border border-blue-200 rounded-2xl p-4">
                         <i class="fas fa-calculator text-blue-600 mt-1" aria-hidden="true"></i>
-                        <p class="text-sm text-gray-700"><strong>Example:</strong> Washing the vinyl siding on a 1,500 sq. ft. home runs roughly <strong>$150 to $750</strong> by the square foot, and many companies set a job minimum of around $150. Rather than a rigid per-foot measure, AAA Handyman uses a simple hybrid: a flat service-call minimum that covers the first hour, then continuous labor billed by the quarter-hour.</p>
+                        <p class="text-sm text-gray-700"><strong>Example:</strong> Washing the vinyl siding on a 1,500 sq. ft. home runs roughly <strong>$150 to $750</strong> by the square foot, and many companies set a job minimum of around $150. Rather than a rigid per-foot measure, AAA Handyman uses a simple hybrid: a flat 2-hour service-call minimum that covers the first two hours, then continuous labor billed by the quarter-hour.</p>
                     </div>
                 </div>
 
@@ -327,7 +327,7 @@ function powerWashingCostGuide() {
                             <p class="text-sm text-gray-600">Moving heavy patio furniture or wrapping delicate landscaping, lighting, and outlets in protective plastic adds prep labor to the final cost.</p>
                         </div>
                     </div>
-                    <p class="mt-5 text-sm text-gray-500 text-center max-w-3xl mx-auto"><i class="fas fa-circle-info text-red-600 mr-1" aria-hidden="true"></i> AAA Handyman keeps it simple: a <strong>$100 (Zone A) / $145 (Zone B)</strong> minimum covers travel and the first hour, then continuous washing is billed at a flat <strong>$70/hour</strong> in quarter-hour increments. You will always know the price before we start.</p>
+                    <p class="mt-5 text-sm text-gray-500 text-center max-w-3xl mx-auto"><i class="fas fa-circle-info text-red-600 mr-1" aria-hidden="true"></i> AAA Handyman keeps it simple: a <strong>$170 (Zone A) / $215 (Zone B)</strong> 2-hour minimum covers travel and the first two hours, then continuous washing is billed at a flat <strong>$70/hour</strong> in quarter-hour increments. You will always know the price before we start.</p>
                 </div>
             </div>
 `;
@@ -470,7 +470,7 @@ ${service.intro.map((p) => `                    <p>${esc(p)}</p>`).join('\n')}
                         </div>
                     </div>
                     <ul class="space-y-3 text-sm text-gray-700">
-                        <li class="flex items-start gap-2"><i class="fas fa-location-dot text-red-600 mt-1" aria-hidden="true"></i><span><strong>$100 minimum</strong> in Zone A (within ~20 miles) &middot; <strong>$145</strong> in Zone B (extended county).</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-location-dot text-red-600 mt-1" aria-hidden="true"></i><span><strong>$170 2-hour minimum</strong> in Zone A (within ~20 miles) &middot; <strong>$215</strong> in Zone B (extended county).</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-clock text-red-600 mt-1" aria-hidden="true"></i><span>Then a flat <strong>$70/hour</strong> in quarter-hour increments.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-box-open text-red-600 mt-1" aria-hidden="true"></i><span>Labor only &mdash; <strong>hardware and materials are not included</strong> and are billed separately, unless you supply them yourself.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-shield-halved text-red-600 mt-1" aria-hidden="true"></i><span>Every job backed by our <a href="/guarantee" class="text-red-600 font-semibold underline underline-offset-2">1-Year Workmanship Guarantee</a>.</span></li>
