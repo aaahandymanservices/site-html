@@ -22,8 +22,8 @@
    * not check the two against each other.
    */
   var ZONES = {
-    A: { label: "Zone A", rate: "$100", blurb: "Includes travel + 1 hour labor" },
-    B: { label: "Zone B", rate: "$145", blurb: "Includes extended travel + 1 hour labor" }
+    A: { label: "Zone A", rate: "$170", blurb: "2-hour minimum: includes travel + 2 hours labor" },
+    B: { label: "Zone B", rate: "$215", blurb: "2-hour minimum: includes extended travel + 2 hours labor" }
   };
 
   var CITIES = [
