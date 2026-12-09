@@ -60,13 +60,13 @@ function serviceFaq(service) {
     },
     {
       q: `How much does ${service.name.toLowerCase().replace(/ services$/, '')} cost?`,
-      a: `Pricing starts with a 2-hour minimum service call: $170 in Zone A (within about 20 miles of our Waterford base) or $215 in Zone B (extended county, 20+ miles). That covers travel, diagnostics, and the first two hours of labor. Continuous labor after the first two hours is billed at a flat $70 per hour in quarter-hour increments, and materials are billed separately.`
+      a: `Pricing starts with a 2-hour minimum service call: $170 in Zone A (within about 20 miles of our Waterford base) or $215 in Zone B (extended county, 20+ miles). That covers travel, diagnostics, and the first two hours of labor. Our labor rate is $100 for the first hour and $70 for each hour after; time beyond the 2-hour minimum is billed at $70 per hour in quarter-hour increments, and materials are billed separately.`
     }
   ];
   if (service.faq) faqs.push({ q: service.faq.q, a: service.faq.a });
   faqs.push({
     q: `Do you offer emergency service for urgent issues?`,
-    a: `Yes. After-hours emergency service is available 7 days a week for urgent repairs that affect home safety or security, such as leaks or door and window problems ($255 2-hour minimum / $100 per hour after). Call ${PHONE_DISPLAY} for priority response.`
+    a: `Yes. After-hours emergency service is available 7 days a week for urgent repairs that affect home safety or security, such as leaks or door and window problems ($155 first hour / $100 each hour after, 2-hour minimum). Call ${PHONE_DISPLAY} for priority response.`
   });
   return faqs;
 }
@@ -471,7 +471,7 @@ ${service.intro.map((p) => `                    <p>${esc(p)}</p>`).join('\n')}
                     </div>
                     <ul class="space-y-3 text-sm text-gray-700">
                         <li class="flex items-start gap-2"><i class="fas fa-location-dot text-red-600 mt-1" aria-hidden="true"></i><span><strong>$170 2-hour minimum</strong> in Zone A (within ~20 miles) &middot; <strong>$215</strong> in Zone B (extended county).</span></li>
-                        <li class="flex items-start gap-2"><i class="fas fa-clock text-red-600 mt-1" aria-hidden="true"></i><span>Then a flat <strong>$70/hour</strong> in quarter-hour increments.</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-clock text-red-600 mt-1" aria-hidden="true"></i><span><strong>$100 first hour</strong>, then <strong>$70 each hour after</strong> (quarter-hour increments past the minimum).</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-box-open text-red-600 mt-1" aria-hidden="true"></i><span>Labor only &mdash; <strong>hardware and materials are not included</strong> and are billed separately, unless you supply them yourself.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-shield-halved text-red-600 mt-1" aria-hidden="true"></i><span>Every job backed by our <a href="/guarantee" class="text-red-600 font-semibold underline underline-offset-2">1-Year Workmanship Guarantee</a>.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-map text-red-600 mt-1" aria-hidden="true"></i><span>Available across <a href="/service-areas" class="text-red-600 font-semibold underline underline-offset-2">Oakland County</a>.</span></li>

@@ -206,11 +206,11 @@ function cityFaq(city) {
     },
     {
       q: `How much does a handyman cost in ${city.name}?`,
-      a: `${city.name} falls in our ${zone.label}, so it carries a ${zone.rate} 2-hour minimum service call that covers travel, diagnostics, and the first two hours of labor. Continuous labor after the first two hours is billed at a flat $70 per hour in quarter-hour increments. Materials are billed separately.`
+      a: `${city.name} falls in our ${zone.label}, so it carries a ${zone.rate} 2-hour minimum service call that covers travel, diagnostics, and the first two hours of labor. Our labor rate is $100 for the first hour and $70 for each hour after; time beyond the 2-hour minimum is billed at $70 per hour in quarter-hour increments. Materials are billed separately.`
     },
     {
       q: `Do you offer emergency handyman service near ${city.name}?`,
-      a: `Yes. After-hours emergency service is available 7 days a week for urgent repairs such as leaks or door and window problems that affect home safety or security ($255 2-hour minimum / $100 per hour after). Call ${PHONE_DISPLAY} for priority response.`
+      a: `Yes. After-hours emergency service is available 7 days a week for urgent repairs such as leaks or door and window problems that affect home safety or security ($155 first hour / $100 each hour after, 2-hour minimum). Call ${PHONE_DISPLAY} for priority response.`
     }
   ];
   return localQ ? [base[0], localQ, base[1], base[2]] : base;
@@ -290,7 +290,7 @@ function page(city) {
   const url = `${SITE}/handyman/${city.slug}`;
   const title = `Handyman in ${city.name}, MI | AAA Handyman Services LLC`;
   const hint = city.metaHint ? ` ${city.metaHint}` : '';
-  const desc = `Local handyman for ${city.name}, MI homes &mdash;${hint} $170 2-hour minimum, $70/hr after. Call ${PHONE_DISPLAY}.`;
+  const desc = `Local handyman for ${city.name}, MI homes &mdash;${hint} $100 first hour, $70/hr after, 2-hour minimum ($170). Call ${PHONE_DISPLAY}.`;
   const faqs = cityFaq(city);
   const housing = city.housing || '';
   const landmark = city.landmark || '';
@@ -423,7 +423,7 @@ ${landmark ? `                    <p class="text-gray-700"><i class="fas fa-map-
                     </div>
                     <ul class="space-y-3 text-sm text-gray-700">
                         <li class="flex items-start gap-2"><i class="fas fa-tag text-red-600 mt-1" aria-hidden="true"></i><span><strong>${esc(zone.rate)} 2-hour minimum service call</strong> &mdash; covers travel, diagnostics, and the first two hours of labor.</span></li>
-                        <li class="flex items-start gap-2"><i class="fas fa-clock text-red-600 mt-1" aria-hidden="true"></i><span>Then a flat <strong>$70/hour</strong> in quarter-hour increments.</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-clock text-red-600 mt-1" aria-hidden="true"></i><span><strong>$100 first hour</strong>, then <strong>$70 each hour after</strong> (quarter-hour increments past the minimum).</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-box-open text-red-600 mt-1" aria-hidden="true"></i><span>Labor only &mdash; <strong>hardware and materials are not included</strong> and are billed separately, unless you supply them yourself.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-map-pin text-red-600 mt-1" aria-hidden="true"></i><span>ZIP codes served: ${esc(city.zips.join(', '))}.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-shield-halved text-red-600 mt-1" aria-hidden="true"></i><span>Every job backed by our <a href="/guarantee" class="text-red-600 font-semibold underline underline-offset-2">1-Year Workmanship Guarantee</a>.</span></li>
