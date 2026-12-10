@@ -57,10 +57,6 @@
           text: "A focused $100 audit checking drainage, gutter alignment, exterior caulk seals, and sump pump functionality.",
           link: "/rates#audits"
       },
-      "Whole-Home Assessment": {
-          text: "Get all three specialized audits (Safety, Energy, Storm-Prep) in a single visit with a unified punch list. Save $84!",
-          link: "/rates#audits"
-      },
       "Seasonal Prep Package": {
           text: "A comprehensive seasonal package covering gutter clean-out, draft-stopping weatherstripping, window sash checks, and deck inspection. $311 in Zone A (about 4½ labor hours, save $34).",
           link: "/services#bundles"
