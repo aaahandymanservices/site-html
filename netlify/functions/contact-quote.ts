@@ -8,7 +8,7 @@ import { WRONG_METHOD_MESSAGE } from "../lib/messages.js";
 import { SPAM_REJECTED_MESSAGE, isSpamSubmission, spamFieldsFromForm } from "../lib/spam-guard.js";
 
 /*
- * Receives the /contact "Request a free quote" form. The form posts as
+ * Receives the /contact "Request an estimate" form. The form posts as
  * multipart/form-data so it can carry up to five repair photos alongside the
  * text fields. Each photo is validated, stored in Netlify Blobs under a unique
  * key, and the keys are written to the new contact_requests row so the owner

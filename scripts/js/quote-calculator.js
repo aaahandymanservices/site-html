@@ -82,7 +82,7 @@
                 '<i class="fas fa-phone" aria-hidden="true"></i> Call (248) 385-3432</a>' +
             '</div>' +
           '</div>' +
-          '<p class="text-xs text-gray-500 leading-relaxed mt-4">Estimates use our standard flat-rate menu and are not a binding estimate. Booking several tasks in one visit usually costs <strong>less</strong> than the total shown, because you only pay one trip charge. Labor only &mdash; materials billed separately. Your final price is always confirmed free, upfront.</p>' +
+          '<p class="text-xs text-gray-500 leading-relaxed mt-4">Estimates use our standard flat-rate menu and are not a binding estimate. Booking several tasks in one visit usually costs <strong>less</strong> than the total shown, because you only pay one trip charge. Labor only &mdash; materials billed separately. Your final price is always confirmed upfront.</p>' +
         '</div>' +
       '</div>';
   };
@@ -286,6 +286,6 @@
     .catch(() => {
       root.innerHTML = '<div class="bg-red-50 border border-red-200 text-red-800 rounded-2xl p-6 text-center text-sm font-semibold">' +
         'Our instant calculator isn\'t loading right now. <a href="/book" class="underline font-bold">Book online</a> or call ' +
-        '<a href="tel:+12483853432" class="underline font-bold">(248) 385-3432</a> for a fast, free quote.</div>';
+        '<a href="tel:+12483853432" class="underline font-bold">(248) 385-3432</a> for a fast quote.</div>';
     });
 })();

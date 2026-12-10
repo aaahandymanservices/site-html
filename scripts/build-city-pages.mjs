@@ -390,7 +390,7 @@ ${getUnifiedNav('service-areas')}
             </p>
             <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a href="/book?service=General+Estimate&amp;city=${enc(city.name)}" class="btn-craftsman text-base px-6 py-3.5 rounded-xl shadow-lg">
-                    <i class="fas fa-calendar-check" aria-hidden="true"></i> Book Online / Get a Free Estimate
+                    <i class="fas fa-calendar-check" aria-hidden="true"></i> Book Online / Request an Estimate
                 </a>
                 <a href="tel:${PHONE_TEL}" class="aaa-btn bg-slate-900/90 hover:bg-slate-900 text-white font-bold text-base px-6 py-3.5 rounded-xl border border-red-500/40 hover:border-red-500 shadow-lg transition flex items-center justify-center gap-2">
                     <i class="fas fa-phone text-emerald-400" aria-hidden="true"></i> Call Now! ${PHONE_DISPLAY}
@@ -489,7 +489,7 @@ ${faqs.map((f) => `                    <article class="bg-white border border-sl
             <!-- CTA band -->
             <div class="max-w-5xl mx-auto mt-14 sm:mt-20 text-center bg-blue-900 text-white py-12 px-8 sm:py-16 sm:px-16 rounded-3xl">
                 <p class="text-xl sm:text-2xl md:text-3xl font-medium">Need a handyman in ${esc(city.name)}?</p>
-                <p class="mt-4 text-base sm:text-lg opacity-90">Call for availability and same-week scheduling, or request a free estimate online. No job too small.</p>
+                <p class="mt-4 text-base sm:text-lg opacity-90">Call for availability and same-week scheduling, or request an estimate online. No job too small.</p>
                 <div class="mt-8 flex flex-wrap justify-center gap-4">
                     <a href="tel:${PHONE_TEL}" class="aaa-btn inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-xl transition shadow-lg hover:shadow-green-600/30">
                         <i class="fas fa-phone" aria-hidden="true"></i> ${PHONE_DISPLAY}
