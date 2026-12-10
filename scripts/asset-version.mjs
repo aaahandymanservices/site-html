@@ -239,8 +239,14 @@
  * pathname and the preload links changed filenames, so this bump and the
  * matching CACHE_VERSION move in public/sw.js refetch both for returning
  * visitors.
+ *
+ * 20261210a — the Whole-Home Assessment (3-audit bundle) came off the rates
+ * page, the contact form, the terms page and contact-page.js's info boxes.
+ * Page markup and contact-page.js changed behind unchanged pathnames, so this
+ * bump and the matching CACHE_VERSION move in public/sw.js refetch them for
+ * returning visitors.
  */
-export const ASSET_VERSION = '20261111a';
+export const ASSET_VERSION = '20261210a';
 
 /*
  * The icon stylesheet is generated from the glyphs the pages actually use

@@ -453,7 +453,7 @@
 // hero headline once instead of repainting it when the fonts land. The font
 // paths in PRECACHE_URLS and the stylesheet changed, so this bump evicts the
 // old fonts and stylesheet from every client's cache.
-const CACHE_VERSION = 'v85';
+const CACHE_VERSION = 'v86';
 const SHELL_CACHE = `aaa-shell-${CACHE_VERSION}`;
 const ASSET_CACHE = `aaa-assets-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
