@@ -133,9 +133,11 @@ function aaaTrapDialogFocus(modal) {
               title: 'Gutter Cleaning & Repairs',
               category: 'Exterior Maintenance',
               price: '$170',
+              priceNote: 'up to 100 linear ft. of standard gutter (labor only, materials not included)',
               icon: 'fa-droplet',
-              description: 'Full clearing of leaves and roof debris, downspout flushing, bracket re-securing, and gutter guard installation.',
+              description: 'Full clearing of leaves and roof debris, downspout flushing, bracket re-securing, and gutter guard installation for up to 100 linear feet of standard gutter.',
               bullets: [
+                  'Covers up to 100 linear feet of standard gutter (additional footage quoted upfront)',
                   'Full gutter & downspout clearing',
                   'Water flow testing & blockage removal',
                   'Loose spike & bracket re-securing',
@@ -171,7 +173,7 @@ function aaaTrapDialogFocus(modal) {
 
           document.getElementById('quick-view-title').textContent = data.title;
           document.getElementById('quick-view-category').textContent = data.category;
-          document.getElementById('quick-view-price').innerHTML = `Starting at <strong class="text-white text-base font-extrabold">${data.price}</strong> (Zone A) &middot; labor only, materials not included`;
+          document.getElementById('quick-view-price').innerHTML = `Starting at <strong class="text-white text-base font-extrabold">${data.price}</strong> (Zone A) &middot; ${data.priceNote || 'labor only, materials not included'}`;
           document.getElementById('quick-view-description').textContent = data.description;
           document.getElementById('quick-view-icon').className = `fas ${data.icon}`;
           document.getElementById('quick-view-page-link').href = data.link;
