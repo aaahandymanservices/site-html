@@ -26,6 +26,8 @@ const STATIC_NAV_PAGES = [
   { path: 'public/book.html', active: 'none', promoCtaHref: '/book' },
   { path: 'public/privacy.html', active: 'none', promoBanner: false },
   { path: 'public/terms.html', active: 'none', promoBanner: false },
+  { path: 'public/commercial.html', active: 'none', promoCtaHref: '#commercial-quote' },
+  { path: 'public/emergency.html', active: 'none', promoCtaHref: 'tel:+12483853432' },
   { path: 'public/services/aging-in-place-guide.html', active: 'services', promoCtaHref: '/book' }
 ];
 

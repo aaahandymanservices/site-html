@@ -236,6 +236,29 @@ function jsonLd(city) {
       'https://maps.app.goo.gl/uqK9xsJj4UX5tW4W7',
       'https://www.yelp.com/biz/aaa-handyman-services-waterford-township'
     ],
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '85',
+      bestRating: '5',
+      worstRating: '1'
+    },
+    paymentAccepted: 'Cash, Credit Card, Check, Debit Card',
+    currenciesAccepted: 'USD',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '18:00'
+      },
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Saturday'],
+        opens: '10:00',
+        closes: '17:00'
+      }
+    ],
     areaServed: [
       { '@type': 'City', name: `${city.name}, MI` },
       { '@type': 'AdministrativeArea', name: 'Oakland County, MI' }
@@ -290,7 +313,7 @@ function page(city) {
   const url = `${SITE}/handyman/${city.slug}`;
   const title = `Handyman in ${city.name}, MI | AAA Handyman Services LLC`;
   const hint = city.metaHint ? ` ${city.metaHint}` : '';
-  const desc = `Local handyman for ${city.name}, MI homes &mdash;${hint} $170 2-hour minimum, $70/hr after. Call ${PHONE_DISPLAY}.`;
+  const desc = `Top-rated local handyman services in ${city.name}, MI.${hint} Reliable home repairs, carpentry, drywall & maintenance. ${zone.rate} 2-hr min. Call ${PHONE_DISPLAY}!`;
   const faqs = cityFaq(city);
   const housing = city.housing || '';
   const landmark = city.landmark || '';
@@ -301,9 +324,6 @@ function page(city) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Self-hosted brand fonts; @font-face lives in site-theme.css -->
-    <link rel="preload" href="/fonts/archivo-latin-2027.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/roboto-latin-2027.woff2" as="font" type="font/woff2" crossorigin>
     <style id="aaa-critical-palette">html{overflow-x:hidden}body{background:#f9fafb;color:#111827;margin:0;overflow-x:hidden}:where(.fa,.fas,.far,.fab,.fa-solid,.fa-regular,.fa-brands){display:inline-block;width:1em;line-height:1;font-style:normal;text-align:center}#site-header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:3px solid #a61f2e;box-shadow:0 6px 22px rgba(27,42,74,.08)}#seasonal-banner{background:linear-gradient(100deg,#fff8ef,#fdeedd 48%,#fff6ec);border-bottom:1px solid rgba(27,42,74,.1)}#seasonal-banner[hidden]{display:none}.ambient-glow-hero,#booking-section.ambient-glow-hero{position:relative;overflow:hidden;min-height:18rem;background-color:#1b2a4a;background-image:linear-gradient(to right,#101b31 0%,#1b2a4a 50%,#020617 100%);color:#fff}.ambient-glow-hero h1,#booking-section.ambient-glow-hero h1{color:#fff}.skip-link{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.skip-link:focus,.skip-link:focus-visible{position:fixed!important;top:.75rem!important;left:50%!important;transform:translateX(-50%)!important;z-index:200!important;width:auto!important;height:auto!important;padding:.75rem 1.5rem!important;background:#a61f2e!important;color:#fff!important;font-weight:700!important;border-radius:.75rem!important;clip:auto!important;white-space:normal!important}</style>
 
     <title>${esc(title)}</title>

@@ -25,7 +25,8 @@ const staticPages = [
   { path: 'ai-estimate', priority: '0.8', changefreq: 'monthly' },
   { path: 'customer-care', priority: '0.7', changefreq: 'monthly' },
   { path: 'pricing-policy', priority: '0.7', changefreq: 'monthly' },
-  { path: 'commercial', priority: '0.7', changefreq: 'monthly' },
+  { path: 'commercial', priority: '0.8', changefreq: 'monthly' },
+  { path: 'emergency', priority: '0.9', changefreq: 'weekly' },
   { path: 'services/aging-in-place-guide', priority: '0.8', changefreq: 'monthly' },
   { path: 'terms', priority: '0.3', changefreq: 'yearly' },
   { path: 'privacy', priority: '0.3', changefreq: 'yearly' }
