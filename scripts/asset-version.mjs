@@ -245,8 +245,15 @@
  * Page markup and contact-page.js changed behind unchanged pathnames, so this
  * bump and the matching CACHE_VERSION move in public/sw.js refetch them for
  * returning visitors.
+ *
+ * 20261210b — AI estimator repair: ai-estimate-page.js now sends the estimate
+ * id and one-time token on "Send for Confirmation" instead of re-uploading the
+ * photos for a second analysis, and keeps the submit step hidden until an
+ * estimate has loaded. The script changed behind its unchanged pathname, so
+ * this bump and the matching CACHE_VERSION move in public/sw.js refetch it for
+ * returning visitors.
  */
-export const ASSET_VERSION = '20261210a';
+export const ASSET_VERSION = '20261210b';
 
 /*
  * The icon stylesheet is generated from the glyphs the pages actually use

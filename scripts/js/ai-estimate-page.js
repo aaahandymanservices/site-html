@@ -12,13 +12,12 @@
  * Two phases over the same endpoint:
  *   1. analyze  — primary photo + optional wide/extra angles + optional
  *                 zip/city, returns the AI estimate.
- *   2. submit   — same photos re-uploaded alongside contact details, flagged
- *                 with mode=submit so the row is marked "submitted" for
- *                 dispatch and the contact fields are persisted.
- *
- * The photos are re-sent on submit because the estimate row and the dispatch
- * review both reference the blobs, and the analyze call already proved the
- * upload is valid. Keeping handles to the chosen Files makes that free.
+ *   2. submit   — contact details plus the estimate id and one-time token
+ *                 the analyze call returned, flagged with mode=submit. The
+ *                 server attaches them to the estimate row the customer was
+ *                 shown and marks it "submitted" for dispatch. Nothing is
+ *                 re-uploaded or re-analyzed, so dispatch sees exactly the
+ *                 price the customer saw.
  */
 (function () {
   // Photos are re-encoded in the browser before they are held for upload. A
@@ -114,6 +113,9 @@
   let progressTimer = null;
   let progressIndex = 0;
   let areasPromise = null;
+  // Handle on the estimate the customer is looking at, set by a successful
+  // analyze call and required by the submit step.
+  let currentEstimate = null;
 
   const showPhotoError = (msg) => {
     if (!photoError) return;
@@ -667,6 +669,8 @@
       showPhotoError('');
 
       setAnalyzing(true);
+      currentEstimate = null;
+      submitBlock.classList.add('hidden');
       resultEl.classList.remove('hidden');
       outOfScopeBanner.classList.add('hidden');
       renderLoadingSkeleton();
@@ -698,9 +702,12 @@
           outOfScopeBanner.classList.remove('hidden');
         }
 
+        currentEstimate = { id: estimate.id, token: data.submitToken || '' };
         submitBlock.dataset.photoUrl = data.photoUrl || '';
         submitSuccess.classList.add('hidden');
         submitError.classList.add('hidden');
+        submitBtn.disabled = false;
+        submitBlock.classList.remove('hidden');
       } catch (err) {
         outputEl.innerHTML =
           '<div class="rounded-2xl border border-red-400 bg-red-950 px-5 py-4 text-sm text-red-100"><i class="fas fa-circle-exclamation mr-2 text-red-300" aria-hidden="true"></i>' +
@@ -740,12 +747,8 @@
         return;
       }
 
-      if (busySlots.some(Boolean)) {
-        showSubmitError('Your photos are still uploading — please wait a moment and try again.');
-        return;
-      }
-      if (!chosenFiles[0]) {
-        showSubmitError('Please add your main repair photo above, then request a new estimate.');
+      if (!currentEstimate || !currentEstimate.id || !currentEstimate.token) {
+        showSubmitError('Please get your AI estimate above first, then send it to our dispatch team.');
         return;
       }
 
@@ -754,16 +757,13 @@
 
       try {
         const fd = new FormData();
-        fd.append('photo', chosenFiles[0]);
-        if (chosenFiles[1]) fd.append('photo2', chosenFiles[1]);
-        if (chosenFiles[2]) fd.append('photo3', chosenFiles[2]);
         fd.append('mode', 'submit');
+        fd.append('estimateId', String(currentEstimate.id));
+        fd.append('submitToken', currentEstimate.token);
         fd.append('customerName', name);
         fd.append('phone', phone);
         if (email) fd.append('email', email);
         if (address) fd.append('address', address);
-        if (zipInput.value.trim()) fd.append('zip', zipInput.value.trim());
-        if (cityInput.value.trim()) fd.append('city', cityInput.value.trim());
 
         const res = await fetch('/api/ai-estimate', { method: 'POST', body: fd });
         const data = await readJson(res);
@@ -773,7 +773,8 @@
         submitSuccess.innerHTML =
           '<i class="fas fa-circle-check mr-2" aria-hidden="true"></i> Your AI assessment is on its way to our dispatch team. We’ll call or text within one business day to lock in your arrival window. Want to talk now? Call <a href="tel:+12483853432" class="underline font-bold text-emerald-200 hover:text-white">(248) 385-3432</a>.';
         submitForm.reset();
-        submitBtn.disabled = false;
+        // The estimate is now with dispatch; a second send would be refused.
+        currentEstimate = null;
         submitBtn.removeAttribute('aria-busy');
         submitSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch (err) {

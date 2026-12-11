@@ -2,13 +2,17 @@ import type { Config } from "@netlify/functions";
 import { createPartFromBase64 } from "@google/genai";
 import { createGeminiClient } from "../lib/gemini.js";
 import { getStore } from "@netlify/blobs";
+import { and, eq } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { aiEstimates } from "../../db/schema.js";
 import { resolveServiceLocation } from "../lib/service-area.js";
 
 // Gemini model served through Netlify AI Gateway. The client is built from the
 // gateway's credentials in netlify/lib/gemini.ts, so no API key is configured.
-const MODEL = "gemini-2.5-flash";
+// The model MUST be one the gateway supports: an unsupported name (this used to
+// be "gemini-2.5-flash") is rejected with `unknown_model`, which failed every
+// single estimate with "We couldn't analyze the photo right now".
+const MODEL = "gemini-3.8-flash";
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 /*
@@ -24,12 +28,18 @@ const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
  */
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 // The estimator accepts a primary photo plus up to two optional extra angles
-// (a wide/context shot and an additional angle). Only the primary photo is
-// sent to the model; the others are stored for the human dispatch review.
+// (a wide/context shot and an additional angle). Every photo is sent to the
+// model -- the page tells customers extra angles give a better estimate -- and
+// all of them are stored for the human dispatch review.
 const MAX_PHOTOS = 3;
 const MAX_NAME_LENGTH = 120;
 const MAX_ADDRESS_LENGTH = 160;
 const MAX_CITY_LENGTH = 80;
+const PHOTO_LABELS = [
+  "Photo 1 (close-up of the damage)",
+  "Photo 2 (wide shot showing the surrounding area)",
+  "Photo 3 (an additional angle)",
+];
 
 const json = (body: unknown, init?: ResponseInit) =>
   Response.json(body, {
@@ -79,7 +89,7 @@ AAA Handyman Services LLC labor rates (use these to ground every estimate):
 - Materials are ALWAYS billed separately and never included in a labor price. Supply them yourself at no markup, or have us source them with a standard 20% supply markup. When you list materials, give a rough materials-only dollar guess separate from labor.
 
 YOUR JOB
-1. Examine the uploaded photo or video frame carefully.
+1. Examine every uploaded photo carefully. Photo 1 is a close-up of the damage; any additional photos are a wide/context shot and an extra angle of the same job — use them together to judge size and scope.
 2. Identify the specific damage or repair needed (e.g., Drywall Repair, Minor Plumbing, Carpentry, Door/Window Adjustment, Deck Maintenance, Gutter Cleaning, Caulking, Trim Work, Tile Repair).
 3. Estimate spatial measurements from what is visible (approximate hole size, square footage, pipe diameter, board length, etc.). State clearly these are visual estimates subject to an in-person check.
 4. List required materials or supplies.
@@ -103,6 +113,82 @@ OUTPUT FORMAT — respond with ONLY a single JSON object, no markdown, no prose 
   "customerNextStep": "short friendly call to action"
 }`;
 
+// Models occasionally wrap JSON in a markdown fence or add a stray sentence
+// even when asked for JSON only. Pull out the outermost object before parsing.
+const parseModelJson = (text: string): any => {
+  const cleaned = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start === -1 || end <= start) throw new Error("No JSON object in model output");
+    return JSON.parse(cleaned.slice(start, end + 1));
+  }
+};
+
+// Prices can come back as numbers or numeric strings ("$150"). Anything that
+// is not a positive amount is treated as "no price".
+const toPrice = (value: unknown): number | null => {
+  const n = typeof value === "number" ? value : Number(String(value ?? "").replace(/[^0-9.]/g, ""));
+  return Number.isFinite(n) && n > 0 ? Math.round(n) : null;
+};
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/*
+ * Second pass: the customer reviewed the estimate on the page and is sending
+ * it to dispatch with their contact details. This attaches those details to
+ * the estimate row they were shown -- it does not re-run the analysis, so the
+ * price dispatch sees is exactly the price the customer saw.
+ */
+const handleSubmit = async (fields: {
+  estimateId: string;
+  submitToken: string;
+  customerName: string;
+  email: string;
+  phone: string;
+  address: string;
+}) => {
+  const id = Number.parseInt(fields.estimateId, 10);
+  if (!Number.isInteger(id) || id <= 0 || !fields.submitToken) {
+    return errorJson("Please get your AI estimate first, then send it to our dispatch team.", 400);
+  }
+  if (!fields.customerName) return errorJson("Please enter your name.", 400);
+  if (fields.phone.replace(/\D/g, "").length < 10) {
+    return errorJson("Please enter a 10-digit phone number.", 400);
+  }
+  if (fields.email && !EMAIL_PATTERN.test(fields.email)) {
+    return errorJson("Please enter a valid email address, or leave it blank.", 400);
+  }
+
+  const [existing] = await db
+    .select({ id: aiEstimates.id, status: aiEstimates.status })
+    .from(aiEstimates)
+    .where(and(eq(aiEstimates.id, id), eq(aiEstimates.submitToken, fields.submitToken)))
+    .limit(1);
+
+  if (!existing) {
+    return errorJson("We couldn't find that estimate. Please request a new one, or call us at (248) 385-3432.", 404);
+  }
+  if (existing.status !== "pending") {
+    return errorJson("This estimate has already been sent to our dispatch team. We'll be in touch soon!", 409);
+  }
+
+  await db
+    .update(aiEstimates)
+    .set({
+      customerName: fields.customerName,
+      phone: fields.phone,
+      email: fields.email || null,
+      address: fields.address || null,
+      status: "submitted",
+    })
+    .where(eq(aiEstimates.id, id));
+
+  return json({ submitted: true, id });
+};
+
 export default async (request: Request) => {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: { allow: "POST, OPTIONS" } });
@@ -113,6 +199,18 @@ export default async (request: Request) => {
 
   try {
     const formData = await request.formData();
+    const mode = String(formData.get("mode") || "analyze").trim();
+
+    if (mode === "submit") {
+      return await handleSubmit({
+        estimateId: String(formData.get("estimateId") || "").trim(),
+        submitToken: String(formData.get("submitToken") || "").trim(),
+        customerName: String(formData.get("customerName") || "").trim().slice(0, MAX_NAME_LENGTH),
+        email: String(formData.get("email") || "").trim().toLowerCase().slice(0, 254),
+        phone: String(formData.get("phone") || "").trim().slice(0, 40),
+        address: String(formData.get("address") || "").trim().slice(0, MAX_ADDRESS_LENGTH),
+      });
+    }
 
     // Collect the primary photo plus up to two optional extra angles. The
     // form sends them as `photo`, `photo2`, `photo3`. Older callers that only
@@ -143,16 +241,10 @@ export default async (request: Request) => {
       return errorJson("Please upload a photo of the repair so we can analyze it.", 400);
     }
 
-    // Optional contact + location fields the customer may include on a first
-    // pass (analyze) or a second pass (submit). All optional; the photo is the
-    // only required input for an estimate.
-    const customerName = String(formData.get("customerName") || "").trim().slice(0, MAX_NAME_LENGTH);
-    const email = String(formData.get("email") || "").trim().toLowerCase();
-    const phone = String(formData.get("phone") || "").trim();
-    const address = String(formData.get("address") || "").trim().slice(0, MAX_ADDRESS_LENGTH);
+    // Optional location fields. Contact details are collected later, by the
+    // submit pass above; the photo is the only required input for an estimate.
     const cityFromForm = String(formData.get("city") || "").trim().slice(0, MAX_CITY_LENGTH);
     const zip = String(formData.get("zip") || "").trim();
-    const mode = String(formData.get("mode") || "analyze").trim();
 
     let location = null as null | ReturnType<typeof resolveServiceLocation>;
     if (zip) {
@@ -170,8 +262,7 @@ export default async (request: Request) => {
 
     // Store every uploaded photo in Netlify Blobs so a human tech can pull
     // them up later during the in-person follow-up, exactly like the booking
-    // photos. Only the primary photo is sent to the model for analysis; the
-    // others are reference angles for dispatch.
+    // photos. Every photo is also sent to the model for analysis.
     const photoStore = getStore("ai-estimate-photos");
     const storedKeys: string[] = [];
     const storePhoto = async (entry: { file: File; type: string }) => {
@@ -191,8 +282,19 @@ export default async (request: Request) => {
     const cleanupStoredPhotos = () =>
       Promise.all(storedKeys.map((k) => photoStore.delete(k).catch(() => undefined)));
 
-    // Send the primary photo to Gemini for visual analysis.
-    const imageBase64 = Buffer.from(await photo.file.arrayBuffer()).toString("base64");
+    // Send every photo to Gemini, each labelled with the angle it shows.
+    const parts: any[] = [];
+    for (let i = 0; i < photos.length; i++) {
+      parts.push({ text: PHOTO_LABELS[i] });
+      const base64 = Buffer.from(await photos[i].file.arrayBuffer()).toString("base64");
+      parts.push(createPartFromBase64(base64, photos[i].type));
+    }
+    const locationNote = location?.city || cityFromForm;
+    parts.push({
+      text: `Analyze ${photos.length > 1 ? "these photos" : "this photo"} and return the estimate JSON.${
+        locationNote ? ` The job is in ${locationNote}, MI.` : ""
+      }`,
+    });
     const ai = createGeminiClient();
 
     let modelText = "";
@@ -201,7 +303,7 @@ export default async (request: Request) => {
       const response = await ai.models.generateContent({
         model: MODEL,
         contents: [
-          { role: "user", parts: [createPartFromBase64(imageBase64, photo.type)] },
+          { role: "user", parts },
         ],
         config: { systemInstruction: SYSTEM_PROMPT, responseMimeType: "application/json" },
       });
@@ -219,7 +321,8 @@ export default async (request: Request) => {
     // still surface a friendly failure rather than crashing, and drop the blobs.
     let parsed: any;
     try {
-      parsed = JSON.parse(modelText);
+      parsed = parseModelJson(modelText);
+      if (!parsed || typeof parsed !== "object") throw new Error("Model output is not an object");
     } catch {
       console.error("Model returned non-JSON:", modelText.slice(0, 500));
       await cleanupStoredPhotos();
@@ -235,10 +338,16 @@ export default async (request: Request) => {
       ? parsed.estimatedMaterials.map((m: unknown) => String(m)).filter(Boolean)
       : [];
     const laborDuration = String(parsed.estimatedLaborDuration ?? "").trim();
-    const priceLow = Number.isFinite(parsed.priceLow) ? Math.round(parsed.priceLow) : null;
-    const priceHigh = Number.isFinite(parsed.priceHigh) ? Math.round(parsed.priceHigh) : null;
-    const outOfScope = Boolean(parsed.outOfScope);
-    const outOfScopeReason = parsed.outOfScopeReason ? String(parsed.outOfScopeReason) : null;
+    let priceLow = toPrice(parsed.priceLow);
+    let priceHigh = toPrice(parsed.priceHigh);
+    if (priceLow != null && priceHigh == null) priceHigh = priceLow;
+    if (priceHigh != null && priceLow == null) priceLow = priceHigh;
+    if (priceLow != null && priceHigh != null && priceLow > priceHigh) {
+      [priceLow, priceHigh] = [priceHigh, priceLow];
+    }
+    const outOfScope = parsed.outOfScope === true || parsed.outOfScope === "true";
+    const rawReason = parsed.outOfScopeReason == null ? "" : String(parsed.outOfScopeReason).trim();
+    const outOfScopeReason = outOfScope && rawReason && rawReason.toLowerCase() !== "null" ? rawReason : null;
     const technicianNotes = Array.isArray(parsed.technicianNotes)
       ? parsed.technicianNotes.map((n: unknown) => String(n)).filter(Boolean)
       : [];
@@ -259,27 +368,31 @@ export default async (request: Request) => {
       customerNextStep,
     });
 
-    const [row] = await db
-      .insert(aiEstimates)
-      .values({
-        customerName: customerName || null,
-        email: email || null,
-        phone: phone || null,
-        address: address || null,
-        city: (location?.city || cityFromForm) || null,
-        zip: location ? location.zip : zip || null,
-        detectedIssue: detectedIssue || null,
-        serviceCategory: serviceCategory || null,
-        estimateText,
-        priceLow,
-        priceHigh,
-        outOfScope,
-        photoKey,
-        photoKey2,
-        photoKey3,
-        status: mode === "submit" ? "submitted" : "pending",
-      })
-      .returning();
+    const submitToken = crypto.randomUUID();
+    let row: { id: number };
+    try {
+      [row] = await db
+        .insert(aiEstimates)
+        .values({
+          city: (location?.city || cityFromForm) || null,
+          zip: location ? location.zip : zip || null,
+          detectedIssue: detectedIssue || null,
+          serviceCategory: serviceCategory || null,
+          estimateText,
+          priceLow,
+          priceHigh,
+          outOfScope,
+          photoKey,
+          photoKey2,
+          photoKey3,
+          submitToken,
+          status: "pending",
+        })
+        .returning({ id: aiEstimates.id });
+    } catch (err) {
+      await cleanupStoredPhotos();
+      throw err;
+    }
 
     return json({
       estimate: {
@@ -296,14 +409,14 @@ export default async (request: Request) => {
         customerNextStep,
         rendered: estimateText,
       },
+      submitToken,
       photoUrl: `/api/ai-estimate/photo/${photoKey}`,
       photoUrls: storedKeys.map((k) => `/api/ai-estimate/photo/${k}`),
-      submitted: mode === "submit",
     }, { status: 201 });
-  } catch (err: any) {
+  } catch (err) {
     console.error("AI estimate failed:", err);
     return errorJson(
-      err?.message || "We couldn't generate an estimate just now. Please try again, or call us at (248) 385-3432.",
+      "We couldn't generate an estimate just now. Please try again, or call us at (248) 385-3432.",
       500,
     );
   }
@@ -359,7 +472,7 @@ function renderEstimateText(input: {
   lines.push("**Customer Next Step:**");
   lines.push(
     customerNextStep ||
-      "Click \"Submit Estimate\" to send this AI assessment to our human dispatch team for final confirmation, or call us at (248) 385-3432.",
+      "Click \"Send for Confirmation\" to send this AI assessment to our human dispatch team for final confirmation, or call us at (248) 385-3432.",
   );
 
   return lines.join("\n");
