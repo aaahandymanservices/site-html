@@ -1,0 +1,1 @@
+ALTER TABLE "ai_estimates" ADD COLUMN "submit_token" text;

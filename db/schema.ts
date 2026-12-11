@@ -29,11 +29,15 @@ export const aiEstimates = pgTable("ai_estimates", {
   // Blob keys for the uploaded photos (served by /api/ai-estimate/photo/:key).
   // The estimator accepts up to three repair photos — a close-up, a wide/context
   // shot, and an optional extra angle — so a human tech can see the damage from
-  // more than one vantage point during the in-person follow-up. The primary
-  // photo (photoKey) is the one sent to the model; the others are reference only.
+  // more than one vantage point during the in-person follow-up. All of them are
+  // sent to the model for the analysis.
   photoKey: text("photo_key"),
   photoKey2: text("photo_key_2"),
   photoKey3: text("photo_key_3"),
+  // Random secret returned to the browser with a fresh estimate. The "Send for
+  // Confirmation" step presents it alongside the estimate id so only the
+  // visitor who received the estimate can attach contact details to it.
+  submitToken: text("submit_token"),
   // 'pending' until the customer clicks Submit, then 'submitted'; 'claimed'
   // once dispatch converts it into a booking.
   status: text("status").default("pending").notNull(),
