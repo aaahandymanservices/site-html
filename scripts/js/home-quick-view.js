@@ -52,7 +52,7 @@ function aaaTrapDialogFocus(modal) {
                   'Soundbar & streaming box mounting options'
               ],
               link: '/services/installation',
-              formService: 'TV Wall Mounting'
+              formService: 'General Estimate'
           },
           'drywall': {
               title: 'Drywall Repair & Patching',
@@ -67,7 +67,7 @@ function aaaTrapDialogFocus(modal) {
                   'Clean job site with contained dust management'
               ],
               link: '/services/drywall-repair',
-              formService: 'Drywall Repair'
+              formService: 'Drywall'
           },
           'doors': {
               title: 'Door Alignment & Repair',
@@ -97,7 +97,7 @@ function aaaTrapDialogFocus(modal) {
                   'Garbage disposal & sink drain replacements'
               ],
               link: '/services/minor-plumbing',
-              formService: 'Minor Plumbing'
+              formService: 'Plumbing'
           },
           'electrical': {
               title: 'Minor Electrical & Light Swaps',
@@ -112,7 +112,7 @@ function aaaTrapDialogFocus(modal) {
                   'Smart doorbell & security sensor installation'
               ],
               link: '/services/minor-electrical',
-              formService: 'Minor Electrical'
+              formService: 'Electrical'
           },
           'carpentry': {
               title: 'Carpentry & Trim Work',
@@ -144,7 +144,7 @@ function aaaTrapDialogFocus(modal) {
                   'Gutter guard & leaf screen installations'
               ],
               link: '/services/gutters',
-              formService: 'Gutter Maintenance'
+              formService: 'Maintenance & Cleaning'
           },
           'locks': {
               title: 'Smart Locks & Hardware',
@@ -159,7 +159,7 @@ function aaaTrapDialogFocus(modal) {
                   'Smooth latching & jamb clearance adjustment'
               ],
               link: '/services/doors-windows',
-              formService: 'Home Security'
+              formService: 'Doors'
           }
       };
 
@@ -177,7 +177,7 @@ function aaaTrapDialogFocus(modal) {
           document.getElementById('quick-view-description').textContent = data.description;
           document.getElementById('quick-view-icon').className = `fas ${data.icon}`;
           document.getElementById('quick-view-page-link').href = data.link;
-          document.getElementById('quick-view-book-btn').href = `/book?service=${encodeURIComponent(data.formService)}`;
+          document.getElementById('quick-view-book-btn').href = `/contact?service=${encodeURIComponent(data.formService)}#contact-form`;
 
           const bulletsUl = document.getElementById('quick-view-bullets');
           bulletsUl.innerHTML = '';

@@ -455,7 +455,11 @@
 // old fonts and stylesheet from every client's cache.
 // v87 — AI estimator repair: ai-estimate-page.js changed behind its unchanged
 // pathname (submit no longer re-uploads photos), so this bump refetches it.
-const CACHE_VERSION = 'v87';
+// v88 — leftover-copy cleanup: the home page, two service pages and the
+// aging-in-place guide changed behind unchanged pathnames (quick-view
+// placeholders removed, doubled headings fixed, checklist reset repaired),
+// along with home.js, home-quick-view.js and contact-page.js.
+const CACHE_VERSION = 'v88';
 const SHELL_CACHE = `aaa-shell-${CACHE_VERSION}`;
 const ASSET_CACHE = `aaa-assets-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
