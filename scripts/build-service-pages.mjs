@@ -60,7 +60,7 @@ function serviceFaq(service) {
     },
     {
       q: `How much does ${service.name.toLowerCase().replace(/ services$/, '')} cost?`,
-      a: `Pricing starts with a strict 2-hour minimum service call: $170 in Zone A (within about 20 miles of our Waterford base: $100 first hour + $70 second hour) or $215 in Zone B (extended county, 20+ miles: $145 first hour + $70 second hour). That covers travel, diagnostics, and the first two hours of labor. Time beyond the 2-hour minimum is billed at $70 per hour in 15-minute increments ($17.50 per 15 minutes), and materials are billed separately. In-home consultations / estimates are $100 in Zone A and $145 in Zone B (credited in full toward the job if hired); virtual estimates and our Instant AI Photo Estimator are always $0 / Free.`
+      a: `Pricing starts with a strict 2-hour minimum service call: $170 in Zone A (within about 20 miles of our Waterford base: $100 first hour + $70 second hour) or $215 in Zone B (extended county, 20+ miles: $145 first hour + $70 second hour). That covers travel, diagnostics, and the first two hours of labor. Time beyond the 2-hour minimum is billed at $70 per hour in 15-minute increments ($17.50 per 15 minutes), and materials are billed separately. In-home consultations / estimates are $100 in Zone A and $145 in Zone B (credited in full toward same-day work; not applicable to return visits); virtual estimates and our Instant AI Photo Estimator are always $0 / Free.`
     }
   ];
   if (service.faq) faqs.push({ q: service.faq.q, a: service.faq.a });
