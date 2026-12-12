@@ -206,7 +206,7 @@ function cityFaq(city) {
     },
     {
       q: `How much does a handyman cost in ${city.name}?`,
-      a: `${city.name} falls in our ${zone.label}, so it carries a ${zone.rate} (strict 2-hour minimum: ${city.zone === 'B' ? '$145 first hour + $70 second hour = $215' : '$100 first hour + $70 second hour = $170'}) that covers travel, diagnostics, and the first two hours of labor. Time beyond the 2-hour minimum is billed at $70 per hour in 15-minute increments ($17.50 per 15 minutes). Materials are billed separately. In-home consultations / estimates are ${city.zone === 'B' ? '$145' : '$100'} (credited in full toward the job if hired); virtual and online estimates are complimentary ($0 / Free).`
+      a: `${city.name} falls in our ${zone.label}, so it carries a ${zone.rate} (strict 2-hour minimum: ${city.zone === 'B' ? '$145 first hour + $70 second hour = $215' : '$100 first hour + $70 second hour = $170'}) that covers travel, diagnostics, and the first two hours of labor. Time beyond the 2-hour minimum is billed at $70 per hour in 15-minute increments ($17.50 per 15 minutes). Materials are billed separately. In-home consultations / estimates are ${city.zone === 'B' ? '$145' : '$100'} (credited in full toward same-day work; not applicable to return visits); virtual and online estimates are complimentary ($0 / Free).`
     },
     {
       q: `Do you offer emergency handyman service near ${city.name}?`,
