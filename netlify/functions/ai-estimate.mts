@@ -439,30 +439,30 @@ function renderEstimateText(input: {
     outOfScope, outOfScopeReason, technicianNotes, customerNextStep } = input;
 
   const lines: string[] = [];
-  lines.push(`**Detected Issue:** ${detectedIssue || "Not clearly identifiable from the photo — an in-person inspection is recommended."}`);
-  lines.push(`**Service Category:** ${serviceCategory || "General Handyman Repair"}`);
-  lines.push("**Estimated Materials Needed:**");
+  lines.push(`Detected Issue: ${detectedIssue || "Not clearly identifiable from the photo — an in-person inspection is recommended."}`);
+  lines.push(`Service Category: ${serviceCategory || "General Handyman Repair"}`);
+  lines.push("Estimated Materials Needed:");
   if (materials.length) {
     for (const m of materials) lines.push(`- ${m}`);
   } else {
     lines.push("- To be confirmed after in-person inspection");
   }
-  lines.push(`**Estimated Labor Duration:** ${laborDuration || "To be determined on site"}`);
+  lines.push(`Estimated Labor Duration: ${laborDuration || "To be determined on site"}`);
 
   if (priceLow != null && priceHigh != null) {
-    lines.push(`**Preliminary Price Estimate:** $${priceLow} – $${priceHigh} *(Labor + Materials)*`);
+    lines.push(`Preliminary Price Estimate: $${priceLow} – $${priceHigh} (Labor + Materials)`);
   } else {
-    lines.push("**Preliminary Price Estimate:** Requires In-Person Inspection");
+    lines.push("Preliminary Price Estimate: Requires In-Person Inspection");
   }
 
   if (outOfScope) {
     lines.push("");
-    lines.push("**⚠️ Requires In-Person Inspection / Out of Minor Scope**");
+    lines.push("⚠️ Requires In-Person Inspection / Out of Minor Scope");
     if (outOfScopeReason) lines.push(outOfScopeReason);
   }
 
   lines.push("");
-  lines.push("**Technician Notes / Complications to Watch For:**");
+  lines.push("Technician Notes / Complications to Watch For:");
   if (technicianNotes.length) {
     for (const n of technicianNotes) lines.push(`- ${n}`);
   } else {
@@ -470,7 +470,7 @@ function renderEstimateText(input: {
   }
 
   lines.push("");
-  lines.push("**Customer Next Step:**");
+  lines.push("Customer Next Step:");
   lines.push(
     customerNextStep ||
       "Click \"Send for Confirmation\" to send this AI assessment to our human dispatch team for final confirmation, or call us at (248) 385-3432.",

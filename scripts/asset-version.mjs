@@ -252,8 +252,15 @@
  * estimate has loaded. The script changed behind its unchanged pathname, so
  * this bump and the matching CACHE_VERSION move in public/sw.js refetch it for
  * returning visitors.
+ *
+ * 20261212a — leftover-copy cleanup: the home page quick-view dialog lost its
+ * "Service Name" / "Service description goes here" placeholder markup and
+ * now sends "Request Service" to the matching contact-form option;
+ * contact-page.js and home.js dropped dead fallback element ids. The
+ * lazy-loaded /js/home-quick-view.js now carries home.js's ?v= stamp so this
+ * bump reaches it as well.
  */
-export const ASSET_VERSION = '20261210b';
+export const ASSET_VERSION = '20261212a';
 
 /*
  * The icon stylesheet is generated from the glyphs the pages actually use

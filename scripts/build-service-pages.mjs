@@ -108,7 +108,7 @@ function jsonLd(service) {
       name: `${service.name} Options`,
       itemListElement: service.features.map((f) => ({
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: f }
+        itemOffered: { '@type': 'Service', name: f.split(': ')[0] }
       }))
     }
   };
@@ -507,7 +507,7 @@ ${costGuideSection(service)}
                 </div>` : ''}
                 <div class="text-center mb-8">
                     <div class="uppercase text-blue-600 font-semibold tracking-widest text-sm">What's Included</div>
-                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 text-blue-900">${esc(displayName)} Services We Provide</h2>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 text-blue-900">${esc(displayName.replace(/\s+Services$/i, ''))} Services We Provide</h2>
                     <p class="mt-3 text-gray-600 max-w-2xl mx-auto">A few of the most requested tasks in this category. Do not see yours? Just ask, no job too small.</p>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

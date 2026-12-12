@@ -93,7 +93,7 @@
 
       var params = new URLSearchParams(window.location.search);
       var offer = params.get('offer');
-      var offerCheckbox = document.getElementById('loyalty-credit') || document.getElementById('quote-first-service-certificate');
+      var offerCheckbox = document.getElementById('quote-first-service-certificate');
       if (offer === 'first-service' && offerCheckbox) {
           offerCheckbox.checked = true;
       }
@@ -154,7 +154,7 @@
           var btn = form.querySelector('button[type="submit"]');
           if (btn) { btn.disabled = true; btn.innerHTML = 'Sending…'; }
 
-          var certificateBox = document.getElementById('loyalty-credit') || document.getElementById('quote-first-service-certificate');
+          var certificateBox = document.getElementById('quote-first-service-certificate');
           var claimedCertificate = Boolean(certificateBox && certificateBox.checked && !certificateBox.disabled);
           var emailField = form.querySelector('input[name="email"]');
           var nameField = form.querySelector('input[name="name"]');
@@ -434,8 +434,9 @@ function trapDialogFocus(modal) {
  * only needed when a visitor taps one of the quick-view buttons below the
  * fold, so its behaviour lives in /js/home-quick-view.js and is fetched on
  * demand. Until it arrives a stub stands in for the inline onclick handlers:
- * the first tap injects the script (cached immutable for a year, so it is
- * one fetch per visitor ever) and re-issues the call once it lands. The stub
+ * the first tap injects the script (cached immutable for a year under the
+ * same ?v= stamp as home.js, so a stamp bump in scripts/asset-version.mjs
+ * reaches it too) and re-issues the call once it lands. The stub
  * is also replaced during idle time as a fallback, so keyboard users who
  * reach a button without a preceding click are covered too.
  */
@@ -448,7 +449,9 @@ function trapDialogFocus(modal) {
         if (!loadQuickView.promise) {
             loadQuickView.promise = new Promise(function (resolve, reject) {
                 var script = document.createElement('script');
-                script.src = '/js/home-quick-view.js';
+                var homeScript = document.querySelector('script[src*="/js/home.js"]');
+                var stamp = homeScript ? homeScript.getAttribute('src').split('?')[1] : '';
+                script.src = '/js/home-quick-view.js' + (stamp ? '?' + stamp : '');
                 script.onload = resolve;
                 script.onerror = reject;
                 document.head.appendChild(script);
