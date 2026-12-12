@@ -60,7 +60,7 @@ function serviceFaq(service) {
     },
     {
       q: `How much does ${service.name.toLowerCase().replace(/ services$/, '')} cost?`,
-      a: `Pricing starts with a 2-hour minimum service call: $170 in Zone A (within about 20 miles of our Waterford base) or $215 in Zone B (extended county, 20+ miles). That covers travel, diagnostics, and the first two hours of labor. Our labor rate is $100 for the first hour and $70 for each hour after; time beyond the 2-hour minimum is billed at $70 per hour in quarter-hour increments, and materials are billed separately.`
+      a: `Pricing starts with a strict 2-hour minimum service call: $170 in Zone A (within about 20 miles of our Waterford base: $100 first hour + $70 second hour) or $215 in Zone B (extended county, 20+ miles: $145 first hour + $70 second hour). That covers travel, diagnostics, and the first two hours of labor. Time beyond the 2-hour minimum is billed at $70 per hour in 15-minute increments ($17.50 per 15 minutes), and materials are billed separately. In-home consultations / estimates are $100 in Zone A and $145 in Zone B (credited in full toward the job if hired); virtual estimates and our Instant AI Photo Estimator are always $0 / Free.`
     }
   ];
   if (service.faq) faqs.push({ q: service.faq.q, a: service.faq.a });
@@ -470,8 +470,8 @@ ${service.intro.map((p) => `                    <p>${esc(p)}</p>`).join('\n')}
                         </div>
                     </div>
                     <ul class="space-y-3 text-sm text-gray-700">
-                        <li class="flex items-start gap-2"><i class="fas fa-location-dot text-red-600 mt-1" aria-hidden="true"></i><span><strong>$170 2-hour minimum</strong> in Zone A (within ~20 miles) &middot; <strong>$215</strong> in Zone B (extended county).</span></li>
-                        <li class="flex items-start gap-2"><i class="fas fa-clock text-red-600 mt-1" aria-hidden="true"></i><span><strong>$100 first hour</strong>, then <strong>$70 each hour after</strong> (quarter-hour increments past the minimum).</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-location-dot text-red-600 mt-1" aria-hidden="true"></i><span><strong>Strict 2-hour minimum:</strong> $170 in Zone A (within ~20 miles) &middot; $215 in Zone B (extended county).</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-clock text-red-600 mt-1" aria-hidden="true"></i><span><strong>Labor breakdown:</strong> $100 first hour ($145 in Zone B) + $70 second hour; $70/hr after in 15-minute increments.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-box-open text-red-600 mt-1" aria-hidden="true"></i><span>Labor only &mdash; <strong>hardware and materials are not included</strong> and are billed separately, unless you supply them yourself.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-shield-halved text-red-600 mt-1" aria-hidden="true"></i><span>Every job backed by our <a href="/guarantee" class="text-red-600 font-semibold underline underline-offset-2">1-Year Workmanship Guarantee</a>.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-map text-red-600 mt-1" aria-hidden="true"></i><span>Available across <a href="/service-areas" class="text-red-600 font-semibold underline underline-offset-2">Oakland County</a>.</span></li>

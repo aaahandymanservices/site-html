@@ -51,8 +51,8 @@
       "offers": [
         {
           "@type": "Offer",
-          "name": "Zone A 2-Hour Minimum Service Call (within 20 miles)",
-          "description": "2-hour minimum. Includes travel, diagnostics, and the first two hours of labor for locations within 20 miles. Labor only \u2014 hardware and materials are not included and are billed separately.",
+          "name": "Zone A Strict 2-Hour Minimum Service Call (within 20 miles)",
+          "description": "Strict 2-hour minimum: $170 ($100 first hour + $70 second hour; $70/hr after in 15-minute increments). Includes travel, diagnostics, and the first two hours of labor for locations within 20 miles. Labor only \u2014 hardware and materials are not included and are billed separately.",
           "priceCurrency": "USD",
           "price": "170",
           "priceSpecification": {
@@ -64,8 +64,8 @@
         },
         {
           "@type": "Offer",
-          "name": "Zone B 2-Hour Minimum Service Call (20+ miles)",
-          "description": "2-hour minimum. Includes travel, diagnostics, and the first two hours of labor for locations beyond 20 miles. Labor only \u2014 hardware and materials are not included and are billed separately.",
+          "name": "Zone B Strict 2-Hour Minimum Service Call (20+ miles)",
+          "description": "Strict 2-hour minimum: $215 ($145 first hour + $70 second hour; $70/hr after in 15-minute increments). Includes extended travel, diagnostics, and the first two hours of labor for locations beyond 20 miles. Labor only \u2014 hardware and materials are not included and are billed separately.",
           "priceCurrency": "USD",
           "price": "215",
           "priceSpecification": {
@@ -175,7 +175,7 @@
           "name": "How are estimates priced?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Virtual and online estimates — by phone, contact form, or our AI photo estimator — are complimentary, usually provided within an hour during business hours. In-home estimates are subject to a $100 fee for Zone A and a $145 fee for Zone B. Flat-rate menu prices are exact; hourly jobs are estimated before we start, and any change is approved in writing first."
+            "text": "Virtual and online estimates — by phone, contact form, or our AI photo estimator — are complimentary ($0 / Free), usually provided within an hour during business hours. In-home consultations / estimates are subject to a $100 fee for Zone A and a $145 fee for Zone B (credited in full toward the job if hired). Flat-rate menu prices are exact; hourly jobs are estimated before we start, and any change is approved in writing first."
           }
         },
         {
@@ -345,10 +345,10 @@
                 </div>
                 <div class="grid grid-cols-2 gap-3 sm:gap-4" aria-label="Standard pricing summary">
                     <div class="col-span-2 pricing-summary-card bg-white text-blue-950 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col items-center justify-center text-center min-h-[9rem]">
-                        <div class="pricing-card-header text-xs uppercase tracking-widest text-green-700 font-bold whitespace-nowrap">First hour (Zone A)</div>
-                        <div class="pricing-card-amount text-4xl sm:text-5xl font-black mt-2 mb-1.5 leading-none">$100</div>
-                        <p class="pricing-card-desc text-xs sm:text-sm text-gray-600 leading-snug">$70 each hour after &middot; 2-hour minimum ($170)</p>
-                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1 leading-snug">Zone B: $145 first hour ($215 2-hr min) &middot; <a href=/pricing-policy#travel-zones class="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800">Travel zones</a></p>
+                        <div class="pricing-card-header text-xs uppercase tracking-widest text-green-700 font-bold whitespace-nowrap">Strict 2-Hour Minimum (Zone A)</div>
+                        <div class="pricing-card-amount text-4xl sm:text-5xl font-black mt-2 mb-1.5 leading-none">$170</div>
+                        <p class="pricing-card-desc text-xs sm:text-sm text-gray-600 leading-snug">$100 first hour + $70 second hour &middot; $70/hr after in 15-min increments</p>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1 leading-snug">Zone B: $215 2-hour minimum ($145 first hr + $70 second hr) &middot; <a href=/pricing-policy#travel-zones class="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800">Travel zones</a></p>
                     </div>
                     <div class="col-span-2 rounded-3xl border border-white/15 bg-white/10 backdrop-blur p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[9rem]">
                         <div class="text-xs uppercase tracking-widest text-blue-200 font-bold whitespace-nowrap">Each hour after the first</div>
@@ -363,7 +363,7 @@
             <div class="rounded-2xl border border-blue-200 bg-blue-50 px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-blue-950">
                 <div class="flex items-start gap-3">
                     <i class="fas fa-clipboard-check text-blue-700 text-lg shrink-0 mt-0.5" aria-hidden=true></i>
-                    <p class="font-medium leading-snug"><strong>Estimates:</strong> Virtual and online estimates are always complimentary. In-home estimates are subject to a $100 fee for Zone A and $145 for Zone B.</p>
+                    <p class="font-medium leading-snug"><strong>Estimates:</strong> Virtual and online estimates are always complimentary ($0 / Free). In-home consultations / estimates are subject to a $100 fee for Zone A and $145 for Zone B (credited in full toward the job if hired).</p>
                 </div>
                 <a href="/pricing-policy#estimates-policy" class="font-bold text-red-700 underline underline-offset-2 hover:text-red-800 whitespace-nowrap text-xs sm:text-sm">Estimate Policy &rarr;</a>
             </div>
@@ -949,7 +949,7 @@
                 </details>
                 <details class=faq-item>
                     <summary><span>How are estimates priced?</span><i class="faq-item__chevron fas fa-chevron-down text-sm shrink-0" aria-hidden=true></i></summary>
-                    <div class=faq-item__answer>Virtual and online estimates &mdash; by phone, contact form, or our <a href=/ai-estimate class="font-bold text-red-600 underline underline-offset-2 hover:text-red-700">AI photo estimator</a> &mdash; are complimentary, usually provided within an hour during business hours. In-home estimates are subject to a $100 fee for Zone A and a $145 fee for Zone B. Flat-rate menu prices are exact; hourly jobs are estimated before we start, and any change is approved in writing first.</div>
+                    <div class=faq-item__answer>Virtual and online estimates &mdash; by phone, contact form, or our <a href=/ai-estimate class="font-bold text-red-600 underline underline-offset-2 hover:text-red-700">AI photo estimator</a> &mdash; are complimentary ($0 / Free), usually provided within an hour during business hours. In-home consultations / estimates are subject to a $100 fee for Zone A and a $145 fee for Zone B (credited in full toward the job if hired). Flat-rate menu prices are exact; hourly jobs are estimated before we start, and any change is approved in writing first.</div>
                 </details>
                 <details class=faq-item>
                     <summary><span>Is a deposit required?</span><i class="faq-item__chevron fas fa-chevron-down text-sm shrink-0" aria-hidden=true></i></summary>
