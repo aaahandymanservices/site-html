@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 59" width="154" height="59" role="img" aria-label="This site is SSL Secured">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e5e7eb"/>
+      <stop offset="1" stop-color="#c3c7cd"/>
+    </linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f2f4"/>
+      <stop offset="1" stop-color="#a9aeb6"/>
+    </linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd98a"/>
+      <stop offset="1" stop-color="#e09a2c"/>
+    </linearGradient>
+  </defs>
+  <path d="M27 1h120a6 6 0 0 1 6 6v45a6 6 0 0 1-6 6H27C12 58 1 47 1 29.5S12 1 27 1z" fill="url(#g)"/>
+  <path d="M24 6l17 6v15c0 12-7 21-17 26C14 48 7 39 7 27V12z" fill="url(#s)" stroke="#9aa0a8" stroke-width=".8"/>
+  <path d="M17.5 27v-5a6.5 6.5 0 0 1 13 0v5" fill="none" stroke="#9ca3af" stroke-width="3"/>
+  <rect x="13.5" y="26" width="21" height="17" rx="2.5" fill="url(#l)" stroke="#b87514" stroke-width=".8"/>
+  <path d="M34 6h115v21H38z" fill="#0b3c75"/>
+  <rect x="38" y="30" width="111" height="24" fill="#fff"/>
+  <text x="93.5" y="21.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#fff" textLength="96" lengthAdjust="spacingAndGlyphs">THIS SITE IS SSL</text>
+  <text x="93.5" y="51" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#0b3c75" textLength="98" lengthAdjust="spacingAndGlyphs">SECURED</text>
+</svg>
