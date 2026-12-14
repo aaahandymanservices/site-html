@@ -95,12 +95,7 @@ function jsonLd(service) {
         'https://www.facebook.com/AAAHandymanServicesLLC',
         'https://maps.app.goo.gl/uqK9xsJj4UX5tW4W7',
         'https://www.yelp.com/biz/aaa-handyman-services-waterford-township'
-      ],
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        'ratingValue': '4.9',
-        'reviewCount': '85'
-      }
+      ]
     },
     areaServed: CITIES_LIST.map((city) => ({ '@type': 'City', name: `${city.name}, MI` })),
     hasOfferCatalog: {
