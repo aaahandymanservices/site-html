@@ -310,14 +310,13 @@ function optimizeFontsAndAssets(html) {
     '@media(min-width:640px){.sm\\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\\:h-11{height:2.75rem}.sm\\:w-11{width:2.75rem}}' +
     '@media(min-width:1024px){.lg\\:flex{display:flex}.lg\\:hidden{display:none}.lg\\:px-8{padding-left:2rem;padding-right:2rem}}' +
     // Reserve the hero's inner stack height so the webfont swap and the icon
-    // glyph boxes in .hero-trust / .hero-rating-bar cannot push the trust
-    // badges down after first paint. The hero is the LCP element on '/', and a
-    // 0.222 CLS came from its title, locale, rating badge, and trust row
-    // reflowing as Archivo and the Font Awesome glyphs landed. These
-    // min-heights hold the space open during that swap without altering the
-    // flow, so the margins the elements already carry keep doing the spacing.
+    // glyph boxes in .hero-trust cannot push the trust badges down after
+    // first paint. The hero is the LCP element on '/', and a 0.222 CLS came
+    // from its title, locale, and trust row reflowing as Archivo and the
+    // Font Awesome glyphs landed. These min-heights hold the space open
+    // during that swap without altering the flow, so the margins the
+    // elements already carry keep doing the spacing.
     '#top.hero .max-w-5xl{min-height:20rem}' +
-    '#top.hero .hero-rating-bar{min-height:2.4rem}' +
     '#top.hero .hero-trust{min-height:2.5rem;flex-wrap:wrap}' +
     // Promo bar: hold its full painted height during the brief window before
     // tailwind.css lands so the sticky header below it does not jump up when the
