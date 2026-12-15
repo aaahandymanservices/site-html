@@ -459,7 +459,11 @@
 // aging-in-place guide changed behind unchanged pathnames (quick-view
 // placeholders removed, doubled headings fixed, checklist reset repaired),
 // along with home.js, home-quick-view.js and contact-page.js.
-const CACHE_VERSION = 'v88';
+// v89 — performance pass: the offline page's logo is now a 4.7 KB 176px WebP
+// (/images/logo-round-nbg-176.webp) instead of the 1.3 MB 1024px PNG, which
+// every first visit used to download in the background during install.
+// page-boot.js and home.js changed behind unchanged pathnames as well.
+const CACHE_VERSION = 'v89';
 const SHELL_CACHE = `aaa-shell-${CACHE_VERSION}`;
 const ASSET_CACHE = `aaa-assets-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
@@ -497,7 +501,7 @@ const PRECACHE_URLS = [
   // Two glyphs' worth of brand icons, and every page preloads it.
   '/fonts/fa-brands-400.woff2',
   '/icons/icon-192.png',
-  '/logo-round-nbg.png',
+  '/images/logo-round-nbg-176.webp',
   '/manifest.webmanifest',
 ];
 

@@ -440,6 +440,31 @@ function trapDialogFocus(modal) {
  * is also replaced during idle time as a fallback, so keyboard users who
  * reach a button without a preceding click are covered too.
  */
+/* Runs a callback on the visitor's first interaction (tap, key, scroll) or,
+ * failing that, after `fallbackMs` of idle time following load. Shared by the
+ * lazy loaders below so non-critical scripts stay out of the first seconds. */
+window.AAAWhenEngaged = window.AAAWhenEngaged || function (callback, fallbackMs) {
+    var done = false;
+    var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+    function run() {
+        if (done) return;
+        done = true;
+        events.forEach(function (name) { window.removeEventListener(name, run, true); });
+        callback();
+    }
+    events.forEach(function (name) {
+        window.addEventListener(name, run, { capture: true, passive: true });
+    });
+    function schedule() {
+        setTimeout(function () {
+            if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 3000 });
+            else run();
+        }, fallbackMs);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+};
+
 (function () {
     var quickViewLoaded = false;
     var quickViewPendingKey = null;
@@ -479,11 +504,12 @@ function trapDialogFocus(modal) {
         });
     };
 
-    if ('requestIdleCallback' in window) {
-        requestIdleCallback(function () { setTimeout(loadQuickView, 4000); }, { timeout: 8000 });
-    } else {
-        setTimeout(loadQuickView, 5000);
-    }
+    // Fetched on the visitor's first interaction (a tap or keypress replays
+    // through the stub above either way) or once the page has sat idle for a
+    // while. A short fixed timer used to inject it inside the window a
+    // page-speed audit measures, where its parse showed up as blocking time
+    // without anyone having asked for the dialog.
+    window.AAAWhenEngaged(loadQuickView, 12000);
 })();
 
 /* ---- Service-area ZIP checker + map chips: lazy loader ----
@@ -506,9 +532,17 @@ function trapDialogFocus(modal) {
         script.async = true;
         document.head.appendChild(script);
     }
-    if ('requestIdleCallback' in window) {
-        requestIdleCallback(function () { setTimeout(loadServiceAreas, 3000); }, { timeout: 6000 });
-    } else {
-        setTimeout(loadServiceAreas, 4000);
+    // Loaded as soon as the checker scrolls near the viewport or the visitor
+    // interacts, with a long idle fallback; never on a short fixed timer.
+    var checker = document.getElementById('service-area-checker');
+    if (checker && 'IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            if (entries.some(function (entry) { return entry.isIntersecting; })) {
+                observer.disconnect();
+                loadServiceAreas();
+            }
+        }, { rootMargin: '600px 0px' });
+        observer.observe(checker);
     }
+    window.AAAWhenEngaged(loadServiceAreas, 12000);
 })();

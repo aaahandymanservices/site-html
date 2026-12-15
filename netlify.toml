@@ -60,8 +60,9 @@
 #
 # Performance carries the widest margin for the same reason: the audit runs
 # against the live canonical URL under simulated mobile CPU throttling, where
-# the deferred third-party tag (the analytics loader scheduled 5s after idle)
-# registers as long tasks and depresses
+# the deferred third-party tag (the analytics loader, then scheduled 5s after
+# idle; since 2026-12-15 it waits for the first interaction or 12s of idle)
+# registered as long tasks and depresses
 # Total Blocking Time and Time to Interactive even though every paint metric
 # this site controls (FCP, LCP, Speed Index) scores at or above 0.95. Two
 # independent audits measured exactly that split on builds whose own pages were
