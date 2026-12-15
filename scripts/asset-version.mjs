@@ -259,8 +259,14 @@
  * contact-page.js and home.js dropped dead fallback element ids. The
  * lazy-loaded /js/home-quick-view.js now carries home.js's ?v= stamp so this
  * bump reaches it as well.
+ *
+ * 20261215a — Lighthouse performance pass: page-boot.js registers the service
+ * worker after load-idle and holds gtag.js until the first interaction or a
+ * 12s idle fallback; home.js loads the quick-view dialog and ZIP checker on
+ * interaction or proximity instead of short fixed timers. Both changed behind
+ * unchanged pathnames, so this bump and CACHE_VERSION v89 refetch them.
  */
-export const ASSET_VERSION = '20261212a';
+export const ASSET_VERSION = '20261215a';
 
 /*
  * The icon stylesheet is generated from the glyphs the pages actually use

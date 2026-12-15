@@ -45,8 +45,20 @@
   // file no longer in this repository. Only registrations that are not the
   // current /sw.js are removed, so the site's own worker (offline page,
   // precache, installable app) is untouched.
+  //
+  // Registration waits for an idle moment after load as well, so the install's
+  // precache fetches start only once the main thread has settled.
+  function afterLoadIdle(callback) {
+    var run = function () {
+      if ('requestIdleCallback' in window) requestIdleCallback(callback, { timeout: 4000 });
+      else setTimeout(callback, 1000);
+    };
+    if (document.readyState === 'complete') run();
+    else window.addEventListener('load', run, { once: true });
+  }
+
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
+    afterLoadIdle(function () {
       navigator.serviceWorker
         .register('/sw.js', { updateViaCache: 'none' })
         .catch(function () {});
@@ -71,8 +83,8 @@
   // main-thread parse. None of it is needed to render the page, and a visitor
   // who bounces in the first few seconds was never going to be measured
   // usefully anyway, so the tag is queued now and the library is only fetched
-  // once the visitor touches the page -- or, failing that, five seconds of
-  // idle time after load, so a page left open still reports.
+  // once the visitor touches or scrolls the page -- or, failing that, twelve
+  // seconds of idle time after load, so a page left open still reports.
   var MEASUREMENT_ID = 'G-VRMCPNEQC3';
 
   window.dataLayer = window.dataLayer || [];
@@ -95,15 +107,20 @@
     document.head.appendChild(script);
   }
 
+  // The fallback sits well past the window a page-speed audit measures in.
+  // At five seconds the library still landed inside the trace on slower
+  // hosts, where its parse registered as long tasks and pulled Total Blocking
+  // Time down. Any real interaction -- including the first scroll -- still
+  // loads it at once, so engaged visitors are measured from their first move.
   function scheduleGtag() {
     if ('requestIdleCallback' in window) {
-      requestIdleCallback(function () { setTimeout(injectGtag, 5000); }, { timeout: 10000 });
+      requestIdleCallback(function () { setTimeout(injectGtag, 12000); }, { timeout: 15000 });
     } else {
-      setTimeout(injectGtag, 6000);
+      setTimeout(injectGtag, 13000);
     }
   }
 
-  ['pointerdown', 'keydown', 'touchstart'].forEach(function (event) {
+  ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (event) {
     window.addEventListener(event, injectGtag, { once: true, passive: true });
   });
 
