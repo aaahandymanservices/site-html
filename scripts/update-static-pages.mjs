@@ -146,27 +146,14 @@ function optimizeFontsAndAssets(html) {
   html = html.replace(/[ \t]*<link\s+rel="preload"\s+href="\/fonts\/fa-(?:solid-900|brands-400)\.woff2"[^>]*>\r?\n/gi, '');
 
   /*
-   * The brand fonts are NOT preloaded, on purpose.
-   *
-   * Their @font-face rules run font-display: optional (see
-   * scripts/site-theme.css): a font that cannot arrive inside its ~100ms
-   * block window is skipped for the whole visit and the metric-matched system
-   * fallback renders instead. Preloading raised the priority of that fetch so
-   * it regularly made the window on fast connections -- and every time it
-   * did, the browser re-rendered every text node on the swap, which is what
-   * the largest-contentful-paint clock (the hero headline) waits on. The LCP
-   * score therefore tracked font arrival, not page readiness.
-   *
-   * Without the preload, the font fetch starts when the stylesheet that
-   * declares it lands -- safely outside the block window on any first visit
-   * that matters to the metric -- so the first paint is the last paint and
-   * LCP equals FCP. Returning visitors get the real brand fonts instantly:
-   * public/sw.js precaches both files, and the service worker answers those
-   * requests before the block window can even start.
+   * Preload critical brand fonts with rel=preload as=font to eliminate font chaining latency.
    */
-  html = html.replace(/[ \t]*<link\s+rel=["']?preload["']?\s+href=["']?\/fonts\/archivo-latin(?:-2026|-2027)?\.woff2["']?[^>]*>\r?\n/gi, '');
-  html = html.replace(/[ \t]*<link\s+rel=["']?preload["']?\s+href=["']?\/fonts\/roboto-latin(?:-2026|-2027)?\.woff2["']?[^>]*>\r?\n/gi, '');
-  html = html.replace(/[ \t]*<link\s+rel=["']?preconnect["']?\s+href=["']?https:\/\/fonts\.(?:googleapis|gstatic)\.com["']?[^>]*>\r?\n/gi, '');
+  html = html.replace(/[ \t]*<link\s+rel=["']?preload["']?\s+(?:as=["']?font["']?\s+)?href=["']?\/fonts\/(?:archivo|roboto)-latin(?:-2026|-2027)?\.woff2["']?[^>]*>\r?\n?/gi, '');
+  html = html.replace(/[ \t]*<link\s+rel=["']?preconnect["']?\s+href=["']?https:\/\/fonts\.(?:googleapis|gstatic)\.com["']?[^>]*>\r?\n?/gi, '');
+
+  const FONT_PRELOADS =
+    '    <link rel="preload" href="/fonts/archivo-latin-2027.woff2" as="font" type="font/woff2" crossorigin>\n' +
+    '    <link rel="preload" href="/fonts/roboto-latin-2027.woff2" as="font" type="font/woff2" crossorigin>';
 
   /*
    * Preload the nav logo. Every page's sticky header carries the same 48px
@@ -180,7 +167,8 @@ function optimizeFontsAndAssets(html) {
    * icon.jpg transform is stripped first so re-runs never stack duplicates.
    */
   const ICON_PRELOAD =
-    `    <link rel=preload as=image href="${ICON_IMAGE}" type=image/webp fetchpriority=high>`;
+    `    <link rel=preload as=image href="${ICON_IMAGE}" type=image/webp fetchpriority=high>\n` +
+    FONT_PRELOADS;
   html = html.replace(/[ \t]*<link\s+rel=["']?preload["']?\s+as=["']?image["']?\s+href=["']?(?:\/\.netlify\/images\?url=\/icon\.jpg|\/images\/icon-96\.webp)[^>]*>\r?\n/gi, '');
   html = html.replace(
     /(<meta\s+name=["']?viewport["']?\s+content=["']?[^"'>]*["']?>\r?\n)/i,
@@ -266,73 +254,83 @@ function optimizeFontsAndAssets(html) {
    */
   const CRITICAL_PALETTE =
     '    <style id="aaa-critical-palette">' +
-    // Element defaults Tailwind's preflight would otherwise supply after the
-    // blocking tailwind.css round trip; the palette block paints first.
-    'html{overflow-x:hidden}' +
-    'body{background:#f9fafb;color:#111827;margin:0;overflow-x:hidden}' +
-    // Reserve a 1em square for every Font Awesome glyph so the async
-    // icons.css cannot cause the nav and hero icon rows to re-flow when it
-    // lands. :where() keeps specificity at zero so .icon-tile / explicit
-    // sizing still wins.
-    ':where(.fa,.fas,.far,.fab,.fa-solid,.fa-regular,.fa-brands){display:inline-block;width:1em;line-height:1;font-style:normal;text-align:center}' +
-    // Sticky header chrome.
-    '#site-header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:3px solid #a61f2e;box-shadow:0 6px 22px rgba(27,42,74,.08)}' +
-    // Dark hero background so its first frame is navy, not white.
-    // Matches .ambient-glow-hero in scripts/site-theme.css.
-    '.ambient-glow-hero{position:relative;overflow:hidden;min-height:18rem;background-color:#1b2a4a;background-image:linear-gradient(to right,#101b31 0%,#1b2a4a 50%,#020617 100%);color:#fff}' +
-    '.ambient-glow-hero h1,#top.hero h1{color:#fff}' +
-    // Homepage hero: paint the banner photo (not a flat navy gradient) in the
-    // first frame, mirroring the .hero media rules in site-theme.css. The
-    // gradient stays as the fallback colour layer; the image loads via the
-    // high-priority rel=preload links in the page head. A single flat
-    // translucent veil keeps white text readable over every part of the photo,
-    // matching the last frame so the hero never repaints after stylesheets
-    // arrive.
-    `#top.hero{position:relative;min-height:22rem;background-color:#1b2a4a;background-image:linear-gradient(rgba(3,7,11,.62),rgba(3,7,11,.62)),url(${BANNER_IMAGE.desktop});background-size:cover;background-position:center;color:#fff}` +
-    // Each width paints exactly the rendition its rel=preload link already
-    // fetched (640 phones / 1440 tablets+small laptops), so no second copy of
-    // the photo is ever requested.
-    `@media(min-width:768px) and (max-width:1439px){#top.hero{background-image:linear-gradient(rgba(3,7,11,.62),rgba(3,7,11,.62)),url(${BANNER_IMAGE.tablet})}}` +
-    `@media(max-width:767px){#top.hero{background-image:linear-gradient(rgba(3,7,11,.62),rgba(3,7,11,.62)),url(${BANNER_IMAGE.mobile})}}` +
-    // Minimal layout utilities used by the shared header and first viewport.
-    // They prevent a flash of stacked navigation while both full stylesheets
-    // load without blocking the initial render.
+    'html{overflow-x:hidden;line-height:1.5;-webkit-text-size-adjust:100%;font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}' +
+    'body{background:#f9fafb;color:#111827;margin:0;overflow-x:hidden;font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;min-height:100vh}' +
     '*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid}' +
-    'html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}' +
-    'body{font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}' +
     'img,svg{display:block;max-width:100%}button,a{font:inherit}a{color:inherit;text-decoration:inherit}' +
-    '.hidden{display:none}.relative{position:relative}.absolute{position:absolute}.sticky{position:sticky}.top-0{top:0}.z-50{z-index:50}' +
-    '.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.flex-shrink-0{flex-shrink:0}.flex-wrap{flex-wrap:wrap}' +
-    '.mx-auto{margin-left:auto;margin-right:auto}.w-full{width:100%}.max-w-7xl{max-width:80rem}.min-w-0{min-width:0}.overflow-hidden{overflow:hidden}' +
-    '.px-4{padding-left:1rem;padding-right:1rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.p-4{padding:1rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}' +
-    '.text-white{color:#fff}.text-gray-900{color:#111827}.bg-white{background:#fff}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.text-center{text-align:center}' +
-    '.rounded-full{border-radius:9999px}.object-cover{object-fit:cover}' +
-    '@media(min-width:640px){.sm\\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\\:h-11{height:2.75rem}.sm\\:w-11{width:2.75rem}}' +
-    '@media(min-width:1024px){.lg\\:flex{display:flex}.lg\\:hidden{display:none}.lg\\:px-8{padding-left:2rem;padding-right:2rem}}' +
-    // Reserve the hero's inner stack height so the webfont swap and the icon
-    // glyph boxes in .hero-trust cannot push the trust badges down after
-    // first paint. The hero is the LCP element on '/', and a 0.222 CLS came
-    // from its title, locale, and trust row reflowing as Archivo and the
-    // Font Awesome glyphs landed. These min-heights hold the space open
-    // during that swap without altering the flow, so the margins the
-    // elements already carry keep doing the spacing.
-    '#top.hero .max-w-5xl{min-height:20rem}' +
-    '#top.hero .hero-trust{min-height:2.5rem;flex-wrap:wrap}' +
-    // Promo bar: hold its full painted height during the brief window before
-    // tailwind.css lands so the sticky header below it does not jump up when the
-    // bar's font and padding resolve. The dismissed state collapses to 0 height
-    // via the inline prepaint guard, so reserving space only applies while the
-    // bar is shown.
-    '.new-customer-banner[hidden]{display:none}' +
-    '.new-customer-banner:not([hidden]){display:block;min-height:2.85rem;background:#1b2a4a;border-bottom:3px solid #a61f2e;overflow:hidden}' +
-    // Brand row: pin the logo icon's box so the late icon glyph swap and the
-    // Archivo title swap cannot resize the <img> slot or reflow the tagline.
-    '.site-nav__brand{align-items:center;gap:.75rem}' +
-    '.site-nav__brand img{width:2.25rem;height:2.25rem;flex:0 0 auto}' +
-    '@media(min-width:640px){.site-nav__brand img{width:2.75rem;height:2.75rem}}' +
-    // Skip link stays usable before site-theme.css lands.
+    '@font-face{font-family:"Archivo";font-style:normal;font-weight:400 900;font-stretch:100%;font-display:optional;src:url(/fonts/archivo-latin-2027.woff2) format("woff2");ascent-override:92%;descent-override:24%;line-gap-override:0%;size-adjust:100%}' +
+    '@font-face{font-family:"Roboto";font-style:normal;font-weight:400 900;font-stretch:100%;font-display:optional;src:url(/fonts/roboto-latin-2027.woff2) format("woff2");ascent-override:92%;descent-override:24%;line-gap-override:0%;size-adjust:100%}' +
+    ':where(.fa,.fas,.far,.fab,.fa-solid,.fa-regular,.fa-brands){display:inline-block;width:1em;line-height:1;font-style:normal;text-align:center}' +
     '.skip-link{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}' +
     '.skip-link:focus,.skip-link:focus-visible{position:fixed!important;top:.75rem!important;left:50%!important;transform:translateX(-50%)!important;z-index:200!important;width:auto!important;height:auto!important;padding:.75rem 1.5rem!important;background:#a61f2e!important;color:#fff!important;font-weight:700!important;border-radius:.75rem!important;clip:auto!important;white-space:normal!important}' +
+    '.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}' +
+    '.new-customer-banner[hidden]{display:none}' +
+    '.new-customer-banner:not([hidden]){display:block;min-height:2.85rem;background:#1b2a4a;border-bottom:3px solid #a61f2e;overflow:hidden}' +
+    '.new-customer-banner__inner{max-width:80rem;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.25rem;padding:.7rem 1.25rem}' +
+    '.new-customer-banner__copy{display:flex;align-items:center;gap:.6rem;margin:0;text-align:center;font-size:.95rem;font-weight:600;line-height:1.35;color:#fff}' +
+    '.new-customer-banner__icon{font-size:1.15rem;line-height:1}' +
+    '.new-customer-banner__lead{color:#fca5a5;font-weight:800;letter-spacing:.01em}' +
+    '.new-customer-banner__amount{color:#fff;font-weight:800}' +
+    '.new-customer-banner__cta{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1.15rem;border-radius:.7rem;background:linear-gradient(100deg,#c2262f,#a61f2e);color:#fff;font-weight:800;font-size:.875rem;white-space:nowrap;text-decoration:none;box-shadow:0 6px 16px rgba(120,25,37,.26)}' +
+    '#site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:3px solid #dc2626;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -2px rgba(0,0,0,0.1)}' +
+    '.header-container,.site-nav__bar{max-width:80rem;margin-left:auto;margin-right:auto;display:flex;align-items:center;justify-content:space-between;padding-left:1rem;padding-right:1rem}' +
+    '@media(min-width:640px){.header-container,.site-nav__bar{padding-left:1.5rem;padding-right:1.5rem}}' +
+    '@media(min-width:1024px){.header-container,.site-nav__bar{padding-left:2rem;padding-right:2rem}}' +
+    '.brand,.site-nav__brand{display:flex;align-items:center;gap:.75rem;min-width:0;text-decoration:none}' +
+    '.brand img,.site-nav__brand img{width:2.25rem;height:2.25rem;flex-shrink:0;border-radius:9999px;object-fit:cover;border:2px solid #dc2626;box-shadow:0 1px 2px 0 rgba(0,0,0,0.05)}' +
+    '@media(min-width:640px){.brand img,.site-nav__brand img{width:2.75rem;height:2.75rem}}' +
+    '.brand-text{min-width:0}' +
+    '.brand-title{font-family:Archivo,system-ui,-apple-system,sans-serif;font-size:1rem;font-weight:700;letter-spacing:-0.025em;color:#dc2626;line-height:1.25;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '@media(min-width:390px){.brand-title{font-size:1.125rem}}' +
+    '@media(min-width:640px){.brand-title{font-size:1.25rem}}' +
+    '@media(min-width:1280px){.brand-title{font-size:1.5rem}}' +
+    '.brand-tagline{font-size:10px;color:#6b7280;font-weight:500;margin:0}' +
+    '@media(min-width:640px){.brand-tagline{font-size:0.75rem}}' +
+    '.site-nav__desktop{display:none;align-items:center}' +
+    '@media(min-width:1024px){.site-nav__desktop{display:flex}}' +
+    '.site-nav__links{display:flex;align-items:center;gap:1.25rem;list-style:none;margin:0;padding:0;font-size:0.875rem;font-weight:500}' +
+    '@media(min-width:1280px){.site-nav__links{font-size:1rem}}' +
+    '.nav-link{padding-top:0.25rem;padding-bottom:0.25rem;color:#374151;border-bottom:2px solid transparent;transition:color .15s}' +
+    '.nav-link:hover{color:#dc2626}' +
+    '.site-nav__social{display:flex;align-items:center;gap:0.75rem;padding-left:1rem;border-left:1px solid #e5e7eb;margin-left:0.75rem}' +
+    '#mobile-menu-btn,.hamburger-menu,.site-nav__toggle{display:flex;align-items:center;justify-content:center;color:#374151;padding:0.5rem;border-radius:0.75rem;border:1px solid #e5e7eb;background:transparent;cursor:pointer}' +
+    '@media(min-width:1024px){#mobile-menu-btn,.hamburger-menu,.site-nav__toggle{display:none}}' +
+    '#mobile-menu{display:none}' +
+    'main#main-content,.flex-grow{flex-grow:1}' +
+    '#top.hero{position:relative;min-height:22rem;padding-top:3rem;padding-bottom:3rem;display:flex;align-items:center;color:#fff;background-color:#1b2a4a;background-image:linear-gradient(rgba(3,7,11,.62),rgba(3,7,11,.62)),url(' + BANNER_IMAGE.desktop + ');background-size:cover;background-position:center}' +
+    '@media(min-width:768px) and (max-width:1439px){#top.hero{background-image:linear-gradient(rgba(3,7,11,.62),rgba(3,7,11,.62)),url(' + BANNER_IMAGE.tablet + ')}}' +
+    '@media(max-width:767px){#top.hero{background-image:linear-gradient(rgba(3,7,11,.62),rgba(3,7,11,.62)),url(' + BANNER_IMAGE.mobile + ')}}' +
+    '@media(min-width:768px){#top.hero{padding-top:5rem;padding-bottom:5rem}}' +
+    '#top.hero .max-w-5xl{max-width:64rem;margin-left:auto;margin-right:auto;padding-left:1.5rem;padding-right:1.5rem;text-align:center;position:relative;z-index:10;min-height:20rem}' +
+    '.ambient-glow-hero{position:relative;overflow:hidden;min-height:18rem;background-color:#1b2a4a;background-image:linear-gradient(to right,#101b31 0%,#1b2a4a 50%,#020617 100%);color:#fff}' +
+    '.ambient-glow-hero h1,#top.hero h1{color:#fff}' +
+    '#top.hero .bg-red-600\\/30{background-color:rgba(220,38,38,0.3)}' +
+    '#top.hero .border-red-500\\/50{border-color:rgba(239,68,68,0.5)}' +
+    '#top.hero .text-red-100{color:#fee2e2}' +
+    '#top.hero .text-red-300{color:#fca5a5}' +
+    '.hero-title{font-family:Archivo,system-ui,-apple-system,sans-serif;font-weight:800;max-width:22ch;margin-inline:auto;font-size:clamp(2.25rem,6.2vw + 0.5rem,3.9rem);line-height:1.04;text-wrap:balance;letter-spacing:-0.025em;color:#fff;margin-bottom:1rem;background:0 0;-webkit-text-fill-color:#fff;-webkit-text-stroke:none;text-shadow:none}' +
+    'header#top.hero h1.hero-title{background:0 0;-webkit-text-fill-color:#fff;color:#fff;-webkit-text-stroke:none;text-shadow:none}' +
+    '.hero-insured{display:inline-flex;align-items:center;justify-content:center;gap:0.375rem;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#6ee7b7;margin-bottom:1rem}' +
+    '@media(min-width:640px){.hero-insured{font-size:0.875rem}}' +
+    '.hero-locale{font-size:1rem;font-weight:600;color:#e2e8f0;margin-bottom:1.5rem;max-width:48rem;margin-inline:auto;letter-spacing:0.025em}' +
+    '@media(min-width:640px){.hero-locale{font-size:1.125rem}}' +
+    '@media(min-width:768px){.hero-locale{font-size:1.25rem}}' +
+    '.hero-trust{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0.65rem;margin-top:2rem;color:#fff;font-size:0.8125rem;font-weight:700;min-height:2.5rem}' +
+    '.hero-trust-item{display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 0.85rem;border:1px solid rgba(255,255,255,0.2);border-radius:9999px;background:rgba(27,42,74,0.85);box-shadow:0 8px 24px rgba(0,0,0,0.25);color:inherit;text-decoration:none}' +
+    '.hero-trust-item i{font-size:0.875rem}' +
+    '.text-emerald-400{color:#34d399}.text-emerald-300{color:#6ee7b7}' +
+    '.hidden{display:none}.relative{position:relative}.absolute{position:absolute}.sticky{position:sticky}.top-0{top:0}.z-50{z-index:50}.z-10{z-index:10}' +
+    '.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.flex-shrink-0{flex-shrink:0}.flex-wrap{flex-wrap:wrap}' +
+    '.mx-auto{margin-left:auto;margin-right:auto}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-5xl{max-width:64rem}.max-w-3xl{max-width:48rem}.min-w-0{min-width:0}.overflow-hidden{overflow:hidden}' +
+    '.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-12{padding-top:3rem;padding-bottom:3rem}.p-2{padding:.5rem}.p-4{padding:1rem}' +
+    '.gap-1\\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}' +
+    '.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-8{margin-top:2rem}' +
+    '.text-white{color:#fff}.text-gray-900{color:#111827}.text-gray-700{color:#374151}.text-gray-500{color:#6b7280}.text-red-600{color:#dc2626}.bg-white{background:#fff}.bg-gray-50{background:#f9fafb}' +
+    '.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.text-center{text-align:center}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-widest{letter-spacing:0.1em}.uppercase{text-transform:uppercase}' +
+    '.rounded-xl{border-radius:0.75rem}.rounded-full{border-radius:9999px}.object-cover{object-fit:cover}.shadow-sm{box-shadow:0 1px 2px 0 rgba(0,0,0,0.05)}.shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -2px rgba(0,0,0,0.1)}' +
+    '@media(min-width:640px){.sm\\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\\:h-11{height:2.75rem}.sm\\:w-11{width:2.75rem}.sm\\:text-sm{font-size:0.875rem}.sm\\:text-lg{font-size:1.125rem}.sm\\:text-xl{font-size:1.25rem}}' +
+    '@media(min-width:768px){.md\\:py-20{padding-top:5rem;padding-bottom:5rem}.md\\:text-xl{font-size:1.25rem}}' +
+    '@media(min-width:1024px){.lg\\:flex{display:flex}.lg\\:hidden{display:none}.lg\\:px-8{padding-left:2rem;padding-right:2rem}}' +
     '</style>';
   // Matches both the quoted form this script writes (`id="aaa-critical-
   // palette"`) and the minified unquoted form (`id=aaa-critical-palette`)
@@ -400,14 +398,22 @@ function optimizeFontsAndAssets(html) {
    * blocking link, an async preload swap, a media="print" pair, or a
    * <noscript> twin) is normalised to one current blocking link.
    */
+  const ASYNC_SITE_THEME_CSS =
+    `    <link rel="stylesheet" href="${SITE_THEME_CSS}" media="print" onload="this.media='all'" data-deferred-style>\n` +
+    `    <noscript><link rel="stylesheet" href="${SITE_THEME_CSS}"></noscript>`;
+
+  const ASYNC_TAILWIND_CSS =
+    `    <link rel="stylesheet" href="${TAILWIND_CSS}" media="print" onload="this.media='all'" data-deferred-style>\n` +
+    `    <noscript><link rel="stylesheet" href="${TAILWIND_CSS}"></noscript>`;
+
   html = html.replace(
     /(?<!<noscript>)[ \t]*<link\s+rel=["']?(?:stylesheet|preload)["']?\s+href=["']?\/css\/site-theme\.css(?:\?v=[^"'>]*)?["']?[^>]*>\r?\n?(?:[ \t]*<noscript><link\s+rel=["']?stylesheet["']?\s+href=["']?\/css\/site-theme\.css(?:\?v=[^"'>]*)?["']?[^>]*><\/noscript>\r?\n?)?/gi,
-    `    <link rel="stylesheet" href="${SITE_THEME_CSS}">\n`,
+    `${canActivateDeferredStyles ? ASYNC_SITE_THEME_CSS : `    <link rel="stylesheet" href="${SITE_THEME_CSS}">`}\n`,
   );
 
   html = html.replace(
     /(?<!<noscript>)[ \t]*<link\s+rel=["']?(?:stylesheet|preload)["']?\s+href=["']?\/css\/tailwind\.css(?:\?v=[^"'>]*)?["']?[^>]*>\r?\n?(?:[ \t]*<noscript><link\s+rel=["']?stylesheet["']?\s+href=["']?\/css\/tailwind\.css(?:\?v=[^"'>]*)?["']?[^>]*><\/noscript>\r?\n?)?/gi,
-    `    <link rel="stylesheet" href="${TAILWIND_CSS}">\n`,
+    `${canActivateDeferredStyles ? ASYNC_TAILWIND_CSS : `    <link rel="stylesheet" href="${TAILWIND_CSS}">`}\n`,
   );
 
   /*

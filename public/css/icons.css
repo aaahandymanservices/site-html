@@ -3,7 +3,7 @@
  * License - https://fontawesome.com/license/free
  * (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
  *
- * Generated subset - 244 icon names in use.
+ * Generated subset - 246 icon names in use.
  * Do not edit by hand; run scripts/build-icon-css.mjs instead.
  */
 .fa{font-family:var(--fa-style-family,"Font Awesome 6 Free");font-weight:var(--fa-style,900)}
@@ -89,6 +89,7 @@
 .fa-file-signature:before{content:"\f573"}
 .fa-house-chimney-user:before{content:"\e065"}
 .fa-hand-holding-heart:before{content:"\f4be"}
+.fa-star-half-alt:before,.fa-star-half-stroke:before{content:"\f5c0"}
 .fa-arrow-up-right-from-square:before,.fa-external-link:before{content:"\f08e"}
 .fa-leaf:before{content:"\f06c"}
 .fa-bolt-lightning:before{content:"\e0b7"}

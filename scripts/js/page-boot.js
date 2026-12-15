@@ -96,22 +96,28 @@
   }
 
   function scheduleGtag() {
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(function () { setTimeout(injectGtag, 5000); }, { timeout: 10000 });
+    var run = function () {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function () { setTimeout(injectGtag, 3000); }, { timeout: 8000 });
+      } else {
+        setTimeout(injectGtag, 3500);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      run();
     } else {
-      setTimeout(injectGtag, 6000);
+      window.addEventListener('load', function () {
+        setTimeout(run, 1500);
+      }, { once: true });
     }
   }
 
-  ['pointerdown', 'keydown', 'touchstart'].forEach(function (event) {
+  ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (event) {
     window.addEventListener(event, injectGtag, { once: true, passive: true });
   });
 
-  if (document.readyState === 'complete') {
-    scheduleGtag();
-  } else {
-    window.addEventListener('load', scheduleGtag, { once: true });
-  }
+  scheduleGtag();
 
   // --- New-customer promo bar ---------------------------------------------
   // The bar is hidden before the first paint by a tiny inline guard in the

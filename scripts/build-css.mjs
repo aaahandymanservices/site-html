@@ -184,22 +184,47 @@ function purgeThemeCss(filePath) {
   let css = readFileSync(filePath, 'utf8');
   const used = collectUsedClassNames();
 
-  // Parse the minified CSS into top-level blocks, tracking @media groups so
-  // rules inside them are purged too. A block is kept unless its selector is
-  // a class-only rule whose every class is unused.
-  const isUnused = (selector) => {
-    // Tailwind utility classes escape the variant colon in CSS as `\:` (e.g.
-    // `.focus\:outline-none:hover`). The class names collected from HTML/JS
-    // carry the literal colon (`focus:outline-none`), so the class-name
-    // pattern has to keep the escaped colon in the match and then unescape
-    // it for the lookup -- a bare `:` in the selector is a CSS pseudo
-    // separator (`:hover`, `:after`), not part of the class name, so it has
-    // to stay as the boundary it is. Without this, every Tailwind variant
-    // rule reads as a single un-prefixed class (e.g. `focus`) that is never
-    // in the used set, and rules that are live get purged.
-    const classes = [...selector.matchAll(/\.([a-zA-Z_][\w-]*(?:\\:[a-zA-Z_][\w-]*)*)/g)].map((m) => m[1].replace(/\\:/g, ':'));
-    if (classes.length === 0) return false;
-    return classes.every((c) => !used.has(c));
+  // Safelist for all dynamically toggled classes used by site.js, home.js, modals, and the chat widget
+  const SAFELIST = [
+    'active', 'is-active', 'hidden', 'is-hidden', 'is-visible', 'open', 'is-open',
+    'is-dismissing', 'is-error', 'is-filtered-out', 'is-zone-a', 'is-zone-b', 'is-out',
+    'is-below', 'is-targeted', 'is-filled', 'is-empty', 'checked', 'disabled', 'loading',
+    'js-reveal', 'reveal-block', 'reveal-shown', 'reveal-child',
+    'fa', 'fas', 'far', 'fab', 'fa-solid', 'fa-regular', 'fa-brands',
+    'fa-bars', 'fa-times', 'fa-star', 'fa-star-half-stroke', 'fa-comments',
+    'aaa-open', 'aaa-fab', 'aaa-fab-btn', 'aaa-chat-launch', 'aaa-chat-panel',
+    'aaa-msg-row', 'aaa-user-row', 'aaa-bot-row', 'aaa-msg-avatar', 'aaa-msg',
+    'aaa-user', 'aaa-bot', 'aaa-typing', 'aaa-btn', 'aaa-btn-outline',
+    'quick-view-modal', 'membership-modal', 'pricing-tab-btn',
+    'dropzone--dragging', 'dragging', 'skeleton-line', 'estimate-loading-skeleton',
+    'map-pin', 'map-pin__dot', 'map-pin__pulse', 'map-pin__name', 'map-pin__count', 'map-popup__caret',
+    'review-lightbox', 'review-preview', 'review-pullquote', 'review-delete-btn',
+    'svc-filter-chip', 'quote-task-grid', 'quote-cat', 'quote-cat-chevron', 'quote-cat-summary',
+    'ai-photo-slot', 'ai-photo-slot__label', 'ai-photo-slot__hint', 'ai-photo-slot__tag',
+    'ai-photo-slot__actions', 'ai-photo-slot__btn', 'ai-photo-slot__btn--change',
+    'zlr-badge', 'zlr-rate', 'zlr-body', 'zlr-cta', 'zlr-call'
+  ];
+  for (const s of SAFELIST) used.add(s);
+
+  // Prune unused selectors from comma-separated selector lists, removing blocks whose selectors are all unused
+  const cleanSelector = (selector) => {
+    if (selector.startsWith('@')) return selector;
+    const parts = selector.split(',');
+    const kept = [];
+    for (const part of parts) {
+      const trimmed = part.trim();
+      const classes = [...trimmed.matchAll(/\.([a-zA-Z_][\w-]*(?:\\:[a-zA-Z_][\w-]*)*)/g)].map((m) => m[1].replace(/\\:/g, ':'));
+      if (classes.length > 0) {
+        // If any class required in this compound selector does not exist anywhere, this selector can never match
+        const hasUnused = classes.some((c) => !used.has(c));
+        if (!hasUnused) {
+          kept.push(trimmed);
+        }
+      } else {
+        kept.push(trimmed);
+      }
+    }
+    return kept.join(',');
   };
 
   let out = '';
@@ -232,8 +257,11 @@ function purgeThemeCss(filePath) {
         const isel = inner.slice(k, ib).trim();
         let d2 = 1, l2 = ib + 1;
         while (l2 < inner.length && d2 > 0) { if (inner[l2] === '{') d2++; else if (inner[l2] === '}') d2--; l2++; }
-        if (!isel.startsWith('@') && isUnused(isel)) {
-          // drop the rule
+        if (!isel.startsWith('@')) {
+          const cleaned = cleanSelector(isel);
+          if (cleaned) {
+            innerOut += cleaned + inner.slice(ib, l2);
+          }
         } else {
           innerOut += inner.slice(k, l2);
         }
@@ -246,10 +274,9 @@ function purgeThemeCss(filePath) {
       // @font-face, @keyframes, @charset, @layer -- keep verbatim
       out += css.slice(i, j);
     } else {
-      if (isUnused(selector)) {
-        // drop the rule
-      } else {
-        out += css.slice(i, j);
+      const cleaned = cleanSelector(selector);
+      if (cleaned) {
+        out += cleaned + css.slice(brace, j);
       }
     }
     i = j;
