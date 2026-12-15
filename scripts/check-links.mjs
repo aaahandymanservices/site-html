@@ -29,16 +29,119 @@ function walk(dir, out = []) {
   return out;
 }
 
-const decode = (s) =>
-  s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+// Decode the HTML entities that appear in attribute values and text in a
+// single pass, so an already-decoded "&" can never be decoded a second time
+// (e.g. "&amp;lt;" stays "&lt;" rather than becoming "<").
+const ENTITIES = { amp: '&', quot: '"', '#39': "'", apos: "'", lt: '<', gt: '>', nbsp: ' ' };
+const decode = (s) => s.replace(/&(amp|quot|#39|apos|lt|gt|nbsp);/g, (_, name) => ENTITIES[name]);
 
-// Strip <script>/<style>/comments so ids and hrefs inside JS strings or
-// commented-out markup are not mistaken for real markup.
-const stripNonMarkup = (html) =>
-  html
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+// Minimal HTML tokenizer (zero dependencies). Walks the document once and
+// returns start tags (with parsed attributes) and text nodes. Comments,
+// doctypes, processing instructions, end tags and the contents of raw-text
+// elements (<script>, <style>, ...) are consumed structurally rather than
+// stripped with regular expressions, so ids and hrefs inside JS strings or
+// commented-out markup are never mistaken for real markup.
+const RAW_TEXT = new Set(['script', 'style', 'textarea', 'title', 'xmp', 'iframe', 'noembed', 'noframes', 'plaintext']);
+const isSpace = (c) => c === ' ' || c === '\n' || c === '\t' || c === '\r' || c === '\f';
+const isAlpha = (c) => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+
+function tokenize(html) {
+  const tags = [];
+  const texts = [];
+  const len = html.length;
+  let i = 0;
+  let textStart = 0;
+  const flushText = (end) => {
+    if (end > textStart) texts.push(html.slice(textStart, end));
+  };
+  const skipPast = (needle, from) => {
+    const at = html.indexOf(needle, from);
+    return at === -1 ? len : at + needle.length;
+  };
+
+  while (i < len) {
+    const lt = html.indexOf('<', i);
+    if (lt === -1) break;
+    const next = html[lt + 1];
+
+    if (html.startsWith('<!--', lt)) {
+      flushText(lt);
+      // A comment ends at "-->" or "--!>"; "<!-->" and "<!--->" are empty comments.
+      if (html.startsWith('>', lt + 4) || html.startsWith('->', lt + 4)) {
+        i = textStart = html.indexOf('>', lt + 4) + 1;
+      } else {
+        const a = skipPast('-->', lt + 4);
+        const b = skipPast('--!>', lt + 4);
+        i = textStart = Math.min(a, b);
+      }
+    } else if (next === '!' || next === '?') {
+      flushText(lt);
+      i = textStart = skipPast('>', lt + 2);
+    } else if (next === '/' && isAlpha(html[lt + 2] ?? '')) {
+      flushText(lt);
+      i = textStart = skipPast('>', lt + 2);
+    } else if (isAlpha(next ?? '')) {
+      flushText(lt);
+      // Tag name
+      let j = lt + 1;
+      while (j < len && !isSpace(html[j]) && html[j] !== '/' && html[j] !== '>') j++;
+      const name = html.slice(lt + 1, j).toLowerCase();
+      const attrsStart = j;
+      const attrs = [];
+      // Attributes
+      while (j < len) {
+        while (j < len && (isSpace(html[j]) || html[j] === '/')) j++;
+        if (j >= len || html[j] === '>') break;
+        const nameStart = j;
+        while (j < len && !isSpace(html[j]) && html[j] !== '/' && html[j] !== '>' && (html[j] !== '=' || j === nameStart)) j++;
+        const attrName = html.slice(nameStart, j).toLowerCase();
+        let k = j;
+        while (k < len && isSpace(html[k])) k++;
+        let value = null;
+        if (html[k] === '=') {
+          k++;
+          while (k < len && isSpace(html[k])) k++;
+          const q = html[k];
+          if (q === '"' || q === "'") {
+            const end = html.indexOf(q, k + 1);
+            const stop = end === -1 ? len : end;
+            value = html.slice(k + 1, stop);
+            j = stop + 1;
+          } else {
+            const vStart = k;
+            while (k < len && !isSpace(html[k]) && html[k] !== '>') k++;
+            value = html.slice(vStart, k);
+            j = k;
+          }
+        }
+        attrs.push({ name: attrName, value });
+      }
+      const rawAttrs = html.slice(attrsStart, Math.min(j, len));
+      tags.push({ name, attrs, rawAttrs });
+      i = textStart = Math.min(j + 1, len);
+      if (RAW_TEXT.has(name)) {
+        // Skip raw-text content up to the matching (case-insensitive) end tag.
+        const lower = html.toLowerCase();
+        let end = lower.indexOf('</' + name, i);
+        while (end !== -1) {
+          const after = lower[end + 2 + name.length];
+          if (after === undefined || isSpace(after) || after === '>' || after === '/') break;
+          end = lower.indexOf('</' + name, end + 1);
+        }
+        if (name === 'title' || name === 'textarea') {
+          // Escapable raw text: still visible text, but never markup.
+          flushText(end === -1 ? len : end);
+        }
+        i = textStart = end === -1 ? len : skipPast('>', end);
+      }
+    } else {
+      // A bare "<" that does not start markup is ordinary text.
+      i = lt + 1;
+    }
+  }
+  flushText(len);
+  return { tags, texts };
+}
 
 const pages = walk(root);
 const pageInfo = new Map(); // url path -> { file, ids:Set }
@@ -51,18 +154,18 @@ function urlForFile(file) {
 }
 
 for (const file of pages) {
-  const html = stripNonMarkup(readFileSync(file, 'utf8'));
+  const { tags, texts } = tokenize(readFileSync(file, 'utf8'));
   const ids = new Map();
-  for (const m of html.matchAll(/\s(?:id|name)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s"'>]+))/gi)) {
-    m[1] = m[1] ?? m[2] ?? m[3];
-    const tagStart = html.lastIndexOf('<', m.index);
-    const tag = html.slice(tagStart, m.index + 1);
-    // name= only counts as an anchor on <a name="...">
-    if (/^\s*name/i.test(m[0].trimStart()) && !/^<a\b/i.test(tag)) continue;
-    if (/^\s*id/i.test(m[0].trimStart())) ids.set(m[1], (ids.get(m[1]) || 0) + 1);
-    else if (!ids.has(m[1])) ids.set(m[1], 1);
+  for (const { name: tag, attrs } of tags) {
+    for (const { name, value } of attrs) {
+      if (!value || (name !== 'id' && name !== 'name')) continue;
+      const v = decode(value);
+      if (name === 'id') ids.set(v, (ids.get(v) || 0) + 1);
+      // name= only counts as an anchor on <a name="...">
+      else if (tag === 'a' && !ids.has(v)) ids.set(v, 1);
+    }
   }
-  pageInfo.set(urlForFile(file), { file, html, ids });
+  pageInfo.set(urlForFile(file), { file, tags, texts, ids });
 }
 
 // _redirects sources (simple prefix/splat match)
@@ -112,6 +215,9 @@ const problems = {
   placeholderText: [],
 };
 
+const LINK_TAGS = new Set(['a', 'link', 'area', 'img', 'source', 'script', 'iframe', 'form', 'use']);
+const LINK_ATTRS = new Set(['href', 'src', 'action', 'srcset', 'xlink:href']);
+
 const PLACEHOLDER_HREF = /^(#|javascript:\s*(void\(0\)|;)?|todo|tbd|placeholder|url|link|\$\{.*\}|\{\{.*\}\})$/i;
 const PLACEHOLDER_TEXT = [
   /lorem ipsum/i,
@@ -121,13 +227,13 @@ const PLACEHOLDER_TEXT = [
   /example\.com/i,
 ];
 
-for (const [url, { file, html, ids }] of pageInfo) {
+for (const [url, { file, tags, texts, ids }] of pageInfo) {
   const where = relative(join(root, '..'), file);
 
   for (const [id, count] of ids) if (count > 1) problems.duplicateId.push(`${where}: id="${id}" appears ${count} times`);
 
   // Visible text only, for placeholder copy.
-  const text = decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+  const text = decode(texts.join(' ')).replace(/\s+/g, ' ');
   for (const re of PLACEHOLDER_TEXT) {
     const m = text.match(re);
     if (m) {
@@ -137,12 +243,11 @@ for (const [url, { file, html, ids }] of pageInfo) {
   }
 
   const refs = [];
-  for (const m of html.matchAll(/<(a|link|area|img|source|script|iframe|form|use)\b([^>]*)>/gi)) {
-    const tag = m[1].toLowerCase();
-    const attrs = m[2];
-    for (const am of attrs.matchAll(/\s(href|src|action|srcset|xlink:href)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
-      const attr = am[1].toLowerCase();
-      const raw = decode((am[2] ?? am[3] ?? am[4] ?? '').trim());
+  for (const { name: tag, attrs, rawAttrs } of tags) {
+    if (!LINK_TAGS.has(tag)) continue;
+    for (const { name: attr, value } of attrs) {
+      if (!LINK_ATTRS.has(attr) || value === null) continue;
+      const raw = decode(value.trim());
       if (attr === 'srcset') {
         for (const part of raw.split(',')) {
           const u = part.trim().split(/\s+/)[0];
@@ -150,8 +255,8 @@ for (const [url, { file, html, ids }] of pageInfo) {
         }
       } else refs.push({ tag, attr, value: raw });
     }
-    if (tag === 'a' && !/\shref\s*=/i.test(attrs) && !/\s(id|name)\s*=/i.test(attrs)) {
-      problems.placeholder.push(`${where}: <a${attrs.slice(0, 80)}> has no href`);
+    if (tag === 'a' && !attrs.some((a) => a.name === 'href' || a.name === 'id' || a.name === 'name')) {
+      problems.placeholder.push(`${where}: <a${rawAttrs.slice(0, 80)}> has no href`);
     }
   }
 
