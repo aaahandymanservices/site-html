@@ -692,11 +692,15 @@ form button[type="submit"] {
   min-height: 48px;
 }
 
-/* Hero CTAs and any row that places two or more actions side by side should
-   stay compact on desktop so the buttons line up neatly without stretching
-   across the whole header. The hero header is the widest offender; the
-   `.flex-col.sm:flex-row` CTA rows below it use the same anchor classes and
-   inherit this cap. */
+/* Hero CTAs and equivalent pill button groups.
+   Every hero CTA and equivalent pill button across the site is normalized to:
+   - Consistent height (min-height: 52px)
+   - Consistent vertical and horizontal padding (14px 20px on desktop, 14px 16px on mobile)
+   - Consistent font-size (14px, weight 700)
+   - Consistent pill border-radius (9999px)
+   - Matching width in the same group (320px on desktop, full width on mobile)
+   - Clean single-line text (white-space: nowrap) with intact icons, colors, and centering. */
+.hero-cta-btn,
 header.hero .cta-button,
 header.hero .btn-craftsman,
 header.hero .aaa-btn,
@@ -706,6 +710,7 @@ header.ambient-glow-hero .aaa-btn,
 #pricing-hero .cta-button,
 #pricing-hero .btn-craftsman,
 #pricing-hero .aaa-btn,
+#pricing-hero .mt-8 a,
 #policy-hero .cta-button,
 #policy-hero .btn-craftsman,
 #policy-hero .aaa-btn,
@@ -715,18 +720,39 @@ header.ambient-glow-hero .aaa-btn,
 #estimate-hero .cta-button,
 #estimate-hero .btn-craftsman,
 #estimate-hero .aaa-btn,
+#care-hero .cta-button,
+#care-hero .btn-craftsman,
+#care-hero .aaa-btn,
 header.bg-gradient-to-r .cta-button,
 header.bg-gradient-to-r .btn-craftsman,
-header.bg-gradient-to-r .aaa-btn {
-  display: inline-flex;
-  width: auto;
-  max-width: 240px;
-  flex: 0 1 auto;
+header.bg-gradient-to-r .aaa-btn,
+.error-hero .cta-group a,
+#how-it-works .mt-8 a.aaa-btn,
+#emergency-rates .mt-8 a.aaa-btn,
+.cta-band a.aaa-btn,
+.cta-band a.btn-craftsman,
+.mid-cta-group a.aaa-btn,
+.mid-cta-group a.btn-craftsman {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  border-radius: 9999px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  padding: 14px 20px !important;
+  min-height: 52px !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  width: 320px !important;
+  max-width: 100% !important;
+  flex: 0 0 320px !important;
 }
 
 /* Mobile: full-width buttons are easier to tap on a phone and stack cleanly
-   under the hero copy. The hero cap above is reset here so a stacked hero CTA
-   can fill the column without being clipped at 240px. */
+   under the hero copy. Every button in the group matches at 100% width. */
 @media (max-width: 768px) {
   .cta-button,
   .btn-craftsman,
@@ -735,6 +761,7 @@ header.bg-gradient-to-r .aaa-btn {
     padding: 14px 20px;
   }
 
+  .hero-cta-btn,
   header.hero .cta-button,
   header.hero .btn-craftsman,
   header.hero .aaa-btn,
@@ -744,6 +771,7 @@ header.bg-gradient-to-r .aaa-btn {
   #pricing-hero .cta-button,
   #pricing-hero .btn-craftsman,
   #pricing-hero .aaa-btn,
+  #pricing-hero .mt-8 a,
   #policy-hero .cta-button,
   #policy-hero .btn-craftsman,
   #policy-hero .aaa-btn,
@@ -753,10 +781,36 @@ header.bg-gradient-to-r .aaa-btn {
   #estimate-hero .cta-button,
   #estimate-hero .btn-craftsman,
   #estimate-hero .aaa-btn,
+  #care-hero .cta-button,
+  #care-hero .btn-craftsman,
+  #care-hero .aaa-btn,
   header.bg-gradient-to-r .cta-button,
   header.bg-gradient-to-r .btn-craftsman,
-  header.bg-gradient-to-r .aaa-btn {
-    max-width: 100%;
+  header.bg-gradient-to-r .aaa-btn,
+  .error-hero .cta-group a,
+  #how-it-works .mt-8 a.aaa-btn,
+  #emergency-rates .mt-8 a.aaa-btn,
+  .cta-band a.aaa-btn,
+  .cta-band a.btn-craftsman,
+  .mid-cta-group a.aaa-btn,
+  .mid-cta-group a.btn-craftsman {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 auto !important;
+    font-size: 13.5px !important;
+    padding: 14px 16px !important;
+  }
+
+  /* List items that wrap a pill CTA (for example the pricing-policy
+     "on this page" jump menu) must also stretch, or the button's
+     width:100% resolves against a shrink-to-fit <li> instead of the
+     flex row and the group loses its matching widths on mobile. */
+  li:has(> a.aaa-btn),
+  li:has(> a.btn-craftsman),
+  li:has(> a.cta-button),
+  li:has(> a.hero-cta-btn) {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
   }
 
   /* Form submit buttons keep full width but inherit the same comfortable
