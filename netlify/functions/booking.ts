@@ -141,13 +141,13 @@ export default async (request: Request) => {
     // Basic email validation regex
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return errorJson("Please provide a valid email address.", 400);
+      return errorJson("Please enter a valid email address.", 400);
     }
 
     // Basic phone validation (at least 10 digits)
     const phoneClean = phone.replace(/\D/g, "");
     if (phoneClean.length < 10) {
-      return errorJson("Please provide a valid 10-digit phone number.", 400);
+      return errorJson("Please enter a valid 10-digit phone number.", 400);
     }
 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(bookingDate)) {
@@ -173,7 +173,7 @@ export default async (request: Request) => {
     // the service area and someone finds out on the morning of the visit.
     const location = zip ? resolveServiceLocation(zip) : null;
     if (zip && !location) {
-      return errorJson("Please provide a valid 5-digit ZIP code.", 400);
+      return errorJson("Please enter a valid 5-digit ZIP code.", 400);
     }
     if (location && !location.served) {
       return errorJson(

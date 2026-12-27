@@ -49,7 +49,7 @@ export default async (request: Request) => {
         return errorJson("Please enter your email address.", 400);
       }
       if (!isValidEmail(email)) {
-        return errorJson("Please provide a valid email address.", 400);
+        return errorJson("Please enter a valid email address.", 400);
       }
 
       return json(await getRedemptionStatus(email));
@@ -84,7 +84,7 @@ export default async (request: Request) => {
       return errorJson("Please enter your email address.", 400);
     }
     if (!isValidEmail(email)) {
-      return errorJson("Please provide a valid email address.", 400);
+      return errorJson("Please enter a valid email address.", 400);
     }
 
     // A submission that did not tick the box shouldn't burn the certificate.

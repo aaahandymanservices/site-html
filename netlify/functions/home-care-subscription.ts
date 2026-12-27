@@ -110,16 +110,16 @@ export default async (request: Request) => {
     }
 
     if (!customerName || !email || !phone || !plan) {
-      return errorJson("Please provide your name, email, phone number, and the plan you'd like.", 400);
+      return errorJson("Please enter your name, email, phone number, and the plan you'd like.", 400);
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return errorJson("Please provide a valid email address.", 400);
+      return errorJson("Please enter a valid email address.", 400);
     }
 
     if (phone.replace(/\D/g, "").length < 10) {
-      return errorJson("Please provide a valid 10-digit phone number.", 400);
+      return errorJson("Please enter a valid 10-digit phone number.", 400);
     }
 
     if (!isPlanSlug(plan)) {
@@ -135,7 +135,7 @@ export default async (request: Request) => {
     // house we cannot place on a route.
     const location = resolveServiceLocation(zip);
     if (!location) {
-      return errorJson("Please provide the 5-digit ZIP code of the home you'd like on the plan.", 400);
+      return errorJson("Please enter the 5-digit ZIP code of the home you'd like on the plan.", 400);
     }
     if (!location.served) {
       return errorJson(

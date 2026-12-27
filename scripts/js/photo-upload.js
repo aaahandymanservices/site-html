@@ -212,8 +212,8 @@
 
     if (file.type === 'image/gif' || /\.gif$/i.test(file.name || '')) {
       var gifError = new Error(
-        'Animated GIFs can’t be resized in your browser, and this one is ' +
-        formatBytes(file.size) + '. Please save it as a JPG or PNG first, or pick a smaller GIF.'
+        'This animated GIF is ' +
+        formatBytes(file.size) + ', which is too large to send. Save it as a JPG or PNG first, or pick a smaller GIF.'
       );
       // Callers that replace decode failures with their own wording still want
       // this one through: it names a fix the visitor can act on, where the

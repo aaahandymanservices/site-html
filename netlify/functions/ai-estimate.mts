@@ -195,7 +195,7 @@ export default async (request: Request) => {
     return new Response(null, { status: 204, headers: { allow: "POST, OPTIONS" } });
   }
   if (request.method !== "POST") {
-    return errorJson("This endpoint only accepts photo uploads for an estimate.", 405);
+    return errorJson("Please upload a photo so we can estimate the repair. Questions? Call (248) 385-3432.", 405);
   }
 
   try {
@@ -251,7 +251,7 @@ export default async (request: Request) => {
     if (zip) {
       location = resolveServiceLocation(zip);
       if (!location) {
-        return errorJson("Please provide a valid 5-digit ZIP code.", 400);
+        return errorJson("Please enter a valid 5-digit ZIP code.", 400);
       }
       if (!location.served) {
         return errorJson(
@@ -328,7 +328,7 @@ export default async (request: Request) => {
       console.error("Model returned non-JSON:", modelText.slice(0, 500));
       await cleanupStoredPhotos();
       return errorJson(
-        "The estimate came back in a format we couldn't read. Please try a clearer photo, or call us at (248) 385-3432.",
+        "We couldn't read the results for that photo. Please try a clearer photo, or call us at (248) 385-3432.",
         502,
       );
     }
@@ -462,7 +462,7 @@ function renderEstimateText(input: {
   }
 
   lines.push("");
-  lines.push("Technician Notes / Complications to Watch For:");
+  lines.push("What Could Affect the Final Price:");
   if (technicianNotes.length) {
     for (const n of technicianNotes) lines.push(`- ${n}`);
   } else {

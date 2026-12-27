@@ -470,7 +470,12 @@
 // light-background colors in site-theme.css and tighter top padding, and
 // book.html's "Upfront Rates" pill swapped its solid credit-card glyph for
 // fa-tags in the brand red. This bump refetches both for returning visitors.
-const CACHE_VERSION = 'v91';
+// v92 — copy-quality pass: user-facing strings on the shared scripts and
+// pages were reworded (see scripts/js/), and the navigation-failure fallback
+// below now names the next step instead of a bare "You are offline." sw.js
+// changed, so this bump evicts the old shell and asset caches for every
+// client.
+const CACHE_VERSION = 'v92';
 const SHELL_CACHE = `aaa-shell-${CACHE_VERSION}`;
 const ASSET_CACHE = `aaa-assets-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
@@ -646,7 +651,7 @@ async function handleNavigation(request) {
     const offline = await caches.match(OFFLINE_URL);
     if (offline) return offline;
 
-    return new Response('You are offline.', {
+    return new Response('You are offline. Reconnect and try again — or call (248) 385-3432.', {
       status: 503,
       statusText: 'Offline',
       headers: { 'Content-Type': 'text/plain; charset=utf-8' },

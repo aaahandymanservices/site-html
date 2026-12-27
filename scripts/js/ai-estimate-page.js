@@ -308,7 +308,7 @@
       } else if (n === 1) {
         countEl.textContent = '1 photo selected · add a wide shot and an extra angle for a better estimate.';
       } else {
-        countEl.textContent = n + ' photos selected · tap any filled slot to change or remove it.';
+        countEl.textContent = n + ' photos selected · select a photo to change or remove it.';
       }
     }
   };
@@ -613,10 +613,10 @@
     lines.push(
       '<p class="text-sm text-blue-300 mt-4"><strong>Preliminary Price Estimate:</strong> ' +
         priceLine +
-        ' <span class="text-xs text-blue-400">*(Labor + Materials)*</span></p>',
+        ' <span class="text-xs text-blue-400">(Labor + Materials)</span></p>',
     );
 
-    lines.push('<p class="text-sm text-blue-300 mt-5"><strong>Technician Notes / Complications to Watch For:</strong></p>');
+    lines.push('<p class="text-sm text-blue-300 mt-5"><strong>What Could Affect the Final Price:</strong></p>');
     if (estimate.technicianNotes && estimate.technicianNotes.length) {
       lines.push('<ul class="mt-1 space-y-1">');
       for (const n of estimate.technicianNotes) {
@@ -711,7 +711,7 @@
       } catch (err) {
         outputEl.innerHTML =
           '<div class="rounded-2xl border border-red-400 bg-red-950 px-5 py-4 text-sm text-red-100"><i class="fas fa-circle-exclamation mr-2 text-red-300" aria-hidden="true"></i>' +
-          escapeHtml(err.message || 'Something went wrong.') +
+          escapeHtml(err.message || 'We couldn\'t finish your estimate just now. Try again, or call (248) 385-3432.') +
           '<div class="mt-3"><a href="tel:+12483853432" class="inline-flex items-center gap-2 font-bold underline text-red-200 hover:text-white"><i class="fas fa-phone" aria-hidden="true"></i> Call (248) 385-3432</a></div></div>';
       } finally {
         setAnalyzing(false);

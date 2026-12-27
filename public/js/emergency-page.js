@@ -174,7 +174,7 @@
       if (t && t.disabled) return;
       var s = c.filter(function (i) { return $(i); });
       if (s.length) {
-        o(s.length === 1 ? s[0].label + " needs your attention before we can send this." : s.length + " fields need your attention before we can send this.", "error");
+        o(s.length === 1 ? "Please fix the highlighted field to send your request." : "Please fix the " + s.length + " highlighted fields to send your request.", "error");
         var i = document.getElementById(s[0].id);
         i && (i.focus(), i.scrollIntoView({ block: "center", behavior: "smooth" }));
         return;
@@ -190,7 +190,7 @@
           for (var i of f) g.push(await A.prepare(i, F));
         } catch (i) {
           p && p.classList.add("hidden");
-          L(i instanceof Error ? i.message : "One of your photos could not be prepared. Please try a different image.");
+          L(i instanceof Error ? i.message : "We couldn't process that photo. Please try a different image.");
           t && (t.disabled = !1, t.classList.remove("opacity-70", "cursor-not-allowed"));
           return;
         }
