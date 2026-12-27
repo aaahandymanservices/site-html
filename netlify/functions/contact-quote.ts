@@ -96,12 +96,12 @@ export default async (request: Request) => {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return errorJson("Please provide a valid email address.", 400);
+      return errorJson("Please enter a valid email address.", 400);
     }
 
     const phoneClean = phone.replace(/\D/g, "");
     if (phoneClean.length < 10) {
-      return errorJson("Please provide a valid 10-digit phone number.", 400);
+      return errorJson("Please enter a valid 10-digit phone number.", 400);
     }
 
     if (message.length < 10) {

@@ -65,7 +65,7 @@ export default async (request: Request) => {
     // Basic email validation regex
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return errorJson("Please provide a valid email address.", 400);
+      return errorJson("Please enter a valid email address.", 400);
     }
 
     // Try to see if they are already subscribed

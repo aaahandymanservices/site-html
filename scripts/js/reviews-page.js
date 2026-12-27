@@ -58,7 +58,7 @@
           showReviewsMessage('Owner access is on.', false);
           return true;
       } catch {
-          showReviewsMessage("We couldn't reach the server to check that key. Check your connection and try again.", true);
+          showReviewsMessage("We couldn't reach the server to check that password. Check your connection and try again.", true);
           return false;
       }
   };
@@ -92,7 +92,7 @@
       const title = document.getElementById('admin-access-title');
       const body = document.getElementById('admin-access-body');
       if (title) title.textContent = 'Turn off owner access?';
-      if (body) body.textContent = 'Owner access will be removed from this device. You can turn it back on any time with your key.';
+      if (body) body.textContent = 'Owner access will be removed from this device. You can turn it back on any time with your password.';
       if (adminDialogInput) adminDialogInput.classList.add('hidden');
       if (adminDialogConfirm) adminDialogConfirm.textContent = 'Turn Off';
       adminDialog.showModal();
@@ -173,7 +173,7 @@
                   // Dialog unavailable (older browser): fall back to verifying
                   // nothing -- the prompt() path is gone, so we cannot collect
                   // a key without the dialog. Surface a status message instead.
-                  showReviewsMessage('Open this page and tap Owner Access to enter your key.', true);
+                  showReviewsMessage('Open this page and tap Owner Access to enter your password.', true);
               }
           } else {
               verifyAdminKey(adminKeyFromUrl);
@@ -1860,7 +1860,7 @@
           })
           .then((payload) => {
               resetReviewsForm();
-              showReviewsMessage(isEditing ? 'Your review was updated.' : 'Thank you! Your photo and review were added successfully.', false);
+              showReviewsMessage(isEditing ? 'We\'ve updated your review.' : 'Thank you! Your photo and review are now live.', false);
               loadReviews();
           })
           .catch(error => {

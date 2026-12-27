@@ -96,7 +96,7 @@ const cleanAttributes = (value: FormDataEntryValue | null) =>
 
 const validateReviewFields = (customerName: string, location: string, projectType: string, review: string, rating: number) => {
   if (!customerName || !location || !projectType || !review || !Number.isInteger(rating) || rating < 1 || rating > 5) {
-    return "Please complete every review field.";
+    return "Please fill in your name, city, project type, rating, and review.";
   }
 
   return "";

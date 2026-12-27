@@ -509,8 +509,8 @@
           if (invalid.length) {
               setStatus(
                   invalid.length === 1
-                      ? `${invalid[0].label} needs your attention before we can send this.`
-                      : `${invalid.length} fields need your attention before we can send this.`,
+                      ? 'Please fix the highlighted field to send your request.'
+                      : `Please fix the ${invalid.length} highlighted fields to send your request.`,
                   'error'
               );
               const firstInvalid = document.getElementById(invalid[0].id);
@@ -547,7 +547,7 @@
                   }
               } catch (error) {
                   if (photoProgress) photoProgress.classList.add('hidden');
-                  showPhotoError(error instanceof Error ? error.message : 'One of your photos could not be prepared. Please try a different image.');
+                  showPhotoError(error instanceof Error ? error.message : 'We couldn\'t process that photo. Please try a different image.');
                   if (submitButton) {
                       submitButton.disabled = false;
                       submitButton.classList.remove('opacity-70', 'cursor-not-allowed');

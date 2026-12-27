@@ -264,8 +264,8 @@
           }
           setStatus(
               invalid.length === 1
-                  ? `${invalid[0].label} needs your attention before we can send this.`
-                  : `${invalid.length} fields need your attention before we can send this.`,
+                  ? 'Please fix the highlighted field to send your request.'
+                  : `Please fix the ${invalid.length} highlighted fields to send your request.`,
               'error'
           );
           const firstInvalid = document.getElementById(invalid[0].id);
@@ -301,7 +301,7 @@
                   body.set('photo', prepared, prepared.name);
               }
           } catch (error) {
-              showPhotoError(error instanceof Error ? error.message : 'That photo could not be prepared. Please choose a different image.');
+              showPhotoError(error instanceof Error ? error.message : 'We couldn\'t process that photo. Please choose a different image.');
               setStatus('Your report is ready to send — please replace or remove that photo first.', 'error');
               if (submitButton) {
                   submitButton.disabled = false;
@@ -338,7 +338,7 @@
       })
       .catch(() => {
           setStatus(
-              "Sorry — your report didn't go through. Please call us at (248) 385-3432 or email customer-care@aaahandyman.services and we'll pick it up right away.",
+              "Sorry — your request didn't go through. Please call us at (248) 385-3432 or email customer-care@aaahandyman.services and we'll pick it up right away.",
               'error'
           );
       })

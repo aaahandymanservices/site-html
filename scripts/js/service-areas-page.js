@@ -22,8 +22,8 @@
    * not check the two against each other.
    */
   var ZONES = {
-    A: { label: "Zone A", rate: "$170", blurb: "Strict 2-hour minimum: $100 first hr + $70 second hr; $70/hr after" },
-    B: { label: "Zone B", rate: "$215", blurb: "Strict 2-hour minimum: $145 first hr + $70 second hr; $70/hr after" }
+    A: { label: "Zone A", rate: "$170", blurb: "$100 first hr + $70 second hr; $70/hr after" },
+    B: { label: "Zone B", rate: "$215", blurb: "$145 first hr + $70 second hr; $70/hr after" }
   };
 
   var CITIES = [
@@ -174,7 +174,7 @@
         var bookHref = slug ? "/book?city=" + encodeURIComponent(city) : "/book";
         result.innerHTML =
           '<div class="zlr-badge"><i class="fas ' + icon + '" aria-hidden="true"></i> You are in ' + esc(z.label) + '!</div>' +
-          '<div class="zlr-rate">Service Call: ' + esc(z.rate) + ' 2-Hour Minimum <span style="font-weight:500">(' + esc(z.blurb) + ')</span></div>' +
+          '<div class="zlr-rate">Service Call: ' + esc(z.rate) + ' for 2 hours <span style="font-weight:500">(' + esc(z.blurb) + ')</span></div>' +
           '<div class="zlr-body">Great news — we serve <strong>' + esc(city) + '</strong> directly from our Waterford base.</div>' +
           '<a class="zlr-cta" href="' + esc(bookHref) + '"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book Service in ' + esc(city) +
           '</a> <a class="zlr-call" href="' + PHONE_HREF + '"><i class="fas fa-phone" aria-hidden="true"></i> or call ' + PHONE + '</a>';

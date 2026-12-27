@@ -30,7 +30,7 @@
         {
           "id": "smart-lock",
           "name": "Smart Lock & Deadbolt",
-          "desc": "App-connected deadbolt or keypad lock fitted to existing, aligned door prep and paired to your app.",
+          "desc": "Install an app-connected deadbolt or keypad lock on your existing door and pair it to your phone.",
           "hours": 2,
           "a": 170,
           "b": 215
@@ -46,7 +46,7 @@
         {
           "id": "smart-switch",
           "name": "Smart Switches & Plugs",
-          "desc": "Swapping standard switches or outlets for smart controls and setting up the app ecosystem.",
+          "desc": "Swap standard switches or outlets for smart controls and connect them to your phone.",
           "hours": 2,
           "a": 170,
           "b": 215
@@ -98,7 +98,7 @@
         {
           "id": "locks",
           "name": "Door Locks & Deadbolts",
-          "desc": "Standard lockset or deadbolt swap on existing correctly aligned door prep.",
+          "desc": "Standard lockset or deadbolt swap on an existing, correctly aligned door.",
           "hours": 2,
           "a": 170,
           "b": 215

@@ -175,7 +175,7 @@
       if (honeypotField) payload['plan-bot-field'] = honeypotField.value;
 
       if (!OAKLAND_ZIP.test(payload.zip)) {
-        setError('Quarterly plans are Oakland County only. Call (248) 385-3432 if you are just outside it.');
+        setError('Quarterly plans are for Oakland County homes. Call (248) 385-3432 if you\'re just outside the county.');
         return;
       }
 

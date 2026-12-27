@@ -44,7 +44,7 @@
             '<p class="text-gray-500 text-sm mt-1">Enter your zip code and we\'ll set your zone automatically, or choose it below.</p>' +
             '<div class="mt-4 flex flex-col sm:flex-row gap-3">' +
               '<input id="quote-zip" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" maxlength="5" placeholder="e.g. 48327" ' +
-                'aria-label="Zip code" class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-red-600 text-base font-semibold" />' +
+                'aria-label="ZIP code" class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-red-600 text-base font-semibold" />' +
               '<div class="grid grid-cols-2 gap-2 sm:w-64" role="group" aria-label="Choose service zone">' +
                 '<button type="button" data-zone="A" class="quote-zone-btn px-3 py-3 rounded-xl border-2 font-bold text-sm transition">Zone A<span class="block text-[11px] font-semibold opacity-80">' + money(state.zoneMinimum.A) + ' 2-hour min</span></button>' +
                 '<button type="button" data-zone="B" class="quote-zone-btn px-3 py-3 rounded-xl border-2 font-bold text-sm transition">Zone B<span class="block text-[11px] font-semibold opacity-80">' + money(state.zoneMinimum.B) + ' 2-hour min</span></button>' +
@@ -77,7 +77,7 @@
               '<a id="quote-book" href="/book?service=General%20Estimate" class="aaa-btn flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-3.5 rounded-xl transition shadow-lg">' +
                 '<i class="fas fa-calendar-check" aria-hidden="true"></i> Book these tasks</a>' +
               '<a href="/ai-estimate" class="aaa-btn flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-red-500/40 text-white font-bold px-5 py-3 rounded-xl transition shadow-md">' +
-                '<i class="fas fa-camera text-red-400" aria-hidden="true"></i> Snap photo for AI estimate</a>' +
+                '<i class="fas fa-camera text-red-400" aria-hidden="true"></i> Snap a photo for an AI estimate</a>' +
               '<a href="tel:+12483853432" class="aaa-btn flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-5 py-3.5 rounded-xl transition shadow-lg shadow-green-600/30">' +
                 '<i class="fas fa-phone" aria-hidden="true"></i> Call (248) 385-3432</a>' +
             '</div>' +
@@ -225,7 +225,7 @@
     } else if (query.length >= 5) {
       state.matchCity = null;
       msg.className = 'mt-3 text-sm font-semibold p-3 rounded-xl bg-red-50 text-red-800 border border-red-200';
-      msg.innerHTML = '<i class="fas fa-info-circle mr-1" aria-hidden="true"></i> Zip not listed. We serve all of Oakland County, MI — pick a zone above or ' +
+      msg.innerHTML = '<i class="fas fa-info-circle mr-1" aria-hidden="true"></i> That ZIP isn\'t in our list yet — we still serve all of Oakland County. Pick Zone A or Zone B above, or ' +
         '<a href="tel:+12483853432" class="underline font-bold">call to confirm</a>.';
     } else {
       msg.classList.add('hidden');
@@ -286,6 +286,6 @@
     .catch(() => {
       root.innerHTML = '<div class="bg-red-50 border border-red-200 text-red-800 rounded-2xl p-6 text-center text-sm font-semibold">' +
         'Our instant calculator isn\'t loading right now. <a href="/book" class="underline font-bold">Book online</a> or call ' +
-        '<a href="tel:+12483853432" class="underline font-bold">(248) 385-3432</a> for a fast quote.</div>';
+        '<a href="tel:+12483853432" class="underline font-bold">(248) 385-3432</a> for a fast estimate.</div>';
     });
 })();
