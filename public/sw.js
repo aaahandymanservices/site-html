@@ -466,7 +466,11 @@
 // v90 — the $49/month Maintenance Membership left the site. home.js and
 // contact-page.js changed behind unchanged pathnames, and the package-card
 // row in site-theme.css now caps at two cards, so this bump refetches them.
-const CACHE_VERSION = 'v90';
+// v91 — /book visual repairs: the booking section's breadcrumb got readable
+// light-background colors in site-theme.css and tighter top padding, and
+// book.html's "Upfront Rates" pill swapped its solid credit-card glyph for
+// fa-tags in the brand red. This bump refetches both for returning visitors.
+const CACHE_VERSION = 'v91';
 const SHELL_CACHE = `aaa-shell-${CACHE_VERSION}`;
 const ASSET_CACHE = `aaa-assets-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
