@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { getUnifiedNav } from './unified-nav.mjs';
 import { escapeHtml as esc, jsonLdScript } from './html-escape.mjs';
+import { OPENING_HOURS_SPEC, FOOTER_HOURS_LI } from './business-hours.mjs';
 import { ASSET_VERSION, ICONS_CSS_VERSION } from './asset-version.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -95,7 +96,8 @@ function jsonLd(service) {
         'https://www.facebook.com/AAAHandymanServicesLLC',
         'https://maps.app.goo.gl/uqK9xsJj4UX5tW4W7',
         'https://www.yelp.com/biz/aaa-handyman-services-waterford-township'
-      ]
+      ],
+      openingHoursSpecification: OPENING_HOURS_SPEC
     },
     areaServed: CITIES_LIST.map((city) => ({ '@type': 'City', name: `${city.name}, MI` })),
     hasOfferCatalog: {
@@ -593,6 +595,7 @@ ${faqs.map((f) => `                    <article class="bg-white border border-sl
                         <li><a href="tel:${PHONE_TEL}" class="inline-flex items-center gap-3 hover:text-white transition"><i class="fas fa-phone text-green-500 w-4 text-center" aria-hidden="true"></i>${PHONE_DISPLAY}</a></li>
                         <li><a href="mailto:contact@aaahandyman.services" class="inline-flex items-center gap-3 hover:text-white transition break-all"><i class="fas fa-envelope text-blue-500 w-4 text-center" aria-hidden="true"></i>contact@aaahandyman.services</a></li>
                         <li class="flex items-center justify-center md:justify-start gap-3"><i class="fas fa-map-marker-alt text-red-500 w-4 text-center" aria-hidden="true"></i>Waterford, MI &middot; Oakland County</li>
+                        ${FOOTER_HOURS_LI}
                     </ul>
                     <a href="/book?service=${enc(service.formService)}" data-plain-booking-link class="mt-5 inline-flex items-center gap-3 text-sm hover:text-white transition"><i class="fas fa-calendar-check text-yellow-500 w-4 text-center" aria-hidden="true"></i>Book Online Now</a>
                 </div>
