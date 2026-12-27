@@ -5695,3 +5695,50 @@ span.gcal-cta > a {
   white-space: nowrap;
   border: 0;
 }
+
+/* ---------------------------------------------------------------------------
+ * /book — breadcrumb contrast and hero spacing
+ *
+ * The booking section sits on the page's light gray-50 background, but its
+ * breadcrumb kept the classes the dark-hero pages use: the muted "Home" and
+ * separator painted blue-200 and the active item white, which measured about
+ * 1.05:1 against the background -- unreadable. Every other page's breadcrumb
+ * still lives on a dark hero where white text is correct, so these rules are
+ * scoped to #booking-section rather than to the breadcrumb markup.
+ * ------------------------------------------------------------------------ */
+
+/* Muted "Home /": gray-500 keeps it secondary and lands at 4.63:1 on
+ * gray-50, above the 4.5:1 AA floor for the 14px crumb text. */
+#booking-section nav[aria-label="Breadcrumb"] {
+  color: #6b7280;
+}
+
+#booking-section nav[aria-label="Breadcrumb"] a {
+  color: inherit;
+}
+
+/* Hover lands on the brand crimson the header nav links hover to (7.03:1),
+ * overriding the dark-hero hover:text-white utility. */
+#booking-section nav[aria-label="Breadcrumb"] a:hover,
+#booking-section nav[aria-label="Breadcrumb"] a:focus-visible {
+  color: #a61f2e;
+}
+
+/* The active crumb is the only .font-semibold span in the row; #111827 is
+ * the body/heading ink (16.98:1), replacing its text-white utility. */
+#booking-section nav[aria-label="Breadcrumb"] span.font-semibold {
+  color: #111827;
+}
+
+/* The section's py-12 / sm:py-16 utilities left roughly a grid-gap of dead
+ * space between the header's bottom border and the breadcrumb. Pull the top
+ * edge up while the bottom padding keeps the section's rhythm. */
+#booking-section {
+  padding-top: 2rem;
+}
+
+@media (min-width: 640px) {
+  #booking-section {
+    padding-top: 2.5rem;
+  }
+}

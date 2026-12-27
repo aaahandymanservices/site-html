@@ -270,8 +270,16 @@
  * longer wires the retired membership dialog, contact-page.js dropped its
  * membership blurb, and site-theme.css caps the two remaining package cards.
  * This bump and CACHE_VERSION v90 refetch them for returning visitors.
+ *
+ * 20261227b — /book visual repairs: the booking section's breadcrumb kept the
+ * dark-hero text colors (white active crumb, blue-200 "Home") on the page's
+ * light background, so site-theme.css now scopes readable colors to
+ * #booking-section, and the section's top padding tightened. The feature
+ * pills' middle icon swapped the solid credit-card glyph — which renders as
+ * a filled block — for fa-tags in the brand red. This bump and CACHE_VERSION
+ * v91 refetch them for returning visitors.
  */
-export const ASSET_VERSION = '20261227a';
+export const ASSET_VERSION = '20261227b';
 
 /*
  * The icon stylesheet is generated from the glyphs the pages actually use
