@@ -422,7 +422,7 @@
 // city field. Home page markup, the theme stylesheet, and site.js all changed,
 // so this bump evicts the old shell and assets for every client.
 // v79 — the home page's three pricing cards (4-Hour, 6-Hour, Maintenance
-// Membership) now share one non-wrapping flex row on desktop and a single
+// retired membership) now share one non-wrapping flex row on desktop and a single
 // stacked column on mobile. The theme stylesheet changed behind its unchanged
 // pathname, so a returning visitor holding v78 would keep last deploy's
 // stylesheet for another year. This bump evicts the old shell and asset
@@ -463,7 +463,10 @@
 // (/images/logo-round-nbg-176.webp) instead of the 1.3 MB 1024px PNG, which
 // every first visit used to download in the background during install.
 // page-boot.js and home.js changed behind unchanged pathnames as well.
-const CACHE_VERSION = 'v89';
+// v90 — the $49/month Maintenance Membership left the site. home.js and
+// contact-page.js changed behind unchanged pathnames, and the package-card
+// row in site-theme.css now caps at two cards, so this bump refetches them.
+const CACHE_VERSION = 'v90';
 const SHELL_CACHE = `aaa-shell-${CACHE_VERSION}`;
 const ASSET_CACHE = `aaa-assets-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';

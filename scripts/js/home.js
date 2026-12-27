@@ -368,18 +368,17 @@
   })();
 })();
 
-/* ---- Maintenance membership dialog ---- */
 /*
  * A shared focus trap for the home page's <dialog> modals. Native
  * showModal() keeps browser focus inside a dialog while the user tabs, but
- * only in browsers that implement it -- and the two dialogs here also open
+ * only in browsers that implement it -- and the quick-view dialog also opens
  * with a body-scroll lock that survives a fallback open path (setAttribute).
  * The trap keeps Tab cycling through the dialog's own focusable elements in
  * every browser and returns focus to the opener on close, so keyboard users
  * are never stranded behind the overlay.
  *
- * Defined at file scope so both the membership and quick-view dialog blocks
- * below can wire it to their modal.
+ * Defined at file scope so the quick-view dialog, loaded later, can wire it
+ * to its modal.
  */
 function trapDialogFocus(modal) {
     if (!modal) return;
@@ -400,33 +399,6 @@ function trapDialogFocus(modal) {
       }
     });
 }
-
-(function () {
-    const modal = document.getElementById('membership-modal');
-    if (!modal) return;
-    let membershipOpener = null;
-    if (typeof modal.showModal !== 'function') return;
-    const openers = document.querySelectorAll('[data-membership-open]');
-    const closers = modal.querySelectorAll('[data-membership-close]');
-
-    openers.forEach((btn) => btn.addEventListener('click', () => {
-        membershipOpener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        modal.showModal();
-        document.body.style.overflow = 'hidden';
-    }));
-    closers.forEach((btn) => btn.addEventListener('click', () => modal.close()));
-
-    // Close when the backdrop (area outside the card) is clicked.
-    modal.addEventListener('click', (event) => {
-        if (event.target === modal) modal.close();
-    });
-    modal.addEventListener('close', () => {
-        document.body.style.overflow = '';
-        if (membershipOpener && membershipOpener.isConnected) membershipOpener.focus();
-        membershipOpener = null;
-    });
-    trapDialogFocus(modal);
-})();
 
 /* ---- Service quick-view dialog: lazy loader ----
  *

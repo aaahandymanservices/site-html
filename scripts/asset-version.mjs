@@ -265,8 +265,13 @@
  * 12s idle fallback; home.js loads the quick-view dialog and ZIP checker on
  * interaction or proximity instead of short fixed timers. Both changed behind
  * unchanged pathnames, so this bump and CACHE_VERSION v89 refetch them.
+ *
+ * 20261227a — the $49/month Maintenance Membership left the site. home.js no
+ * longer wires the retired membership dialog, contact-page.js dropped its
+ * membership blurb, and site-theme.css caps the two remaining package cards.
+ * This bump and CACHE_VERSION v90 refetch them for returning visitors.
  */
-export const ASSET_VERSION = '20261215a';
+export const ASSET_VERSION = '20261227a';
 
 /*
  * The icon stylesheet is generated from the glyphs the pages actually use

@@ -2118,7 +2118,7 @@ a[href^="mailto:"] {
  * equal share of the row's width, and stack in a single column on phones.
  *
  * This is a grid rather than a flex row because the rows do not all hold the
- * same number of cards -- the home page runs three (4-hour, 6-hour, membership)
+ * same number of cards -- the home page runs two (4-hour and 6-hour)
  * while the rates page has rows of three and of four -- and `auto-fit` fits as
  * many equal columns as the container can give a readable width to, without
  * each row having to declare its own count. The 16rem floor is what makes the
@@ -2170,10 +2170,10 @@ a[href^="mailto:"] {
  * The 4-Hour and 6-Hour package cards on the home page (the
  * `pricing-card-row--packages` variant) sit side by side in a single flex row
  * on desktop screens. Unlike the general `.pricing-card-row`, this row always
- * holds exactly three cards, so a flex row is simpler than a grid: `nowrap`
+ * holds exactly two cards, so a flex row is simpler than a grid: `nowrap`
  * keeps them all on one line, `flex: 1 1 0` gives every card an equal share of
  * the row regardless of its content, and `align-items: stretch` (the flex
- * default) makes the three cards equal in height so their call-to-action
+ * default) makes the cards equal in height so their call-to-action
  * blocks, pinned with `mt-auto` inside each card, line up across the row.
  *
  * Mobile reverses to a single stacked column: `flex-direction: column` and
@@ -2194,6 +2194,10 @@ a[href^="mailto:"] {
   flex-direction: column;
   gap: 1.5rem;
   align-items: stretch;
+  /* Two cards, not three: the 52rem cap keeps the row from stretching into
+     a pair of oversized panels on a wide screen. */
+  max-width: 52rem;
+  margin-inline: auto;
 }
 
 .pricing-card-row--packages > * {
@@ -2201,7 +2205,7 @@ a[href^="mailto:"] {
   min-width: 0;
 }
 
-/* Desktop screens: the three package cards side by side in one row,
+/* Desktop screens: the two package cards side by side in one row,
    equal in height, with one consistent gap between them. */
 @media (min-width: 768px) {
   .pricing-card-row--packages {

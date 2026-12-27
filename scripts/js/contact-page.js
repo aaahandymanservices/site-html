@@ -33,10 +33,6 @@
       });
   }
   const PACKAGE_DESCRIPTIONS = {
-      "Maintenance Membership": {
-          text: "Scheduled seasonal visits, priority booking, and member pricing all year long for $49/mo.",
-          link: "/rates#time-packages"
-      },
       "4-Hour Handyman Package": {
           text: "4 Hours of reserved labor to work straight through a punch list of smaller repairs, adjustments, or upgrades. Save $31!",
           link: "/rates#packages"
