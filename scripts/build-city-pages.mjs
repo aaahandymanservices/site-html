@@ -378,8 +378,6 @@ ${getUnifiedNav('service-areas')}
             <nav aria-label="Breadcrumb" class="text-sm text-blue-200 mb-4">
                 <a href="/" class="hover:text-white">Home</a>
                 <span class="mx-2">/</span>
-                <a href="/service-areas" class="hover:text-white">Service Areas</a>
-                <span class="mx-2">/</span>
                 <span class="text-white font-semibold">${esc(city.name)}</span>
             </nav>
             <div class="badge-craftsman text-xs sm:text-base mb-3 inline-flex">${esc(city.region)} &middot; Oakland County, MI</div>
