@@ -70,7 +70,13 @@
 
   function isAccepted(file) {
     if (!file) return false;
-    return TYPES.indexOf(file.type) !== -1 || EXTENSIONS.test(file.name || '');
+    return (
+      TYPES.indexOf(file.type) !== -1 ||
+      EXTENSIONS.test(file.name || '') ||
+      file.type === 'image/heic' ||
+      file.type === 'image/heif' ||
+      /\.(heic|heif)$/i.test(file.name || '')
+    );
   }
 
   /*

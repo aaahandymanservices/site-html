@@ -54,8 +54,8 @@
     <meta name=twitter:image content=https://aaahandyman.services/logo-banner.jpg>
 
     <link rel=dns-prefetch href=https://www.googletagmanager.com>
-    <link rel="stylesheet" href="/css/tailwind.css?v=20261227a">
-    <link rel="stylesheet" href="/css/site-theme.css?v=20261227a">
+    <link rel="stylesheet" href="/css/tailwind.css?v=20261227b">
+    <link rel="stylesheet" href="/css/site-theme.css?v=20261227b">
     <link rel=stylesheet href="/css/print-assessment.css?v=20260903c">
 
     <link rel=preload href="/css/icons.css?v=20260815a" as=style fetchpriority=low onload='this.onload=null,this.rel="stylesheet"'>
@@ -78,7 +78,7 @@
     <div class="new-customer-banner__inner">
         <p class="new-customer-banner__copy">
             <span class="new-customer-banner__icon" aria-hidden="true">🎁</span>
-            <span><strong class="new-customer-banner__lead">New Customer Special:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> applicable toward a follow-up service call!</span>
+            <span><strong class="new-customer-banner__lead">New Customer Special:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> toward a follow-up service call!</span>
         </p>
         <a class="new-customer-banner__cta" href="/book" data-ncb-cta>Claim My $50 Loyalty Credit<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"></path></svg></a>
     </div>
@@ -130,7 +130,8 @@
             <a href="/reviews" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Reviews</a>
             <a href="/careers" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Careers</a>
             <a href="/contact" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Contact</a>
-            <button type="button" class="w-full text-left flex items-center gap-2.5 text-gray-800 font-medium py-2.5 px-3 hover:bg-red-50 hover:text-red-600 rounded-xl transition cursor-pointer" onclick="if(window.__aaaOpenChat){window.__aaaOpenChat();}"><i class="fas fa-comments text-red-600 text-lg" aria-hidden="true"></i><span>AI Chat Assistant</span></button>
+            <a href="/ai-estimate" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">AI Repair Estimator</a>
+            <button type="button" class="w-full text-left flex items-center gap-2.5 text-gray-800 font-medium py-2.5 px-3 hover:bg-red-50 hover:text-red-600 rounded-xl transition cursor-pointer" onclick="if(typeof window.__aaaOpenChat==='function'){window.__aaaOpenChat();}else{window.__aaaPendingOpenChat=true;}"><i class="fas fa-comments text-red-600 text-lg" aria-hidden="true"></i><span>AI Chat Assistant</span></button>
         </div>
 
         <div class="pt-3 border-t border-gray-100 flex flex-col gap-3">
@@ -621,8 +622,8 @@
         </form>
     </dialog>
     <script>(()=>{var r=document.querySelectorAll(".checklist-item"),s=document.getElementById("progress-text"),i=document.getElementById("progress-percent"),a=document.getElementById("progress-bar"),e=document.getElementById("reset-checklist");if(r.length){var c={};try{c=JSON.parse(localStorage.getItem("aging_in_place_checklist")||"{}")}catch(e){console.error("Failed to read checklist state",e)}window.__doReset=function(){c={};try{localStorage.removeItem("aging_in_place_checklist")}catch(e){}r.forEach(function(e){e.classList.remove("checked"),(e=e.querySelector(".web-checkbox"))&&(e.classList.remove("bg-green-600","border-green-600","text-white"),e.classList.add("border-gray-300","bg-white","text-transparent"))}),d()},r.forEach(function(n,e){var r="item_"+e,t=(n.querySelector("h4")||n.querySelector("p"),n.style.display="flex",n.style.alignItems="flex-start",n.style.gap="14px",document.createElement("div"));for(t.className="flex-1";n.firstChild;)t.appendChild(n.firstChild);(e=document.createElement("div")).className="flex-shrink-0 mt-1 flex items-center justify-center";var s=document.createElement("div"),i=(s.className="web-checkbox w-6 h-6 rounded-lg border-2 border-gray-300 flex items-center justify-center transition-all bg-white text-transparent",s.innerHTML='<i class="fas fa-check text-xs" aria-hidden="true"></i>',document.createElement("div"));i.className="print-checkbox hidden",e.appendChild(s),e.appendChild(i),n.appendChild(e),n.appendChild(t),c[r]&&(n.classList.add("checked"),s.classList.add("bg-green-600","border-green-600","text-white"),s.classList.remove("border-gray-300","bg-white","text-transparent")),n.addEventListener("click",function(e){if("A"!==e.target.tagName&&!e.target.closest("a")){var t=n.classList.toggle("checked");c[r]=t;try{localStorage.setItem("aging_in_place_checklist",JSON.stringify(c))}catch(e){}t?(s.classList.add("bg-green-600","border-green-600","text-white"),s.classList.remove("border-gray-300","bg-white","text-transparent")):(s.classList.remove("bg-green-600","border-green-600","text-white"),s.classList.add("border-gray-300","bg-white","text-transparent")),d()}})}),e&&e.addEventListener("click",function(){var e;window.__resetDlg&&"function"==typeof window.__resetDlg.showModal?(window.__resetDlg.showModal(),(e=document.getElementById("reset-checklist-confirm"))&&setTimeout(function(){e.focus()},30)):window.__doReset()}),d()}function d(){var n=0,e=(r.forEach(function(e,t){e.classList.contains("checked")&&n++}),r.length),t=Math.round(n/e*100);s&&(s.innerText=n+" of "+e+" items checked"),i&&(i.innerText=t+"%"),a&&(a.style.width=t+"%")}})(),(()=>{var e=document.getElementById("reset-checklist-dialog"),t=document.getElementById("reset-checklist-confirm"),n=document.getElementById("reset-checklist-cancel");window.__resetDlg=e,t&&t.addEventListener("click",function(){e.close(),window.__doReset()}),n&&n.addEventListener("click",function(){e.close()})})();var leadForm=document.getElementById("lead-magnet-form"),successMsg=document.getElementById("lead-success-msg"),errorMsg=document.getElementById("lead-error-msg"),submitBtn=document.getElementById("lead-submit-btn"),printBtn=document.getElementById("print-assessment-btn");function printAssessmentKit(){window.requestAnimationFrame(function(){window.requestAnimationFrame(function(){window.print()})})}printBtn&&printBtn.addEventListener("click",printAssessmentKit),leadForm&&leadForm.addEventListener("submit",function(e){e.preventDefault(),errorMsg.classList.add("hidden"),submitBtn&&(submitBtn.disabled=!0,submitBtn.innerHTML='<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Preparing Your Kit...');var e=document.getElementById("lead-name").value,t=document.getElementById("lead-email").value;fetch("/api/seasonal-subscription",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:e,email:t,source:"aging_in_place_pdf"})}).then(function(t){return t.json().then(function(e){if(t.ok)return e;throw new Error(e.error||"Failed to submit subscription.")})}).then(function(e){leadForm.classList.add("hidden"),successMsg.classList.remove("hidden"),printAssessmentKit()}).catch(function(e){errorMsg.innerText=e.message||"An error occurred. Please try again.",errorMsg.classList.remove("hidden"),submitBtn&&(submitBtn.disabled=!1,submitBtn.innerHTML='<i class="fas fa-file-pdf" aria-hidden="true"></i> Get Checklist &amp; Print')})})</script>
-    <script src="/js/page-boot.js?v=20261227a" defer></script>
-    <script src="/js/site.js?v=20261227a" defer></script>
-    <script src="/js/chat-loader.js?v=20261227a" defer></script>
+    <script src="/js/page-boot.js?v=20261227b" defer></script>
+    <script src="/js/site.js?v=20261227b" defer></script>
+    <script src="/js/chat-loader.js?v=20261227b" defer></script>
 
 

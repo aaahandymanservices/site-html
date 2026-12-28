@@ -269,8 +269,8 @@
     </script>
 
     <link rel=dns-prefetch href=https://www.googletagmanager.com>
-    <link rel="stylesheet" href="/css/tailwind.css?v=20261227a">
-    <link rel="stylesheet" href="/css/site-theme.css?v=20261227a">
+    <link rel="stylesheet" href="/css/tailwind.css?v=20261227b">
+    <link rel="stylesheet" href="/css/site-theme.css?v=20261227b">
     <link rel=preload href="/css/icons.css?v=20260815a" as=style fetchpriority=low onload='this.onload=null,this.rel="stylesheet"'>
     <noscript><link rel=stylesheet href="/css/icons.css?v=20260815a"></noscript>
 
@@ -343,7 +343,8 @@
             <a href="/reviews" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Reviews</a>
             <a href="/careers" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Careers</a>
             <a href="/contact" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Contact</a>
-            <button type="button" class="w-full text-left flex items-center gap-2.5 text-gray-800 font-medium py-2.5 px-3 hover:bg-red-50 hover:text-red-600 rounded-xl transition cursor-pointer" onclick="if(window.__aaaOpenChat){window.__aaaOpenChat();}"><i class="fas fa-comments text-red-600 text-lg" aria-hidden="true"></i><span>AI Chat Assistant</span></button>
+            <a href="/ai-estimate" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">AI Repair Estimator</a>
+            <button type="button" class="w-full text-left flex items-center gap-2.5 text-gray-800 font-medium py-2.5 px-3 hover:bg-red-50 hover:text-red-600 rounded-xl transition cursor-pointer" onclick="if(typeof window.__aaaOpenChat==='function'){window.__aaaOpenChat();}else{window.__aaaPendingOpenChat=true;}"><i class="fas fa-comments text-red-600 text-lg" aria-hidden="true"></i><span>AI Chat Assistant</span></button>
         </div>
 
         <div class="pt-3 border-t border-gray-100 flex flex-col gap-3">
@@ -1334,9 +1335,9 @@
 
     <button id=back-to-top type=button aria-label="Back to top" class="fixed bottom-6 left-6 z-50 hidden h-12 w-12 items-center justify-center rounded-full bg-red-600 text-white shadow-lg shadow-red-600/30 hover:bg-red-700 transition"><i class="fas fa-arrow-up" aria-hidden=true></i></button>
 
-    <script src="/js/page-boot.js?v=20261227a" defer></script>
-    <script src="/js/site.js?v=20261227a" defer></script>
-    <script src="/js/chat-loader.js?v=20261227a" defer></script>
+    <script src="/js/page-boot.js?v=20261227b" defer></script>
+    <script src="/js/site.js?v=20261227b" defer></script>
+    <script src="/js/chat-loader.js?v=20261227b" defer></script>
     <script>(()=>{var n,e,r=Array.prototype.slice.call(document.querySelectorAll("details[data-svc-group]"));function o(t,e){var n=(t=>{if(!t||t.length<2)return null;var e;try{e=document.querySelector(t)}catch(t){return null}return e?{target:e,group:e.closest("details[data-svc-group]")}:null})(t);n&&(n.group&&!n.group.open&&(n.group.open=!0),e)&&window.requestAnimationFrame(function(){n.target.scrollIntoView({block:"start"})})}function a(){var t=r.every(function(t){return t.open});n.setAttribute("aria-expanded",t?"true":"false"),e&&(e.textContent=t?"Collapse all":"Expand all")}r.length&&(o(window.location.hash,!0),window.addEventListener("hashchange",function(){o(window.location.hash,!0)}),document.addEventListener("click",function(t){(t=t.target.closest?t.target.closest('a[href^="#"]'):null)&&o(t.getAttribute("href"),!1)}),n=document.querySelector("[data-svc-toggle-all]"),e=document.querySelector("[data-svc-toggle-label]"),n)&&(n.addEventListener("click",function(){var e="true"!==n.getAttribute("aria-expanded");r.forEach(function(t){t.open=e}),a()}),r.forEach(function(t){t.addEventListener("toggle",a)}),a())})()</script>
 
 

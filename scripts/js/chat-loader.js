@@ -4,7 +4,7 @@
   if (window.__aaaChatLoaderReady || window.__aaaChatWidgetLoaded) return;
 
   var path = location.pathname.replace(/\.html$/, "").replace(/\/+$/, "");
-  if (path === "/contact") return;
+  var isContact = path === "/contact";
 
   window.__aaaChatLoaderReady = true;
 
@@ -122,15 +122,22 @@
 
   window.__aaaOpenChat = openChat;
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initChatFab, { once: true });
-  } else {
-    initChatFab();
+  if (window.__aaaPendingOpenChat) {
+    delete window.__aaaPendingOpenChat;
+    openChat();
   }
 
-  ["pointerdown", "keydown", "touchstart"].forEach(function (e) {
-    window.addEventListener(e, function () {
+  if (!isContact) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initChatFab, { once: true });
+    } else {
       initChatFab();
-    }, { once: true, passive: true });
-  });
+    }
+
+    ["pointerdown", "keydown", "touchstart"].forEach(function (e) {
+      window.addEventListener(e, function () {
+        initChatFab();
+      }, { once: true, passive: true });
+    });
+  }
 })();
