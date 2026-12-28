@@ -205,7 +205,7 @@
   }
   function renderBot(el, text) {
     var source = String(text == null ? "" : text);
-    var tokenPattern = /\*\*(.+?)\*\*|\[([^\]]+?)\]\((https?:\/\/[^\s)]+)\)/g;
+    var tokenPattern = /\*\*(.+?)\*\*|\[([^\]]+?)\]\((https?:\/\/[^\s)]+)\)|\b(Try AI Estimator|AI Estimator)\b|\b(Book Online)\b|((?:\+?1[-.\s]?)?\(?248\)?[-.\s]?385[-.\s]?3432)/gi;
     var fragment = document.createDocumentFragment();
     var lastIndex = 0;
     var match;
@@ -219,13 +219,28 @@
         var strong = document.createElement("strong");
         strong.textContent = match[1];
         fragment.appendChild(strong);
-      } else {
+      } else if (match[2] != null) {
         var link = document.createElement("a");
         link.textContent = match[2];
         link.href = match[3];
         link.target = "_blank";
         link.rel = "noopener";
         fragment.appendChild(link);
+      } else if (match[4] != null) {
+        var aiLink = document.createElement("a");
+        aiLink.textContent = match[4];
+        aiLink.href = "/ai-estimate";
+        fragment.appendChild(aiLink);
+      } else if (match[5] != null) {
+        var bookLink = document.createElement("a");
+        bookLink.textContent = match[5];
+        bookLink.href = "/book";
+        fragment.appendChild(bookLink);
+      } else if (match[6] != null) {
+        var phoneLink = document.createElement("a");
+        phoneLink.textContent = match[6];
+        phoneLink.href = "tel:+12483853432";
+        fragment.appendChild(phoneLink);
       }
 
       lastIndex = tokenPattern.lastIndex;
@@ -304,6 +319,24 @@
     input.focus();
   }
 
+  function syncVisualViewport() {
+    if (window.innerWidth >= 768 || !panel.classList.contains("aaa-open")) {
+      panel.style.height = "";
+      panel.style.top = "";
+      return;
+    }
+    if (window.visualViewport) {
+      panel.style.height = window.visualViewport.height + "px";
+      panel.style.top = (window.visualViewport.offsetTop || 0) + "px";
+      scrollToBottom();
+    }
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncVisualViewport);
+    window.visualViewport.addEventListener("scroll", syncVisualViewport);
+  }
+
   var opened = false;
   function openPanel() {
     panel.classList.add("aaa-open");
@@ -318,6 +351,7 @@
     }
     if (window.innerWidth < 768) {
       document.body.style.overflow = "hidden";
+      syncVisualViewport();
     } else {
       setTimeout(function () { input.focus(); }, 50);
     }
@@ -325,6 +359,8 @@
 
   function closePanel() {
     panel.classList.remove("aaa-open");
+    panel.style.height = "";
+    panel.style.top = "";
     launch.innerHTML = '<i class="fas fa-comments" aria-hidden="true"></i><span class="aaa-fab-label">AI Chat</span>';
     launch.setAttribute("aria-label", "Open chat with AAA Handyman Services LLC");
     launch.setAttribute("aria-expanded", "false");
@@ -498,6 +534,18 @@
     sendMessage(promptButton.getAttribute("data-question"));
   });
 
+  promptList.addEventListener("pointerdown", function (e) {
+    var promptButton = e.target.closest(".aaa-chat-prompt");
+    if (!promptButton || streaming) return;
+    if (e.pointerType === "touch" || e.pointerType === "pen") {
+      e.preventDefault();
+      input.value = "";
+      autoGrow();
+      setEmojiBarOpen(false);
+      sendMessage(promptButton.getAttribute("data-question"));
+    }
+  });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var text = input.value.trim();
@@ -508,7 +556,34 @@
     sendMessage(text);
   });
 
+  sendBtn.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "touch" || e.pointerType === "pen") {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text || streaming) return;
+      input.value = "";
+      autoGrow();
+      setEmojiBarOpen(false);
+      sendMessage(text);
+    }
+  });
+
   input.addEventListener("input", autoGrow);
+  input.addEventListener("focus", function () {
+    if (window.innerWidth < 768) {
+      setTimeout(function () {
+        syncVisualViewport();
+        scrollToBottom();
+      }, 80);
+    }
+  });
+  input.addEventListener("blur", function () {
+    if (window.innerWidth < 768) {
+      setTimeout(function () {
+        syncVisualViewport();
+      }, 80);
+    }
+  });
   input.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();

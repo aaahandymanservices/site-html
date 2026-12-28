@@ -219,8 +219,8 @@
     </script>
 
     <link rel=dns-prefetch href=https://www.googletagmanager.com>
-    <link rel="stylesheet" href="/css/tailwind.css?v=20261227a">
-    <link rel="stylesheet" href="/css/site-theme.css?v=20261227a">
+    <link rel="stylesheet" href="/css/tailwind.css?v=20261227b">
+    <link rel="stylesheet" href="/css/site-theme.css?v=20261227b">
     <link rel=preload href="/css/icons.css?v=20260815a" as=style fetchpriority=low onload='this.onload=null,this.rel="stylesheet"'>
     <noscript><link rel=stylesheet href="/css/icons.css?v=20260815a"></noscript>
 
@@ -293,7 +293,8 @@
             <a href="/reviews" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Reviews</a>
             <a href="/careers" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Careers</a>
             <a href="/contact" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Contact</a>
-            <button type="button" class="w-full text-left flex items-center gap-2.5 text-gray-800 font-medium py-2.5 px-3 hover:bg-red-50 hover:text-red-600 rounded-xl transition cursor-pointer" onclick="if(window.__aaaOpenChat){window.__aaaOpenChat();}"><i class="fas fa-comments text-red-600 text-lg" aria-hidden="true"></i><span>AI Chat Assistant</span></button>
+            <a href="/ai-estimate" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">AI Repair Estimator</a>
+            <button type="button" class="w-full text-left flex items-center gap-2.5 text-gray-800 font-medium py-2.5 px-3 hover:bg-red-50 hover:text-red-600 rounded-xl transition cursor-pointer" onclick="if(typeof window.__aaaOpenChat==='function'){window.__aaaOpenChat();}else{window.__aaaPendingOpenChat=true;}"><i class="fas fa-comments text-red-600 text-lg" aria-hidden="true"></i><span>AI Chat Assistant</span></button>
         </div>
 
         <div class="pt-3 border-t border-gray-100 flex flex-col gap-3">
@@ -1039,9 +1040,9 @@
 
     <script>(()=>{var o,l,n=document.getElementById("site-header"),i=document.getElementById("mobile-menu"),r=document.getElementById("section-nav"),e=Array.prototype.slice.call(document.querySelectorAll(".section-nav-link"));function d(){var e=n?n.getBoundingClientRect().height:0,t=(e&&i&&!i.hidden&&(e-=i.getBoundingClientRect().height),r.getBoundingClientRect().height);return{navH:e,total:e+t}}function t(){var e=d();e.navH&&(r.style.top=e.navH+"px"),document.documentElement.style.setProperty("--sticky-offset",e.total+16+"px")}function c(){for(var i,e=d().total+24,t=o[0].id,n=0;n<o.length;n++)o[n].el.getBoundingClientRect().top-e<=0&&(t=o[n].id);(i=t)!==l&&(l=i,o.forEach(function(e){var t,n=e.id===i;e.link.classList.toggle("active-section",n),n&&(n=e.link.parentNode.parentNode,e=e.link.getBoundingClientRect(),t=n.getBoundingClientRect(),e.left<t.left||e.right>t.right)&&(n.scrollLeft+=e.left-t.left-(t.width-e.width)/2)}))}r&&e.length&&(o=e.map(function(e){var t=e.getAttribute("href").slice(1);return{id:t,link:e,el:document.getElementById(t)}}).filter(function(e){return e.el}),l=null,t(),c(),window.addEventListener("scroll",c,{passive:!0}),window.addEventListener("resize",function(){t(),c()}),window.addEventListener("load",function(){t(),c()}),window.ResizeObserver)&&(e=new ResizeObserver(function(){t(),c()}),n&&e.observe(n),e.observe(r))})()</script>
 
-    <script src="/js/page-boot.js?v=20261227a" defer></script>
-    <script src="/js/site.js?v=20261227a" defer></script>
-    <script src="/js/quote-calculator.js?v=20261227a" defer></script>
-    <script src="/js/chat-loader.js?v=20261227a" defer></script>
+    <script src="/js/page-boot.js?v=20261227b" defer></script>
+    <script src="/js/site.js?v=20261227b" defer></script>
+    <script src="/js/quote-calculator.js?v=20261227b" defer></script>
+    <script src="/js/chat-loader.js?v=20261227b" defer></script>
 
 
