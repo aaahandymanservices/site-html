@@ -57,7 +57,7 @@ function aaaTrapDialogFocus(modal) {
           'drywall': {
               title: 'Drywall Repair & Patching',
               category: 'Interior Finishes',
-              price: '$170',
+              price: '$195',
               icon: 'fa-border-all',
               description: 'Seamless wall and ceiling repairs for doorknob dings, cracks, water stains, and drywall cutouts. Meticulously sanded and prepared paint-ready.',
               bullets: [
@@ -132,7 +132,7 @@ function aaaTrapDialogFocus(modal) {
           'gutters': {
               title: 'Gutter Cleaning & Repairs',
               category: 'Exterior Maintenance',
-              price: '$170',
+              price: '$185',
               priceNote: 'up to 100 linear ft. of standard gutter (labor only, materials not included)',
               icon: 'fa-droplet',
               description: 'Full clearing of leaves and roof debris, downspout flushing, bracket re-securing, and gutter guard installation for up to 100 linear feet of standard gutter.',
