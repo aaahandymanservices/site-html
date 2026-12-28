@@ -46,8 +46,8 @@
               '<input id="quote-zip" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" maxlength="5" placeholder="e.g. 48327" ' +
                 'aria-label="ZIP code" class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-red-600 text-base font-semibold" />' +
               '<div class="grid grid-cols-2 gap-2 sm:w-64" role="group" aria-label="Choose service zone">' +
-                '<button type="button" data-zone="A" class="quote-zone-btn px-3 py-3 rounded-xl border-2 font-bold text-sm transition">Zone A<span class="block text-[11px] font-semibold opacity-80">' + money(state.zoneMinimum.A) + ' 2-hour min</span></button>' +
-                '<button type="button" data-zone="B" class="quote-zone-btn px-3 py-3 rounded-xl border-2 font-bold text-sm transition">Zone B<span class="block text-[11px] font-semibold opacity-80">' + money(state.zoneMinimum.B) + ' 2-hour min</span></button>' +
+                '<button type="button" data-zone="A" class="quote-zone-btn px-3 py-3 rounded-xl border-2 font-bold text-sm transition">Zone A<span class="block text-[11px] font-semibold opacity-80">' + money(state.zoneMinimum.A) + '</span></button>' +
+                '<button type="button" data-zone="B" class="quote-zone-btn px-3 py-3 rounded-xl border-2 font-bold text-sm transition">Zone B<span class="block text-[11px] font-semibold opacity-80">' + money(state.zoneMinimum.B) + '</span></button>' +
               '</div>' +
             '</div>' +
             '<p id="quote-zone-msg" class="mt-3 text-sm font-semibold hidden" role="status" aria-live="polite"></p>' +
@@ -109,7 +109,6 @@
               '<span class="flex-1 min-w-0">' +
                 '<span class="block font-bold text-gray-900 text-sm">' + t.name + '</span>' +
                 '<span class="block text-gray-500 text-xs">' + t.desc + '</span>' +
-                (t.hours ? '<span class="block text-blue-900 text-[11px] font-semibold mt-0.5">' + t.hours + (t.hours === 1 ? ' labor hour' : ' labor hours') + '</span>' : '') +
               '</span>' +
               '<span class="quote-price text-right font-extrabold text-gray-900 whitespace-nowrap" data-a="' + t.a + '" data-b="' + t.b + '">' + money(t.a) + '</span>' +
             '</label>'
@@ -175,7 +174,7 @@
         '</li>'
       ).join('') +
       (sum < minimum
-        ? '<li class="flex items-center justify-between gap-3 text-slate-400 text-xs pt-1"><span>2-hour minimum applied</span><span>' + money(minimum) + '</span></li>'
+        ? '<li class="flex items-center justify-between gap-3 text-slate-400 text-xs pt-1"><span>Minimum service call applied</span><span>' + money(minimum) + '</span></li>'
         : '');
       clearBtn.classList.remove('hidden');
     }

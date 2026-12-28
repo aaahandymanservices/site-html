@@ -168,13 +168,13 @@
           "name": "Gutter Cleaning",
           "desc": "Debris removal, downspout clearing, and flow testing (per 100 linear feet, single-story).",
           "hours": 2,
-          "a": 170,
-          "b": 215
+          "a": 185,
+          "b": 230
         },
         {
           "id": "power-washing",
           "name": "Power Washing",
-          "desc": "Driveways, walkways, patios, or decks (up to 1,000 sq ft).",
+          "desc": "Driveways, walkways, patios, or decks (up to 600 sq ft; larger areas quoted separately).",
           "hours": 2,
           "a": 170,
           "b": 215
@@ -182,7 +182,7 @@
         {
           "id": "soft-washing",
           "name": "House Soft Washing",
-          "desc": "Low-pressure soft wash for siding to safely lift mildew and algae (up to 1,000 sq ft).",
+          "desc": "Low-pressure soft wash for siding to safely lift mildew and algae (up to 600 sq ft; larger areas quoted separately).",
           "hours": 3,
           "a": 240,
           "b": 285
@@ -190,7 +190,7 @@
         {
           "id": "gutter-guards",
           "name": "Gutter Guard Installation",
-          "desc": "Fitting leaf-guard gutter protection, typically paired with a cleaning (per 100 linear feet).",
+          "desc": "Fitting customer-supplied leaf-guard gutter protection (per 100 linear ft, single-story; labor only, gutter cleaning booked separately).",
           "hours": 2.5,
           "a": 205,
           "b": 250
