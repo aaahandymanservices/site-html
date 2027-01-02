@@ -579,7 +579,7 @@
   const renderEstimate = (estimate) => {
     const lines = [];
     lines.push(
-      '<p class="text-sm text-blue-300"><strong>Detected Issue:</strong> ' +
+      '<p class="text-sm text-blue-300"><strong>What we see:</strong> ' +
         escapeHtml(estimate.detectedIssue || 'Not clearly identifiable from the photo.') +
         '</p>',
     );
@@ -608,12 +608,12 @@
 
     const priceLine =
       estimate.priceLow != null && estimate.priceHigh != null
-        ? '<span class="text-2xl font-black text-white">$' + estimate.priceLow + ' – $' + estimate.priceHigh + '</span>'
-        : '<span class="text-base font-bold text-amber-300">Requires In-Person Inspection</span>';
+        ? '<span class="text-2xl font-black text-white">$' + estimate.priceLow + ' – $' + estimate.priceHigh + '</span> <span class="text-xs text-blue-400">(Labor + Materials)</span>'
+        : '<span class="text-base font-bold text-amber-300">We’ll price this one in person</span>';
     lines.push(
       '<p class="text-sm text-blue-300 mt-4"><strong>Preliminary Price Estimate:</strong> ' +
         priceLine +
-        ' <span class="text-xs text-blue-400">(Labor + Materials)</span></p>',
+        '</p>',
     );
 
     lines.push('<p class="text-sm text-blue-300 mt-5"><strong>What Could Affect the Final Price:</strong></p>');
@@ -624,17 +624,17 @@
       }
       lines.push('</ul>');
     } else {
-      lines.push('<p class="text-sm text-blue-200 mt-1">None noted from the photo; confirm scope on site.</p>');
+      lines.push('<p class="text-sm text-blue-200 mt-1">Nothing stood out in your photo. We’ll confirm the details when we visit.</p>');
     }
 
     lines.push(
-      '<p class="text-sm text-blue-300 mt-5"><strong>Customer Next Step:</strong></p>',
+      '<p class="text-sm text-blue-300 mt-5"><strong>What to do next:</strong></p>',
     );
     lines.push(
       '<p class="text-sm text-blue-200 mt-1">' +
         escapeHtml(
           estimate.customerNextStep ||
-            'Send the estimate below and our dispatch team will confirm your final price — or call (248) 385-3432.',
+            'Send the estimate below and our team will confirm your final price — or call (248) 385-3432.',
         ) +
         '</p>',
     );
@@ -688,7 +688,7 @@
         const res = await fetch('/api/ai-estimate', { method: 'POST', body: fd });
         const data = await readJson(res);
         if (!res.ok || !data || !data.estimate) {
-          throw requestFailure(res, data, 'We couldn’t generate an estimate just now.');
+          throw requestFailure(res, data, 'We couldn’t generate an estimate just now. Please try again, or call (248) 385-3432.');
         }
 
         const estimate = data.estimate;
@@ -748,7 +748,7 @@
       }
 
       if (!currentEstimate || !currentEstimate.id || !currentEstimate.token) {
-        showSubmitError('Please get your AI estimate above first, then send it to our dispatch team.');
+        showSubmitError('Please get your AI estimate above first, then send it to our team.');
         return;
       }
 
@@ -767,18 +767,18 @@
 
         const res = await fetch('/api/ai-estimate', { method: 'POST', body: fd });
         const data = await readJson(res);
-        if (!res.ok || !data) throw requestFailure(res, data, 'We couldn’t send your estimate.');
+        if (!res.ok || !data) throw requestFailure(res, data, 'We couldn’t send your estimate. Please try again, or call (248) 385-3432 and we’ll take the details by phone.');
 
         submitSuccess.classList.remove('hidden');
         submitSuccess.innerHTML =
-          '<i class="fas fa-circle-check mr-2" aria-hidden="true"></i> Your AI assessment is on its way to our dispatch team. We’ll call or text within one business day to lock in your arrival window. Want to talk now? Call <a href="tel:+12483853432" class="underline font-bold text-emerald-200 hover:text-white">(248) 385-3432</a>.';
+          '<i class="fas fa-circle-check mr-2" aria-hidden="true"></i> Your AI assessment is on its way to our team. We’ll call or text within one business day to lock in your arrival window. Want to talk now? Call <a href="tel:+12483853432" class="underline font-bold text-emerald-200 hover:text-white">(248) 385-3432</a>.';
         submitForm.reset();
         // The estimate is now with dispatch; a second send would be refused.
         currentEstimate = null;
         submitBtn.removeAttribute('aria-busy');
         submitSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch (err) {
-        showSubmitError(err.message || 'Something went wrong sending your estimate.');
+        showSubmitError(err.message || 'We couldn’t send your estimate. Please try again, or call (248) 385-3432 and we’ll take the details by phone.');
         submitBtn.disabled = false;
         submitBtn.removeAttribute('aria-busy');
       }

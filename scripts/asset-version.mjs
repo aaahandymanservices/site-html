@@ -278,8 +278,13 @@
  * pills' middle icon swapped the solid credit-card glyph — which renders as
  * a filled block — for fa-tags in the brand red. This bump and CACHE_VERSION
  * v91 refetch them for returning visitors.
+ *
+ * 20270102a — copy audit: button labels, errors, and status messages were
+ * reworded across scripts/js/, and site-theme.css stops the home page
+ * city picker's button covering its list on phones. This bump and
+ * CACHE_VERSION v93 refetch them.
  */
-export const ASSET_VERSION = '20261227b';
+export const ASSET_VERSION = '20270102a';
 
 /*
  * The icon stylesheet is generated from the glyphs the pages actually use

@@ -475,7 +475,9 @@
 // below now names the next step instead of a bare "You are offline." sw.js
 // changed, so this bump evicts the old shell and asset caches for every
 // client.
-const CACHE_VERSION = 'v92';
+// v93 — copy audit: shared scripts and pages were reworded again, so this bump
+// refetches them for returning visitors.
+const CACHE_VERSION = 'v93';
 const SHELL_CACHE = `aaa-shell-${CACHE_VERSION}`;
 const ASSET_CACHE = `aaa-assets-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';

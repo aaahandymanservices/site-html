@@ -58,12 +58,12 @@
 </head>
 <body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen overflow-x-hidden"><a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
 
-<aside id="new-customer-banner" class="new-customer-banner" aria-label="New customer special offer">
+<aside id="new-customer-banner" class="new-customer-banner" aria-label="Loyalty Credit offer">
     <script>(function(){try{var b=document.getElementById('new-customer-banner');if(!b)return;var dismissed=localStorage.getItem('aaa-new-customer-banner')==='dismissed';if(!dismissed){try{var g=JSON.parse(localStorage.getItem('aaa-first-service-gift')||'{}');if(g&&g.firstServiceGiftRedeemed===true)dismissed=true}catch(e){}}if(dismissed)b.hidden=true;}catch(e){}})();</script>
     <div class="new-customer-banner__inner">
         <p class="new-customer-banner__copy">
             <span class="new-customer-banner__icon" aria-hidden="true">🎁</span>
-            <span><strong class="new-customer-banner__lead">New Customer Special:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> toward a follow-up service call!</span>
+            <span><strong class="new-customer-banner__lead">New Customers:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> toward a follow-up service call!</span>
         </p>
         <a class="new-customer-banner__cta" href="/book" data-ncb-cta>Claim My $50 Loyalty Credit<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"></path></svg></a>
     </div>
@@ -148,7 +148,7 @@
                 </span>
                 <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">Steady Local Work. Great Pay. Weekends Off.</h1>
                 <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                    Are you an experienced handyman or tradesperson who takes pride in quality work and honest service? AAA Handyman Services LLC is hiring across Oakland County, MI. We offer steady local work, competitive pay, guaranteed weekends off, and zero admin headaches — you show up and do the work, we handle the rest. Apply below and we'll be in touch within 24–48 hours.
+                    Are you an experienced handyman or tradesperson who takes pride in quality work and honest service? AAA Handyman Services LLC is hiring across Oakland County, MI. We offer steady local work, competitive pay, guaranteed weekends off, and zero admin headaches — you show up and do the work, we handle the rest. Apply below and we'll be in touch within a few business days.
                 </p>
             </div>
 
@@ -241,7 +241,7 @@
                     <div class="careers-card bg-white/5 border border-white/10 rounded-3xl p-6" style=animation-delay:180ms>
                         <div class="w-12 h-12 mb-4 bg-blue-900 rounded-2xl flex items-center justify-center text-xl text-white" aria-hidden=true><i class="fas fa-scale-balanced" aria-hidden=true></i></div>
                         <h3 class="text-base font-bold text-white mb-2">Real Work-Life Balance</h3>
-                        <p class="text-slate-300 text-sm">Guaranteed weekends off, no mandatory Sunday shifts, and flexible 4-day workweeks available.</p>
+                        <p class="text-slate-300 text-sm">Every weekend off, with flexible 4-day workweeks available.</p>
                     </div>
                 </div>
             </section>
@@ -258,7 +258,7 @@
                     </li>
                     <li class="careers-card bg-white/5 border border-white/10 rounded-3xl p-5 flex items-start gap-4" style=animation-delay:60ms>
                         <div class="w-11 h-11 bg-blue-900 rounded-2xl flex items-center justify-center text-lg text-white flex-shrink-0" aria-hidden=true><i class="fas fa-calendar-check" aria-hidden=true></i></div>
-                        <div><strong class="block text-white">Weekends off &amp; flexible schedules</strong><span class="text-slate-300 text-sm">No mandatory Sundays; 4-day workweeks and part-time options available.</span></div>
+                        <div><strong class="block text-white">Weekends off &amp; flexible schedules</strong><span class="text-slate-300 text-sm">4-day workweeks and part-time options available.</span></div>
                     </li>
                     <li class="careers-card bg-white/5 border border-white/10 rounded-3xl p-5 flex items-start gap-4" style=animation-delay:120ms>
                         <div class="w-11 h-11 bg-red-600 rounded-2xl flex items-center justify-center text-lg text-white flex-shrink-0" aria-hidden=true><i class="fas fa-map-marker-alt" aria-hidden=true></i></div>
@@ -293,7 +293,7 @@
 
                     <div class="mb-6 flex items-center gap-2 text-xs font-medium text-green-700 bg-green-50 border border-green-100 rounded-xl px-4 py-2.5">
                         <i class="fas fa-clock" aria-hidden=true></i>
-                        <span>We review applications daily and will reach out within 24–48 hours.</span>
+                        <span>We review applications daily and reply within a few business days.</span>
                     </div>
 
                     <form id=careers-form name=careers method=POST data-netlify=true netlify-honeypot=bot-field enctype=multipart/form-data class=space-y-5>
@@ -402,7 +402,7 @@
                         </div>
 
                         <div>
-                            <label for=careers-resume class="block text-xs uppercase tracking-widest font-bold text-gray-600 mb-2">Resume <span class="text-gray-500 normal-case tracking-normal font-medium">(optional, PDF or image, 8 MB max)</span></label>
+                            <label for=careers-resume class="block text-xs uppercase tracking-widest font-bold text-gray-600 mb-2">Resume <span class="text-gray-500 normal-case tracking-normal font-medium">(optional)</span></label>
                             <div class=careers-upload>
                                 <input id=careers-resume name=resume type=file accept=.pdf,.doc,.docx,image/* class=careers-upload-input aria-describedby=careers-resume-hint>
                                 <p id=careers-resume-hint class="mt-2 text-xs text-gray-500">Choose a file or drag it here. PDF, DOC, or image, up to 8 MB.</p>

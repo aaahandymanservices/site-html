@@ -134,7 +134,7 @@
       '<div class="aaa-avatar"><img src="/images/icon-96.webp" width="44" height="44" decoding="async" alt="" aria-hidden="true"></div>' +
       '<div><h2>AAA Handyman Services LLC</h2><p>Ask about our services &amp; areas</p></div>' +
       '<div class="aaa-chat-header-actions">' +
-        '<button type="button" class="aaa-chat-control-btn aaa-chat-new" title="Refresh chat" aria-label="Refresh chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"/></svg></button>' +
+        '<button type="button" class="aaa-chat-control-btn aaa-chat-new" title="Start a new chat" aria-label="Start a new chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"/></svg></button>' +
         '<button type="button" class="aaa-chat-control-btn aaa-chat-close" title="Close chat" aria-label="Close chat">&times;</button>' +
       '</div>' +
     '</div>' +
@@ -167,7 +167,7 @@
       '</div>' +
       '<button type="submit" class="aaa-chat-send" id="aaa-chat-send" aria-label="Send message"><i class="fas fa-paper-plane" aria-hidden="true"></i></button>' +
     '</form>' +
-    '<div class="aaa-chat-disclaimer">Automated assistant. For instant estimates <a href="/ai-estimate" class="text-red-400 underline font-semibold">try our AI Estimator</a> or call (248) 385-3432.</div>';
+    '<div class="aaa-chat-disclaimer">Automated assistant. For instant estimates <a href="/ai-estimate" class="text-red-400 underline font-semibold">try our AI Repair Estimator</a> or call (248) 385-3432.</div>';
 
   document.body.appendChild(group);
   document.body.appendChild(panel);
@@ -205,7 +205,7 @@
   }
   function renderBot(el, text) {
     var source = String(text == null ? "" : text);
-    var tokenPattern = /\*\*(.+?)\*\*|\[([^\]]+?)\]\((https?:\/\/[^\s)]+)\)|\b(Try AI Estimator|AI Estimator)\b|\b(Book Online)\b|((?:\+?1[-.\s]?)?\(?248\)?[-.\s]?385[-.\s]?3432)/gi;
+    var tokenPattern = /\*\*(.+?)\*\*|\[([^\]]+?)\]\((https?:\/\/[^\s)]+)\)|\b(Try (?:the )?AI (?:Repair )?Estimator|AI (?:Repair )?Estimator)\b|\b(Book Online)\b|((?:\+?1[-.\s]?)?\(?248\)?[-.\s]?385[-.\s]?3432)/gi;
     var fragment = document.createDocumentFragment();
     var lastIndex = 0;
     var match;

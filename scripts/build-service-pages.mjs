@@ -19,6 +19,11 @@ const CATEGORIES = DATA.categories;
 const SERVICES = DATA.services;
 
 const enc = (s) => encodeURIComponent(s);
+// How the service reads inside a sentence. Names such as "Gutters" or "Doors &
+// Windows" are labels, and dropping them into running copy gives "How much does
+// gutters cost?". A new service without a phrase falls back to its name.
+const phraseOf = (service) =>
+  service.phrase || service.name.toLowerCase().replace(/ services$/, '').replace(/ & /g, ' and ');
 const quoteHref = (service) => `/contact?service=${enc(service)}`;
 /*
  * Comment/blank-line cleanup. Removing an HTML comment with a single pass can
@@ -56,12 +61,12 @@ try {
 function serviceFaq(service) {
   const faqs = [
     {
-      q: `Do you offer ${service.name.replace(/ Services$/, '')} in Oakland County, MI?`,
-      a: `Yes. AAA Handyman Services LLC is based in Waterford and provides ${service.name.toLowerCase().replace(/ services$/, '')} services for homeowners throughout Oakland County, Michigan, from Waterford and Clarkston to Troy, Royal Oak, Novi, and the surrounding communities.`
+      q: `Do you offer ${phraseOf(service)} in Oakland County, MI?`,
+      a: `Yes. AAA Handyman Services LLC is based in Waterford and provides ${phraseOf(service)} for homeowners throughout Oakland County, Michigan, from Waterford and Clarkston to Troy, Royal Oak, Novi, and the surrounding communities.`
     },
     {
-      q: `How much does ${service.name.toLowerCase().replace(/ services$/, '')} cost?`,
-      a: `Pricing starts with a strict 2-hour minimum service call: $170 in Zone A (within about 20 miles of our Waterford base: $100 first hour + $70 second hour) or $215 in Zone B (extended county, 20+ miles: $145 first hour + $70 second hour). That covers travel, diagnostics, and the first two hours of labor. Time beyond the 2-hour minimum is billed at $70 per hour in 15-minute increments ($17.50 per 15 minutes), and materials are billed separately. In-home consultations / estimates are $100 in Zone A and $145 in Zone B (credited in full toward same-day work; not applicable to return visits); virtual estimates and our Instant AI Photo Estimator are always $0 / Free.`
+      q: `How much does ${phraseOf(service)} cost?`,
+      a: `Pricing starts with a 2-hour minimum service call: $170 in Zone A (within about 20 miles of our Waterford base: $100 first hour + $70 second hour) or $215 in Zone B (extended county, 20+ miles: $145 first hour + $70 second hour). That covers travel, diagnostics, and the first two hours of labor. Time beyond the 2-hour minimum is billed at $70 per hour in 15-minute increments ($17.50 per 15 minutes), and materials are billed separately. In-home consultations / estimates are $100 in Zone A and $145 in Zone B (credited in full toward same-day work; not applicable to return visits); online estimates, phone estimates, and our AI Repair Estimator are always free.`
     }
   ];
   if (service.faq) faqs.push({ q: service.faq.q, a: service.faq.a });
@@ -169,7 +174,7 @@ function serviceAreasSection(service) {
     landingCities[1 + (offset % (landingCities.length - 1))],
     landingCities[1 + ((offset + 4) % (landingCities.length - 1))]
   ];
-  const serviceName = service.name.toLowerCase();
+  const serviceName = phraseOf(service);
   const contextualLinks = [
     `<a href="/handyman/${esc(first.slug)}" class="text-red-600 font-semibold underline underline-offset-2 hover:text-red-700">${esc(serviceName)} in ${esc(first.name)}</a>`,
     `<a href="/handyman/${esc(second.slug)}" class="text-red-600 font-semibold underline underline-offset-2 hover:text-red-700">${esc(serviceName)} in ${esc(second.name)}</a>`,
@@ -181,8 +186,8 @@ function serviceAreasSection(service) {
   return `
             <!-- Service Area locations: internal links for discovery + local SEO -->
             <div class="max-w-5xl mx-auto mt-12 sm:mt-16 border-t border-gray-200 pt-10">
-                <h2 class="text-2xl sm:text-3xl font-bold text-blue-900 text-center mb-6">Our ${esc(service.name)} Service Area</h2>
-                <p class="text-center text-gray-600 mb-6 max-w-2xl mx-auto">We provide expert ${esc(service.name.toLowerCase())} across Oakland County, Michigan &mdash; including ${contextualLinks}. Explore every primary community we serve:</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-900 text-center mb-6">Where We Work</h2>
+                <p class="text-center text-gray-600 mb-6 max-w-2xl mx-auto">We offer ${esc(phraseOf(service))} across Oakland County, Michigan &mdash; including ${contextualLinks}. Explore every primary community we serve:</p>
                 <div class="flex flex-wrap justify-center gap-2.5">
                     ${links}
                 </div>
@@ -227,7 +232,7 @@ function costGuideSection(service) {
                     </div>
                     <div class="mt-5 flex items-start gap-3 bg-blue-50 border border-blue-200 rounded-2xl p-4">
                         <i class="fas fa-calculator text-blue-600 mt-1" aria-hidden="true"></i>
-                        <p class="text-sm text-gray-700"><strong>Example:</strong> Cleaning 150 linear feet of gutters on a single-story ranch usually runs about <strong>$140 to $185</strong> under this model &mdash; right in line with AAA Handyman's flat <strong>$185 (Zone A) / $230 (Zone B)</strong> gutter-cleaning rate for a comparable home.</p>
+                        <p class="text-sm text-gray-700"><strong>Example:</strong> Cleaning 150 linear feet of gutters on a single-story ranch usually runs about <strong>$140 to $185</strong> under this model. Our flat rate is <strong>$185 (Zone A) or $230 (Zone B)</strong> for 100 feet of single-story gutter.</p>
                     </div>
                 </div>
 
@@ -251,7 +256,7 @@ function costGuideSection(service) {
                             <p class="text-sm text-gray-600">Mesh or surface-tension guards that must be unscrewed and re-secured to clean underneath add labor time, and usually increase the cost.</p>
                         </div>
                     </div>
-                    <p class="mt-5 text-sm text-gray-500 text-center max-w-3xl mx-auto"><i class="fas fa-circle-info text-red-600 mr-1" aria-hidden="true"></i> AAA Handyman keeps it simple: rather than charging by the foot, we estimate a flat rate up front, then bill continuous labor at <strong>$70/hour</strong> in quarter-hour increments for anything beyond a standard clean. You will always know the price before we start. Prefer an instant estimate? <a href="/ai-estimate" class="text-red-600 font-semibold underline underline-offset-2">Try our AI Repair Estimator</a>.</p>
+                    <p class="mt-5 text-sm text-gray-500 text-center max-w-3xl mx-auto"><i class="fas fa-circle-info text-red-600 mr-1" aria-hidden="true"></i> AAA Handyman keeps it simple: <strong>$185 (Zone A) or $230 (Zone B)</strong> covers 100 feet of single-story gutter. Anything beyond that is <strong>$70/hour</strong>, and we'll tell you the price before we start. Prefer an instant estimate? <a href="/ai-estimate" class="text-red-600 font-semibold underline underline-offset-2">Try our AI Repair Estimator</a>.</p>
                 </div>
             </div>
 `;
@@ -335,7 +340,7 @@ function page(service) {
   const catLabel = CATEGORIES[service.category];
   const displayName = service.name;
   const title = `${service.name} in Oakland County, MI | AAA Handyman Services LLC`;
-  const desc = `${service.tagline} Professional ${service.name.toLowerCase().replace(/ services$/, '')} across Oakland County, MI. Call ${PHONE_DISPLAY}.`;
+  const desc = `${service.tagline} Professional ${phraseOf(service)} across Oakland County, MI. Call ${PHONE_DISPLAY}.`;
   const faqs = serviceFaq(service);
   const related = relatedServices(service);
 
@@ -465,7 +470,7 @@ ${service.intro.map((p) => `                    <p>${esc(p)}</p>`).join('\n')}
                         </div>
                     </div>
                     <ul class="space-y-3 text-sm text-gray-700">
-                        <li class="flex items-start gap-2"><i class="fas fa-location-dot text-red-600 mt-1" aria-hidden="true"></i><span><strong>Strict 2-hour minimum:</strong> $170 in Zone A (within ~20 miles) &middot; $215 in Zone B (extended county).</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-location-dot text-red-600 mt-1" aria-hidden="true"></i><span><strong>2-hour minimum:</strong> $170 in Zone A (within ~20 miles) &middot; $215 in Zone B (extended county).</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-clock text-red-600 mt-1" aria-hidden="true"></i><span><strong>Labor breakdown:</strong> $100 first hour ($145 in Zone B) + $70 second hour; $70/hr after in 15-minute increments.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-box-open text-red-600 mt-1" aria-hidden="true"></i><span>Labor only &mdash; <strong>hardware and materials are not included</strong> and are billed separately, unless you supply them yourself.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-shield-halved text-red-600 mt-1" aria-hidden="true"></i><span>Every job backed by our <a href="/guarantee" class="text-red-600 font-semibold underline underline-offset-2">1-Year Workmanship Guarantee</a>.</span></li>
@@ -475,7 +480,7 @@ ${service.intro.map((p) => `                    <p>${esc(p)}</p>`).join('\n')}
                         <i class="fas fa-calendar-check" aria-hidden="true"></i> Request This Service
                     </a>
                     <a href="/ai-estimate" class="mt-2.5 flex items-center justify-center gap-1.5 text-center text-xs font-bold text-red-600 hover:text-red-700 transition">
-                        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Instant AI Photo Estimate &rarr;
+                        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> AI Repair Estimator &rarr;
                     </a>
                     <a href="/rates" class="mt-2 block text-center text-xs text-gray-500 hover:text-red-600 underline underline-offset-2">See full rates &amp; packages</a>
                 </aside>
@@ -502,8 +507,8 @@ ${costGuideSection(service)}
                 </div>` : ''}
                 <div class="text-center mb-8">
                     <div class="uppercase text-blue-600 font-semibold tracking-widest text-sm">What's Included</div>
-                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 text-blue-900">${esc(displayName.replace(/\s+Services$/i, ''))} Services We Provide</h2>
-                    <p class="mt-3 text-gray-600 max-w-2xl mx-auto">A few of the most requested tasks in this category. Do not see yours? Just ask, no job too small.</p>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 text-blue-900">What We Do</h2>
+                    <p class="mt-3 text-gray-600 max-w-2xl mx-auto">A few of the most requested tasks in this category. Don't see yours? Just ask. No job is too small.</p>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 ${service.features.map(featureCard).join('\n')}
@@ -518,7 +523,7 @@ ${service.features.map(featureCard).join('\n')}
             <!-- Related services: internal links for discovery + SEO -->
             <div class="max-w-5xl mx-auto mt-12 sm:mt-16">
                 <h2 class="text-2xl sm:text-3xl font-bold text-blue-900 text-center mb-6">Related Services</h2>
-                <p class="text-center text-gray-600 mb-6 max-w-2xl mx-auto">Homeowners who booked ${esc(service.name.toLowerCase().replace(/ services$/, ''))} also asked about:</p>
+                <p class="text-center text-gray-600 mb-6 max-w-2xl mx-auto">Homeowners who booked ${esc(phraseOf(service))} also asked about:</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 ${related.map(relatedCard).join('\n')}
                 </div>
@@ -545,7 +550,7 @@ ${faqs.map((f) => `                    <article class="bg-white border border-sl
 
             <!-- CTA band -->
             <div class="max-w-5xl mx-auto mt-14 sm:mt-20 text-center bg-blue-900 text-white py-12 px-8 sm:py-16 sm:px-16 rounded-3xl">
-                <p class="text-xl sm:text-2xl md:text-3xl font-medium">Ready for ${esc(displayName.toLowerCase())}?</p>
+                <p class="text-xl sm:text-2xl md:text-3xl font-medium">Ready to book?</p>
                 <p class="mt-4 text-base sm:text-lg opacity-90">Call for availability and same-week scheduling, or request an estimate online. No job too small.</p>
                 <div class="mt-8 flex flex-wrap justify-center gap-4 cta-band">
                     <a href="tel:${PHONE_TEL}" class="aaa-btn inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-full transition shadow-lg hover:shadow-green-600/30">
@@ -555,7 +560,7 @@ ${faqs.map((f) => `                    <article class="bg-white border border-sl
                         <i class="fas fa-calendar-check" aria-hidden="true"></i> Book Online Now
                     </a>
                     <a href="/ai-estimate" class="aaa-btn inline-flex items-center gap-2 bg-slate-950/90 hover:bg-slate-900 border border-red-500/50 text-white font-semibold px-6 py-3 rounded-full transition shadow-lg hover:shadow-red-600/20">
-                        <i class="fas fa-wand-magic-sparkles text-red-400" aria-hidden="true"></i> Instant AI Estimate
+                        <i class="fas fa-wand-magic-sparkles text-red-400" aria-hidden="true"></i> AI Repair Estimator
                     </a>
                 </div>
             </div>

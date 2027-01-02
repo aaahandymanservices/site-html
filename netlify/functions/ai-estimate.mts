@@ -95,7 +95,7 @@ YOUR JOB
 3. Estimate spatial measurements from what is visible (approximate hole size, square footage, pipe diameter, board length, etc.). State clearly these are visual estimates subject to an in-person check.
 4. List required materials or supplies.
 5. Estimate labor time using standard handyman production rates, and output a preliminary price range (labor + estimated materials) in whole US dollars.
-6. Flag anything out of minor scope (major structural damage, full roof replacement, major electrical service panels, unpermitted work, HVAC, gas line work, full re-pipes, foundation issues) as "Requires In-Scope Inspection / Out of Minor Scope" and set outOfScope true. For those, still give a best-guess range but make clear a human tech must inspect.
+6. Flag anything out of minor scope (major structural damage, full roof replacement, major electrical service panels, unpermitted work, HVAC, gas line work, full re-pipes, foundation issues) by setting outOfScope true, and give the reason in plain language a homeowner would understand. For those, still give a best-guess range but make clear a human tech must inspect.
 7. Note potential hidden/unseen complications.
 
 Never invent services, licenses, or guarantees AAA Handyman does not offer. Frame every dollar figure as a PRELIMINARY estimate subject to an in-person inspection and final confirmation by the human dispatch team.
@@ -153,7 +153,7 @@ const handleSubmit = async (fields: {
 }) => {
   const id = Number.parseInt(fields.estimateId, 10);
   if (!Number.isInteger(id) || id <= 0 || !fields.submitToken) {
-    return errorJson("Please get your AI estimate first, then send it to our dispatch team.", 400);
+    return errorJson("Please get your AI estimate first, then send it to our team.", 400);
   }
   if (!fields.customerName) return errorJson("Please enter your name.", 400);
   if (fields.phone.replace(/\D/g, "").length < 10) {
@@ -173,7 +173,7 @@ const handleSubmit = async (fields: {
     return errorJson("We couldn't find that estimate. Please request a new one, or call us at (248) 385-3432.", 404);
   }
   if (existing.status !== "pending") {
-    return errorJson("This estimate has already been sent to our dispatch team. We'll be in touch soon!", 409);
+    return errorJson("This estimate has already been sent to our team. We'll be in touch soon!", 409);
   }
 
   await db
@@ -439,7 +439,7 @@ function renderEstimateText(input: {
     outOfScope, outOfScopeReason, technicianNotes, customerNextStep } = input;
 
   const lines: string[] = [];
-  lines.push(`Detected Issue: ${detectedIssue || "Not clearly identifiable from the photo — an in-person inspection is recommended."}`);
+  lines.push(`What we see: ${detectedIssue || "Not clearly identifiable from the photo — an in-person inspection is recommended."}`);
   lines.push(`Service Category: ${serviceCategory || "General Handyman Repair"}`);
   lines.push("Estimated Materials Needed:");
   if (materials.length) {
@@ -452,12 +452,12 @@ function renderEstimateText(input: {
   if (priceLow != null && priceHigh != null) {
     lines.push(`Preliminary Price Estimate: $${priceLow} – $${priceHigh} (Labor + Materials)`);
   } else {
-    lines.push("Preliminary Price Estimate: Requires In-Person Inspection");
+    lines.push("Preliminary Price Estimate: We'll price this one in person");
   }
 
   if (outOfScope) {
     lines.push("");
-    lines.push("⚠️ Requires In-Person Inspection / Out of Minor Scope");
+    lines.push("⚠️ We need to see this one in person before we can confirm a price.");
     if (outOfScopeReason) lines.push(outOfScopeReason);
   }
 
@@ -466,14 +466,14 @@ function renderEstimateText(input: {
   if (technicianNotes.length) {
     for (const n of technicianNotes) lines.push(`- ${n}`);
   } else {
-    lines.push("- None noted from the photo; confirm scope on site.");
+    lines.push("- Nothing stood out in your photo. We'll confirm the details when we visit.");
   }
 
   lines.push("");
-  lines.push("Customer Next Step:");
+  lines.push("What to do next:");
   lines.push(
     customerNextStep ||
-      "Click \"Send for Confirmation\" to send this AI assessment to our human dispatch team for final confirmation, or call us at (248) 385-3432.",
+      "Select \"Get My Final Price\" to send this estimate to our team, or call us at (248) 385-3432.",
   );
 
   return lines.join("\n");

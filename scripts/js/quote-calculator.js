@@ -82,7 +82,7 @@
                 '<i class="fas fa-phone" aria-hidden="true"></i> Call (248) 385-3432</a>' +
             '</div>' +
           '</div>' +
-          '<p class="text-xs text-gray-500 leading-relaxed mt-4">Estimates use our standard flat-rate menu and are not a binding estimate. Booking several tasks in one visit usually costs <strong>less</strong> than the total shown, because you only pay one trip charge. Labor only &mdash; materials billed separately. Your final price is always confirmed upfront.</p>' +
+          '<p class="text-xs text-gray-500 leading-relaxed mt-4">This total is based on our flat-rate menu and isn\'t a final price. Booking several tasks in one visit usually costs <strong>less</strong> than the total shown, because you only pay one trip charge. Labor only &mdash; materials billed separately. Your final price is always confirmed upfront.</p>' +
         '</div>' +
       '</div>';
   };

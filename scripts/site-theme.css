@@ -2862,6 +2862,11 @@ a[href^="mailto:"] {
   transition: background-color 0.2s ease;
 }
 
+/* Full-width submit buttons on phones would otherwise squeeze the city list shut. */
+.city-jump-field button.city-jump-btn[type="submit"] {
+  width: auto;
+}
+
 .city-jump-btn:hover {
   background: #991b1b;
 }

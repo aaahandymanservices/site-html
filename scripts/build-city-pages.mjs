@@ -207,7 +207,7 @@ function cityFaq(city) {
     },
     {
       q: `How much does a handyman cost in ${city.name}?`,
-      a: `${city.name} falls in our ${zone.label}, so it carries a ${zone.rate} (strict 2-hour minimum: ${city.zone === 'B' ? '$145 first hour + $70 second hour = $215' : '$100 first hour + $70 second hour = $170'}) that covers travel, diagnostics, and the first two hours of labor. Time beyond the 2-hour minimum is billed at $70 per hour in 15-minute increments ($17.50 per 15 minutes). Materials are billed separately. In-home consultations / estimates are ${city.zone === 'B' ? '$145' : '$100'} (credited in full toward same-day work; not applicable to return visits); virtual and online estimates are complimentary ($0 / Free).`
+      a: `${city.name} is in Zone ${city.zone}, so a visit starts at ${city.zone === 'B' ? '$215' : '$170'}. That covers travel, diagnostics, and your first two hours of labor. After that, labor is $70 per hour, billed in 15-minute increments. Materials are billed separately. In-home estimates are ${city.zone === 'B' ? '$145' : '$100'}, credited in full toward same-day work (not return visits). Online and phone estimates are free.`
     },
     {
       q: `Do you offer emergency handyman service near ${city.name}?`,
@@ -390,7 +390,7 @@ ${getUnifiedNav('service-areas')}
             </p>
             <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <a href="/book?service=General+Estimate&amp;city=${enc(city.name)}" class="btn-craftsman text-base px-6 py-3.5 rounded-full shadow-lg">
-                    <i class="fas fa-calendar-check" aria-hidden="true"></i> Book Online / Request an Estimate
+                    <i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Visit
                 </a>
                 <a href="tel:${PHONE_TEL}" class="aaa-btn bg-slate-900/90 hover:bg-slate-900 text-white font-bold text-base px-6 py-3.5 rounded-full border border-red-500/40 hover:border-red-500 shadow-lg transition flex items-center justify-center gap-2">
                     <i class="fas fa-phone text-emerald-400" aria-hidden="true"></i> Call Now! ${PHONE_DISPLAY}
@@ -422,7 +422,7 @@ ${landmark ? `                    <p class="text-gray-700"><i class="fas fa-map-
                         <p class="text-sm text-gray-500 mt-1">${esc(zone.label)}</p>
                     </div>
                     <ul class="space-y-3 text-sm text-gray-700">
-                        <li class="flex items-start gap-2"><i class="fas fa-tag text-red-600 mt-1" aria-hidden="true"></i><span><strong>Strict 2-hour minimum service call:</strong> ${esc(zone.rate)} &mdash; covers travel, diagnostics, and the first two hours of labor.</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-tag text-red-600 mt-1" aria-hidden="true"></i><span><strong>2-hour minimum service call:</strong> ${esc(zone.rate)} &mdash; covers travel, diagnostics, and the first two hours of labor.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-clock text-red-600 mt-1" aria-hidden="true"></i><span><strong>Labor breakdown:</strong> ${city.zone === 'B' ? '$145 first hour' : '$100 first hour'} + $70 second hour; $70/hr after in 15-minute increments.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-box-open text-red-600 mt-1" aria-hidden="true"></i><span>Labor only &mdash; <strong>hardware and materials are not included</strong> and are billed separately, unless you supply them yourself.</span></li>
                         <li class="flex items-start gap-2"><i class="fas fa-map-pin text-red-600 mt-1" aria-hidden="true"></i><span>ZIP codes served: ${esc(city.zips.join(', '))}.</span></li>
@@ -432,7 +432,7 @@ ${landmark ? `                    <p class="text-gray-700"><i class="fas fa-map-
                         <i class="fas fa-calendar-check" aria-hidden="true"></i> Request Service in ${esc(city.name)}
                     </a>
                     <a href="/ai-estimate" class="mt-2.5 flex items-center justify-center gap-1.5 text-center text-xs font-bold text-red-600 hover:text-red-700 transition">
-                        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Instant AI Photo Estimate &rarr;
+                        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> AI Repair Estimator &rarr;
                     </a>
                     <a href="/rates" class="mt-2 block text-center text-xs text-gray-500 hover:text-red-600 underline underline-offset-2">See full rates &amp; packages</a>
                 </aside>
@@ -498,7 +498,7 @@ ${faqs.map((f) => `                    <article class="bg-white border border-sl
                         <i class="fas fa-calendar-check" aria-hidden="true"></i> Book Online Now
                     </a>
                     <a href="/ai-estimate" class="aaa-btn inline-flex items-center gap-2 bg-slate-950/90 hover:bg-slate-900 border border-red-500/50 text-white font-semibold px-6 py-3 rounded-full transition shadow-lg hover:shadow-red-600/20">
-                        <i class="fas fa-wand-magic-sparkles text-red-400" aria-hidden="true"></i> Instant AI Estimate
+                        <i class="fas fa-wand-magic-sparkles text-red-400" aria-hidden="true"></i> AI Repair Estimator
                     </a>
                 </div>
             </div>
