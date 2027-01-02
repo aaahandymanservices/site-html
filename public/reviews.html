@@ -58,12 +58,12 @@
 </head>
 <body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen overflow-x-hidden"><a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
 
-<aside id="new-customer-banner" class="new-customer-banner" aria-label="New customer special offer">
+<aside id="new-customer-banner" class="new-customer-banner" aria-label="Loyalty Credit offer">
     <script>(function(){try{var b=document.getElementById('new-customer-banner');if(!b)return;var dismissed=localStorage.getItem('aaa-new-customer-banner')==='dismissed';if(!dismissed){try{var g=JSON.parse(localStorage.getItem('aaa-first-service-gift')||'{}');if(g&&g.firstServiceGiftRedeemed===true)dismissed=true}catch(e){}}if(dismissed)b.hidden=true;}catch(e){}})();</script>
     <div class="new-customer-banner__inner">
         <p class="new-customer-banner__copy">
             <span class="new-customer-banner__icon" aria-hidden="true">🎁</span>
-            <span><strong class="new-customer-banner__lead">New Customer Special:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> toward a follow-up service call!</span>
+            <span><strong class="new-customer-banner__lead">New Customers:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> toward a follow-up service call!</span>
         </p>
         <a class="new-customer-banner__cta" href="/book" data-ncb-cta>Claim My $50 Loyalty Credit<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"></path></svg></a>
     </div>
@@ -200,7 +200,7 @@
                         <div>
                             <div class="uppercase tracking-widest text-red-500 font-semibold text-xs mb-2">Where we have been working</div>
                             <h2 id=project-map-title class="text-2xl sm:text-3xl font-bold text-white">The Oakland County Project Map</h2>
-                            <p class="text-slate-400 text-sm mt-2 max-w-xl leading-relaxed">Every crimson pin is a finished job with a homeowner's review behind it. Hover or tap one to read what they said, then jump straight to their project.</p>
+                            <p class="text-slate-400 text-sm mt-2 max-w-xl leading-relaxed">Each red pin is a finished job with a homeowner's review. Hover or tap one to read what they said, then jump straight to their project.</p>
                         </div>
                         <p id=map-summary class="text-xs font-bold uppercase tracking-widest text-slate-300 bg-white/5 border border-white/15 rounded-full px-4 py-2.5 self-start lg:self-auto whitespace-nowrap" role=status>Loading the map…</p>
                     </div>
@@ -287,7 +287,7 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-3">
                             <button id=admin-access-btn type=button class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-3 rounded-2xl font-semibold transition inline-flex items-center gap-2 text-sm shadow-md">
-                                <i class="fas fa-user-shield" aria-hidden=true></i> <span id=admin-access-label>Owner Access</span>
+                                <i class="fas fa-user-shield" aria-hidden=true></i> <span id=admin-access-label>Staff Sign-In</span>
                             </button>
                             <button id=reviews-refresh type=button class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-2xl font-semibold transition inline-flex items-center gap-2 text-sm shadow-md hover:shadow-green-600/30">
                                 <i class="fas fa-arrows-rotate" aria-hidden=true></i> Refresh Reviews
@@ -376,7 +376,7 @@
                             <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-red-100 text-red-600 text-xl"><i class="fas fa-pen-nib" aria-hidden=true></i></span>
                             <h2 class="text-2xl font-bold text-gray-900">Share Your Experience</h2>
                         </div>
-                        <p class="text-sm text-gray-600 mb-4"><strong class=text-gray-900>Show off your transformed space!</strong> Upload a photo to be featured in our Oakland County Showcase.</p>
+                        <p class="text-sm text-gray-600 mb-4">Add a photo and tell your neighbors how it went.</p>
                         <p class="inline-flex items-center gap-2 mb-6 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full pl-2.5 pr-3.5 py-1.5 text-xs font-bold">
                             <svg width=15 height=15 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round class="text-emerald-600 flex-none" aria-hidden=true><circle cx=12 cy=12 r=9.2 /><path d="m8.2 12.4 2.5 2.5 5-5.4"/></svg>
                             Published as a Verified Local Project
@@ -470,7 +470,7 @@
                                 </div>
                                 <div>
                                     <label for=reviews-owner-response class="block text-xs uppercase tracking-widest font-bold text-blue-900/70 mb-1.5">Owner Response <span class="normal-case font-medium">(public reply)</span></label>
-                                    <textarea id=reviews-owner-response name=ownerResponse rows=2 maxlength=500 class="w-full px-3 py-2 bg-white border-[2px] border-blue-200 rounded-xl focus:outline-none focus:border-blue-400 resize-none text-blue-950" placeholder="Thanks Bruce! Glad we could fix that drainage issue for you."></textarea>
+                                    <textarea id=reviews-owner-response name=ownerResponse rows=2 maxlength=500 class="w-full px-3 py-2 bg-white border-[2px] border-blue-200 rounded-xl focus:outline-none focus:border-blue-400 resize-none text-blue-950" placeholder="e.g. Thank you for the kind words. We're glad the repair worked out."></textarea>
                                 </div>
                             </div>
 

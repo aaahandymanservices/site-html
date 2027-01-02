@@ -71,8 +71,8 @@
       "offers": [
         {
           "@type": "Offer",
-          "name": "Zone A Strict 2-Hour Minimum Service Call (within 20 miles)",
-          "description": "Strict 2-hour minimum: $170 ($100 first hour + $70 second hour; $70/hr after in 15-minute increments). Includes travel, diagnostics, and the first two hours of labor for locations within 20 miles. Labor only \u2014 hardware and materials are not included and are billed separately.",
+          "name": "Zone A 2-Hour Minimum Service Call (within 20 miles)",
+          "description": "2-hour minimum: $170 ($100 first hour + $70 second hour; $70/hr after in 15-minute increments). Includes travel, diagnostics, and the first two hours of labor for locations within 20 miles. Labor only \u2014 hardware and materials are not included and are billed separately.",
           "priceCurrency": "USD",
           "price": "170",
           "priceSpecification": {
@@ -84,8 +84,8 @@
         },
         {
           "@type": "Offer",
-          "name": "Zone B Strict 2-Hour Minimum Service Call (20+ miles)",
-          "description": "Strict 2-hour minimum: $215 ($145 first hour + $70 second hour; $70/hr after in 15-minute increments). Includes extended travel, diagnostics, and the first two hours of labor for locations beyond 20 miles. Labor only \u2014 hardware and materials are not included and are billed separately.",
+          "name": "Zone B 2-Hour Minimum Service Call (20+ miles)",
+          "description": "2-hour minimum: $215 ($145 first hour + $70 second hour; $70/hr after in 15-minute increments). Includes extended travel, diagnostics, and the first two hours of labor for locations beyond 20 miles. Labor only \u2014 hardware and materials are not included and are billed separately.",
           "priceCurrency": "USD",
           "price": "215",
           "priceSpecification": {
@@ -187,7 +187,7 @@
           "name": "How are estimates priced?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Virtual and online estimates — by phone, contact form, or our AI photo estimator — are complimentary ($0 / Free), usually provided within an hour during business hours. In-home consultations / estimates are subject to a $100 fee for Zone A and a $145 fee for Zone B (credited in full toward same-day work; not applicable to return visits). Flat-rate menu prices are exact; hourly jobs are estimated before we start, and any change is approved in writing first."
+            "text": "Virtual and online estimates — by phone, contact form, or our AI Repair Estimator — are free, usually provided within an hour during business hours. In-home consultations / estimates are subject to a $100 fee for Zone A and a $145 fee for Zone B (credited in full toward same-day work; not applicable to return visits). Flat-rate menu prices are exact; hourly jobs are estimated before we start, and any change is approved in writing first."
           }
         },
         {
@@ -236,12 +236,12 @@
 </head>
 <body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen overflow-x-hidden"><a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
 
-<aside id="new-customer-banner" class="new-customer-banner" aria-label="New customer special offer">
+<aside id="new-customer-banner" class="new-customer-banner" aria-label="Loyalty Credit offer">
     <script>(function(){try{var b=document.getElementById('new-customer-banner');if(!b)return;var dismissed=localStorage.getItem('aaa-new-customer-banner')==='dismissed';if(!dismissed){try{var g=JSON.parse(localStorage.getItem('aaa-first-service-gift')||'{}');if(g&&g.firstServiceGiftRedeemed===true)dismissed=true}catch(e){}}if(dismissed)b.hidden=true;}catch(e){}})();</script>
     <div class="new-customer-banner__inner">
         <p class="new-customer-banner__copy">
             <span class="new-customer-banner__icon" aria-hidden="true">🎁</span>
-            <span><strong class="new-customer-banner__lead">New Customer Special:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> toward a follow-up service call!</span>
+            <span><strong class="new-customer-banner__lead">New Customers:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> toward a follow-up service call!</span>
         </p>
         <a class="new-customer-banner__cta" href="/book" data-ncb-cta>Claim My $50 Loyalty Credit<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"></path></svg></a>
     </div>
@@ -358,7 +358,7 @@
                     <p class="text-slate-100 text-base sm:text-lg lg:text-xl leading-relaxed mt-5 sm:mt-6 [text-shadow:_0_1px_8px_rgba(0,0,0,0.75)]">Our rate is <strong>$100 for the first hour</strong> and <strong>$70 for each hour after</strong>, with a 2-hour minimum service call &mdash; so <strong>$170</strong> gets a craftsman to your door with travel, diagnosis, and two full hours of work included.</p>
                     <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
                         <a href=/book class="aaa-btn inline-flex items-center justify-center gap-2.5 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-full transition duration-200 shadow-lg hover:shadow-red-600/30 hover:-translate-y-0.5"><i class="fas fa-calendar-check" aria-hidden=true></i> Book Online / Request an Estimate</a>
-                        <a href=/ai-estimate class="aaa-btn inline-flex items-center justify-center gap-2.5 bg-slate-900/90 hover:bg-slate-900 border border-red-500/50 text-white font-bold px-5 py-3.5 rounded-full transition duration-200 shadow-lg hover:shadow-red-600/20 hover:-translate-y-0.5"><i class="fas fa-camera text-red-400" aria-hidden=true></i> Instant AI Estimate</a>
+                        <a href=/ai-estimate class="aaa-btn inline-flex items-center justify-center gap-2.5 bg-slate-900/90 hover:bg-slate-900 border border-red-500/50 text-white font-bold px-5 py-3.5 rounded-full transition duration-200 shadow-lg hover:shadow-red-600/20 hover:-translate-y-0.5"><i class="fas fa-camera text-red-400" aria-hidden=true></i> AI Repair Estimator</a>
                         <a href=tel:+12483853432 class="aaa-btn inline-flex items-center justify-center gap-2.5 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3.5 rounded-full transition duration-200 shadow-lg hover:shadow-green-600/30 hover:-translate-y-0.5"><i class="fas fa-phone" aria-hidden=true></i> Call Now! (248) 385-3432</a>
                         <a href=/service-areas#service-area-search class="aaa-btn inline-flex items-center justify-center gap-2.5 bg-slate-800/90 hover:bg-slate-700 text-white font-bold px-5 py-3.5 rounded-full border border-slate-700 transition duration-200 shadow-lg hover:-translate-y-0.5"><i class="fas fa-location-dot text-red-400" aria-hidden=true></i> Find Your Zone</a>
                     </div>
@@ -383,7 +383,7 @@
             <div class="rounded-2xl border border-blue-200 bg-blue-50 px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-blue-950">
                 <div class="flex items-start gap-3">
                     <i class="fas fa-clipboard-check text-blue-700 text-lg shrink-0 mt-0.5" aria-hidden=true></i>
-                    <p class="font-medium leading-snug"><strong>Estimates:</strong> Virtual and online estimates are always complimentary ($0 / Free). In-home consultations / estimates are subject to a $100 fee for Zone A and $145 for Zone B (credited in full toward same-day work; not applicable to return visits).</p>
+                    <p class="font-medium leading-snug"><strong>Estimates:</strong> Online and phone estimates are always free. In-home consultations / estimates are subject to a $100 fee for Zone A and $145 for Zone B (credited in full toward same-day work; not applicable to return visits).</p>
                 </div>
                 <a href=/pricing-policy#estimates-policy class="font-bold text-red-700 underline underline-offset-2 hover:text-red-800 whitespace-nowrap text-xs sm:text-sm">Estimate Policy &rarr;</a>
             </div>
@@ -482,7 +482,7 @@
                             <i class="fas fa-calendar-check" aria-hidden=true></i> Book Online Now
                         </a>
                         <a href=/ai-estimate class="aaa-btn bg-blue-950 hover:bg-slate-900 text-white border-2 border-red-500/50 px-7 py-3.5 rounded-full font-bold transition inline-flex items-center justify-center gap-3 shadow-lg">
-                            <i class="fas fa-wand-magic-sparkles text-red-400" aria-hidden=true></i> Instant AI Estimate
+                            <i class="fas fa-wand-magic-sparkles text-red-400" aria-hidden=true></i> AI Repair Estimator
                         </a>
                         <a href=tel:+12483853432 class="aaa-btn bg-green-600 hover:bg-green-700 text-white px-7 py-3.5 rounded-full font-bold transition inline-flex items-center justify-center gap-3 shadow-lg shadow-green-600/30">
                             <i class="fas fa-phone" aria-hidden=true></i> Call Now!
@@ -789,7 +789,7 @@
                             <i class="fas fa-calendar-check" aria-hidden=true></i> Book Online Now
                         </a>
                         <a href=/ai-estimate class="aaa-btn bg-blue-950 hover:bg-slate-900 text-white border-2 border-red-500/50 px-7 py-3.5 rounded-full font-bold transition inline-flex items-center justify-center gap-3 shadow-lg">
-                            <i class="fas fa-wand-magic-sparkles text-red-400" aria-hidden=true></i> Instant AI Estimate
+                            <i class="fas fa-wand-magic-sparkles text-red-400" aria-hidden=true></i> AI Repair Estimator
                         </a>
                         <a href=tel:+12483853432 class="aaa-btn bg-green-600 hover:bg-green-700 text-white px-7 py-3.5 rounded-full font-bold transition inline-flex items-center justify-center gap-3 shadow-lg shadow-green-600/30">
                             <i class="fas fa-phone" aria-hidden=true></i> Call Now!
@@ -802,9 +802,9 @@
         <section id=estimate class="py-12 sm:py-16 bg-gray-50 border-t border-gray-100">
             <div class="max-w-7xl mx-auto px-6">
                 <div class="text-center max-w-3xl mx-auto mb-10">
-                    <span class="bg-red-100 text-red-600 font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full">Instant Estimate &amp; Task Estimator</span>
+                    <span class="bg-red-100 text-red-600 font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full">Instant Estimate Calculator</span>
                     <h2 class="text-3xl sm:text-4xl font-black text-gray-950 mt-4">Build your estimate in seconds</h2>
-                    <p class="text-gray-600 mt-4 text-base sm:text-lg leading-relaxed">Enter your zip code to set your zone, then check off the tasks you need. Your estimated total updates instantly &mdash; no phone tag, no waiting. This is the single source of truth for our flat-rate menu.</p>
+                    <p class="text-gray-600 mt-4 text-base sm:text-lg leading-relaxed">Enter your zip code to set your zone, then check off the tasks you need. Your estimated total updates instantly &mdash; no phone tag, no waiting. Prices match our flat-rate menu.</p>
                     <p class="mt-3 text-sm"><i class="fas fa-camera text-red-600 mr-1" aria-hidden=true></i> Rather show us the problem? <a href=/ai-estimate class="font-bold text-red-600 underline underline-offset-2 hover:text-red-700">Try our AI Repair Estimator</a> &mdash; upload a photo and get a preliminary price range in seconds.</p>
                 </div>
                 <div id=quote-calculator class="max-w-7xl mx-auto">
@@ -955,7 +955,7 @@
                 </details>
                 <details class=faq-item>
                     <summary><span>How are estimates priced?</span><i class="faq-item__chevron fas fa-chevron-down text-sm shrink-0" aria-hidden=true></i></summary>
-                    <div class=faq-item__answer>Virtual and online estimates &mdash; by phone, contact form, or our <a href=/ai-estimate class="font-bold text-red-600 underline underline-offset-2 hover:text-red-700">AI photo estimator</a> &mdash; are complimentary ($0 / Free), usually provided within an hour during business hours. In-home consultations / estimates are subject to a $100 fee for Zone A and a $145 fee for Zone B (credited in full toward same-day work; not applicable to return visits). Flat-rate menu prices are exact; hourly jobs are estimated before we start, and any change is approved in writing first.</div>
+                    <div class=faq-item__answer>Virtual and online estimates &mdash; by phone, contact form, or our <a href=/ai-estimate class="font-bold text-red-600 underline underline-offset-2 hover:text-red-700">AI Repair Estimator</a> &mdash; are free, usually provided within an hour during business hours. In-home consultations / estimates are subject to a $100 fee for Zone A and a $145 fee for Zone B (credited in full toward same-day work; not applicable to return visits). Flat-rate menu prices are exact; hourly jobs are estimated before we start, and any change is approved in writing first.</div>
                 </details>
                 <details class=faq-item>
                     <summary><span>Is a deposit required?</span><i class="faq-item__chevron fas fa-chevron-down text-sm shrink-0" aria-hidden=true></i></summary>

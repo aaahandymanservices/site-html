@@ -187,7 +187,7 @@
       };
       img.onerror = function () {
         URL.revokeObjectURL(url);
-        reject(new Error('That image could not be read. Please try a different photo.'));
+        reject(new Error("We couldn't read that photo. Please try a different one."));
       };
       img.src = url;
     });

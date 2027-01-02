@@ -322,7 +322,7 @@
       .then(response => {
           if (response.ok) {
               setStatus(
-                  'Thank you — we received your request. We review these during regular business hours and will follow up with what we found and what happens next.',
+                  'Thank you. We have your request and will reply within one business day with what happens next.',
                   'success'
               );
               form.reset();

@@ -39,12 +39,12 @@ export function getNewCustomerBanner({ ctaHref = '/book' } = {}) {
   // and either one should keep the offer bar off the top of the page.
   const GIFT_KEY = 'aaa-first-service-gift';
   const dismissGuard = "(function(){try{var b=document.getElementById('new-customer-banner');if(!b)return;var dismissed=localStorage.getItem('" + STORAGE_KEY + "')==='dismissed';if(!dismissed){try{var g=JSON.parse(localStorage.getItem('" + GIFT_KEY + "')||'{}');if(g&&g.firstServiceGiftRedeemed===true)dismissed=true}catch(e){}}if(dismissed)b.hidden=true;}catch(e){}})();";
-  return `<aside id="new-customer-banner" class="new-customer-banner" aria-label="New customer special offer">
+  return `<aside id="new-customer-banner" class="new-customer-banner" aria-label="Loyalty Credit offer">
     <script>${dismissGuard}</script>
     <div class="new-customer-banner__inner">
         <p class="new-customer-banner__copy">
             <span class="new-customer-banner__icon" aria-hidden="true">🎁</span>
-            <span><strong class="new-customer-banner__lead">New Customer Special:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> toward a follow-up service call!</span>
+            <span><strong class="new-customer-banner__lead">New Customers:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> toward a follow-up service call!</span>
         </p>
         <a class="new-customer-banner__cta" href="${href}" data-ncb-cta>Claim My $50 Loyalty Credit<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"></path></svg></a>
     </div>

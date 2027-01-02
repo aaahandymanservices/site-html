@@ -17,6 +17,7 @@
     {
       "name": "Carpentry",
       "slug": "carpentry",
+      "phrase": "carpentry",
       "icon": "fa-hammer",
       "category": "interior",
       "formService": "Carpentry & Trim",
@@ -39,6 +40,7 @@
     {
       "name": "Doors & Windows",
       "slug": "doors-windows",
+      "phrase": "door and window repair",
       "icon": "fa-door-open",
       "category": "doors-efficiency",
       "formService": "Doors",
@@ -61,6 +63,7 @@
     {
       "name": "Energy-Efficiency Tune-Up",
       "slug": "energy-efficiency",
+      "phrase": "draft sealing and air-leak repair",
       "icon": "fa-wind",
       "category": "doors-efficiency",
       "formService": "Energy Tune-Up Audit",
@@ -83,12 +86,13 @@
     {
       "name": "Dryer Vent Cleaning",
       "slug": "dryer-vent",
+      "phrase": "dryer vent cleaning",
       "icon": "fa-fire-flame-curved",
       "category": "maintenance",
       "formService": "Maintenance & Cleaning",
-      "tagline": "A quick job that prevents a house fire and speeds up every load of laundry.",
+      "tagline": "A quick job that lowers fire risk and speeds up every load of laundry.",
       "intro": [
-        "A quick job that prevents a house fire. Lint buildup in dryer vents is a leading cause of home fires and forces your dryer to work overtime. We clear the full vent run so your laundry dries faster, your energy use drops, and your home stays safe.",
+        "A quick job that lowers fire risk. Lint buildup in dryer vents is a leading cause of home fires and forces your dryer to work overtime. We clear the full vent run so your laundry dries faster, your energy use drops, and your home stays safe.",
         "It is an easy add-on to any visit and one of the simplest ways to protect your home."
       ],
       "features": [
@@ -105,6 +109,7 @@
     {
       "name": "Drywall Repair",
       "slug": "drywall-repair",
+      "phrase": "drywall repair",
       "icon": "fa-border-all",
       "category": "interior",
       "formService": "Drywall",
@@ -127,6 +132,7 @@
     {
       "name": "Painting & Staining",
       "slug": "painting-staining",
+      "phrase": "painting and staining",
       "icon": "fa-paint-roller",
       "category": "interior",
       "formService": "Painting",
@@ -149,6 +155,7 @@
     {
       "name": "Flooring Solutions",
       "slug": "flooring-solutions",
+      "phrase": "flooring repair",
       "icon": "fa-ruler-combined",
       "category": "interior",
       "formService": "Flooring",
@@ -171,6 +178,7 @@
     {
       "name": "Minor Plumbing & Leak Prevention",
       "slug": "minor-plumbing",
+      "phrase": "minor plumbing and leak prevention",
       "icon": "fa-faucet-drip",
       "category": "plumbing",
       "formService": "Plumbing",
@@ -193,6 +201,7 @@
     {
       "name": "Tub & Shower Re-Caulk",
       "slug": "tub-shower-recaulk",
+      "phrase": "tub and shower re-caulking",
       "icon": "fa-shower",
       "category": "plumbing",
       "formService": "Plumbing",
@@ -215,6 +224,7 @@
     {
       "name": "Minor Electrical Services",
       "slug": "minor-electrical",
+      "phrase": "minor electrical work",
       "icon": "fa-lightbulb",
       "category": "electrical",
       "formService": "Electrical",
@@ -237,6 +247,7 @@
     {
       "name": "Installation & Mounting",
       "slug": "installation",
+      "phrase": "installation and mounting",
       "icon": "fa-screwdriver-wrench",
       "category": "installation",
       "formService": "General Estimate",
@@ -259,6 +270,7 @@
     {
       "name": "Furniture Assembly",
       "slug": "furniture-assembly",
+      "phrase": "furniture assembly",
       "icon": "fa-couch",
       "category": "installation",
       "formService": "General Estimate",
@@ -281,6 +293,7 @@
     {
       "name": "Garage & Storage Organization",
       "slug": "garage-storage",
+      "phrase": "garage and storage organization",
       "icon": "fa-warehouse",
       "category": "installation",
       "formService": "General Estimate",
@@ -304,6 +317,7 @@
     {
       "name": "Decks & Fences",
       "slug": "decks-fences",
+      "phrase": "deck and fence repair",
       "icon": "fa-tree",
       "category": "exterior",
       "formService": "Decks & Fences",
@@ -326,6 +340,7 @@
     {
       "name": "Gutters",
       "slug": "gutters",
+      "phrase": "gutter cleaning and repair",
       "icon": "fa-house-flood-water",
       "category": "exterior",
       "formService": "Maintenance & Cleaning",
@@ -348,6 +363,7 @@
     {
       "name": "Power Washing",
       "slug": "power-washing",
+      "phrase": "power washing",
       "icon": "fa-spray-can-sparkles",
       "category": "exterior",
       "formService": "Maintenance & Cleaning",
@@ -370,6 +386,7 @@
     {
       "name": "Projects For Pets",
       "slug": "projects-for-pets",
+      "phrase": "pet door and fence work",
       "icon": "fa-dog",
       "category": "exterior",
       "formService": "General Estimate",
@@ -392,6 +409,7 @@
     {
       "name": "Home Repair & Upkeep",
       "slug": "home-repair-upkeep",
+      "phrase": "home repair and upkeep",
       "icon": "fa-house-chimney",
       "category": "maintenance",
       "formService": "General Estimate",
@@ -414,6 +432,7 @@
     {
       "name": "Preventative Maintenance",
       "slug": "preventative-maintenance",
+      "phrase": "preventative maintenance",
       "icon": "fa-clipboard-check",
       "category": "maintenance",
       "formService": "Maintenance & Cleaning",
@@ -436,6 +455,7 @@
     {
       "name": "Maintenance & Cleaning",
       "slug": "maintenance-cleaning",
+      "phrase": "home maintenance and cleaning",
       "icon": "fa-broom",
       "category": "maintenance",
       "formService": "Maintenance & Cleaning",
@@ -458,6 +478,7 @@
     {
       "name": "Senior Care & Aging-in-Place",
       "slug": "senior-care",
+      "phrase": "aging-in-place safety work",
       "icon": "fa-wheelchair",
       "category": "safety",
       "formService": "Home Safety Audit",
@@ -480,6 +501,7 @@
     {
       "name": "Home Security & Smart Home",
       "slug": "home-security",
+      "phrase": "home security and smart home installation",
       "icon": "fa-shield-halved",
       "category": "electrical",
       "formService": "General Estimate",
@@ -502,6 +524,7 @@
     {
       "name": "Commercial Services",
       "slug": "commercial",
+      "phrase": "commercial handyman work",
       "icon": "fa-building",
       "category": "commercial",
       "formService": "General Estimate",
@@ -524,6 +547,7 @@
     {
       "name": "Cabinet Hardware & Adjustments",
       "slug": "cabinet-hardware",
+      "phrase": "cabinet hardware and adjustment work",
       "icon": "fa-grip-lines",
       "category": "interior",
       "formService": "General Estimate",
@@ -540,25 +564,26 @@
       ],
       "faq": {
         "q": "Can you reuse my existing cabinet hardware, or do I need to buy new?",
-        "a": "Both work. We can clean and re-install your existing knobs and pulls, or upgrade to new hardware and soft-close hinges you supply. Supply them yourself at no markup, or we pick them up at cost plus a 20% supply sourcing fee."
+        "a": "Both work. We can clean and re-install your existing knobs and pulls, or upgrade to new hardware and soft-close hinges you supply. Supply them yourself at no markup, or we pick them up at cost plus a 20% materials markup."
       }
     },
     {
       "name": "Minor Kitchen Appliance Replacement",
       "slug": "kitchen-appliances",
+      "phrase": "minor kitchen appliance replacement",
       "icon": "fa-blender",
       "category": "plumbing",
       "formService": "Plumbing",
-      "tagline": "Out with the old, in with the working. We safely swap under-cabinet microwaves, range hoods, and standard garbage disposals — clean disconnect, secure mount, and a tidy power and plumbing handoff.",
+      "tagline": "Out with the old, in with the working. We safely swap under-cabinet microwaves, range hoods, and standard garbage disposals — clean disconnect, secure mount, and clean power and plumbing connections.",
       "intro": [
-        "Out with the old, in with the working. We safely swap under-cabinet microwaves, range hoods, and standard garbage disposals — clean disconnect, secure mount, and a tidy power and plumbing handoff.",
+        "Out with the old, in with the working. We safely swap under-cabinet microwaves, range hoods, and standard garbage disposals — clean disconnect, secure mount, and clean power and plumbing connections.",
         "Each swap is anchored, sealed, and tested so the new unit sits level, vents or drains correctly, and ties cleanly into your existing wiring and plumbing. For anything requiring new circuits, dedicated lines, or major electrical or plumbing scope, we coordinate with a licensed pro."
       ],
       "features": [
         "Under-cabinet microwave swaps & re-mounting",
         "Range hood replacement and venting check",
         "Standard garbage disposal replacement",
-        "Clean electrical and plumbing handoff"
+        "Clean electrical and plumbing connections"
       ],
       "faq": {
         "q": "Do you handle the electrical and plumbing, or do I need separate contractors?",
@@ -568,6 +593,7 @@
     {
       "name": "Screen Repair & Replacement",
       "slug": "screen-repair",
+      "phrase": "screen repair and replacement",
       "icon": "fa-window-restore",
       "category": "interior",
       "formService": "General Estimate",
@@ -590,6 +616,7 @@
     {
       "name": "Specialty & Seasonal Installs",
       "slug": "seasonal-installs",
+      "phrase": "specialty and seasonal installation",
       "icon": "fa-snowflake",
       "category": "maintenance",
       "formService": "Maintenance & Cleaning",
@@ -602,16 +629,17 @@
         "Holiday & seasonal exterior light and decor install/removal",
         "Bathroom & attic exhaust fan replacement",
         "Attic hatch insulation & draft-stop upgrades",
-        "Safe, ladder-friendly seasonal work"
+        "We do the ladder work for you"
       ],
       "faq": {
         "q": "Do you also take the lights down after the season?",
-        "a": "Yes. We handle both installation and takedown, and we can store nothing on site — you keep the lights and decor and we put them up and take them down on the schedule you set."
+        "a": "Yes. We handle both installation and takedown. We don't store decorations, so you keep the lights and we put them up and take them down on your schedule."
       }
     },
     {
       "name": "Window Coverings & Heavy Wall Hanging",
       "slug": "window-coverings",
+      "phrase": "window covering and wall hanging installation",
       "icon": "fa-sign-hanging",
       "category": "installation",
       "formService": "General Estimate",
@@ -634,6 +662,7 @@
     {
       "name": "Holiday Lighting Installation & Removal",
       "slug": "holiday-lighting",
+      "phrase": "holiday lighting installation and removal",
       "icon": "fa-star",
       "category": "maintenance",
       "formService": "Maintenance & Cleaning",
@@ -650,12 +679,13 @@
       ],
       "faq": {
         "q": "Do you install the lights I already own, or supply them?",
-        "a": "Either. Most homeowners supply their own lights and decor and we install them with clips and timers we bring; we can also pick up new strands at cost plus our 20% supply sourcing fee. Book early — the calendar fills as the season approaches."
+        "a": "Either. Most homeowners supply their own lights and decor and we install them with clips and timers we bring; we can also pick up new strands at cost plus our 20% materials markup. Book early — the calendar fills as the season approaches."
       }
     },
     {
       "name": "Winter Storm Emergency Repairs",
       "slug": "winter-storm-repairs",
+      "phrase": "winter storm repair",
       "icon": "fa-cloud-showers-heavy",
       "category": "exterior",
       "formService": "Priority / After-Hours Service",

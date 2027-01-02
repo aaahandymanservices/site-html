@@ -43,6 +43,7 @@ const serviceItem = {
       options: ["interior", "doors-efficiency", "plumbing", "electrical", "installation", "exterior", "maintenance", "safety", "commercial"]
     },
     { type: "string" as const, name: "formService", label: "Booking Form Service" },
+    { type: "string" as const, name: "phrase", label: "Name Used in Sentences", description: "Lowercase wording that reads naturally mid-sentence, e.g. gutter cleaning and repair" },
     { type: "text" as const, name: "tagline", required: true },
     { type: "list" as const, name: "intro", items: { type: "text" as const }, required: true },
     { type: "list" as const, name: "features", items: { type: "string" as const }, required: true },

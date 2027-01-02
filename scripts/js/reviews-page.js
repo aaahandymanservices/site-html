@@ -23,10 +23,10 @@
       const adminToken = localStorage.getItem('aaaAdminToken');
       if (adminAccessLabel && adminAccessBtn) {
           if (adminToken) {
-              adminAccessLabel.textContent = 'Owner Access On';
+              adminAccessLabel.textContent = 'Staff Signed In';
               adminAccessBtn.className = 'bg-red-600/20 text-red-200 border border-red-600/40 hover:bg-red-600/30 px-4 py-3 rounded-2xl font-semibold transition inline-flex items-center gap-2 text-sm shadow-md';
           } else {
-              adminAccessLabel.textContent = 'Owner Access';
+              adminAccessLabel.textContent = 'Staff Sign-In';
               adminAccessBtn.className = 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-3 rounded-2xl font-semibold transition inline-flex items-center gap-2 text-sm shadow-md';
           }
       }
@@ -48,14 +48,14 @@
               const payload = await response.json().catch(() => ({}));
               const message = payload.error || (response.status === 401
                   ? "We don't recognize that owner password. Check it and try again."
-                  : "We couldn't verify that password. Please try again, or call (248) 385-3432.");
+                  : "We couldn't check that password. Please try again in a few minutes.");
               showReviewsMessage(message, true);
               return false;
           }
           localStorage.setItem('aaaAdminToken', key);
           updateAdminUI();
           loadReviews();
-          showReviewsMessage('Owner access is on.', false);
+          showReviewsMessage('You are signed in.', false);
           return true;
       } catch {
           showReviewsMessage("We couldn't reach the server to check that password. Check your connection and try again.", true);
@@ -91,10 +91,10 @@
       // Swap the dialog into its "turn off access" copy.
       const title = document.getElementById('admin-access-title');
       const body = document.getElementById('admin-access-body');
-      if (title) title.textContent = 'Turn off owner access?';
-      if (body) body.textContent = 'Owner access will be removed from this device. You can turn it back on any time with your password.';
+      if (title) title.textContent = 'Sign out?';
+      if (body) body.textContent = 'This signs you out on this device. You can sign back in any time with your password.';
       if (adminDialogInput) adminDialogInput.classList.add('hidden');
-      if (adminDialogConfirm) adminDialogConfirm.textContent = 'Turn Off';
+      if (adminDialogConfirm) adminDialogConfirm.textContent = 'Sign Out';
       adminDialog.showModal();
       if (adminDialogConfirm) setTimeout(() => adminDialogConfirm.focus(), 30);
       return true;
@@ -119,7 +119,7 @@
               localStorage.removeItem('aaaAdminToken');
               updateAdminUI();
               loadReviews();
-              showReviewsMessage('Owner access is off.', false);
+              showReviewsMessage('You are signed out.', false);
               return;
           }
           const key = adminDialogInput ? adminDialogInput.value : '';
@@ -173,7 +173,7 @@
                   // Dialog unavailable (older browser): fall back to verifying
                   // nothing -- the prompt() path is gone, so we cannot collect
                   // a key without the dialog. Surface a status message instead.
-                  showReviewsMessage('Open this page and tap Owner Access to enter your password.', true);
+                  showReviewsMessage('Open this page and tap Staff Sign-In to enter your password.', true);
               }
           } else {
               verifyAdminKey(adminKeyFromUrl);
@@ -194,7 +194,7 @@
               }
           } else {
               if (!openAdminKeyDialog()) {
-                  showReviewsMessage('Owner access could not be opened. Try a newer browser.', true);
+                  showReviewsMessage("We couldn't open the sign-in window. Please try a newer browser.", true);
               }
           }
       });
@@ -653,7 +653,7 @@
   const performDelete = (id) => {
       const adminToken = localStorage.getItem('aaaAdminToken') || '';
       if (!adminToken) {
-          showReviewsMessage('Turn on owner access to delete reviews.', true);
+          showReviewsMessage('Sign in to delete reviews.', true);
           return;
       }
       showReviewsMessage('Removing your review...', false);
@@ -672,7 +672,7 @@
       })
       .catch(error => {
           const message = error instanceof Error ? error.message : String(error || '');
-          showReviewsMessage(message || 'This review could not be removed.', true);
+          showReviewsMessage(message || "We couldn't remove this review. Refresh the page and try again.", true);
       });
   };
 
@@ -694,7 +694,7 @@
   const deleteReviewsItem = (id) => {
       const adminToken = localStorage.getItem('aaaAdminToken') || '';
       if (!adminToken) {
-          showReviewsMessage('Turn on owner access to delete reviews.', true);
+          showReviewsMessage('Sign in to delete reviews.', true);
           return;
       }
       if (!deleteDialog || typeof deleteDialog.showModal !== 'function') {
@@ -1839,7 +1839,7 @@
 
           const adminToken = localStorage.getItem('aaaAdminToken') || '';
           if (isEditing && !adminToken) {
-              showReviewsMessage('Turn on owner access to edit reviews.', true);
+              showReviewsMessage('Sign in to edit reviews.', true);
               setReviewsSubmitting(false);
               return;
           }
@@ -1865,7 +1865,7 @@
           })
           .catch(error => {
               const message = error instanceof Error ? error.message : String(error || '');
-              showReviewsMessage(message || 'The review could not be saved.', true);
+              showReviewsMessage(message || "We couldn't save your review. Please try again.", true);
           })
           .finally(() => {
               setReviewsSubmitting(false);

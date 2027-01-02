@@ -115,12 +115,12 @@
 </head>
 <body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen overflow-x-hidden"><a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
 
-<aside id="new-customer-banner" class="new-customer-banner" aria-label="New customer special offer">
+<aside id="new-customer-banner" class="new-customer-banner" aria-label="Loyalty Credit offer">
     <script>(function(){try{var b=document.getElementById('new-customer-banner');if(!b)return;var dismissed=localStorage.getItem('aaa-new-customer-banner')==='dismissed';if(!dismissed){try{var g=JSON.parse(localStorage.getItem('aaa-first-service-gift')||'{}');if(g&&g.firstServiceGiftRedeemed===true)dismissed=true}catch(e){}}if(dismissed)b.hidden=true;}catch(e){}})();</script>
     <div class="new-customer-banner__inner">
         <p class="new-customer-banner__copy">
             <span class="new-customer-banner__icon" aria-hidden="true">🎁</span>
-            <span><strong class="new-customer-banner__lead">New Customer Special:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> toward a follow-up service call!</span>
+            <span><strong class="new-customer-banner__lead">New Customers:</strong> Receive a <strong class="new-customer-banner__amount">$50 loyalty credit</strong> toward a follow-up service call!</span>
         </p>
         <a class="new-customer-banner__cta" href="/book" data-ncb-cta>Claim My $50 Loyalty Credit<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"></path></svg></a>
     </div>
@@ -247,7 +247,7 @@
                             </div>
                             <iframe id=zone-gmap class=zone-gmap__frame title="Interactive Google Map of the AAA Handyman Services Oakland County service area" src="https://maps.google.com/maps?q=42.6656,-83.4005&amp;z=11&amp;output=embed" loading=lazy referrerpolicy=no-referrer-when-downgrade allowfullscreen></iframe>
                         </div>
-                        <p class="text-center text-xs sm:text-sm text-gray-500 mt-3">Drag to pan, pinch or scroll to zoom, and tap a city chip below to fly the map to that city.</p>
+                        <p class="text-center text-xs sm:text-sm text-gray-500 mt-3">Drag to pan, pinch or scroll to zoom, and tap a city below to see it on the map.</p>
                     </div>
 
                     <div id=service-area-search class="bg-white border-[2px] border-red-600 p-6 sm:p-8 rounded-3xl shadow-lg">
@@ -277,12 +277,12 @@
                             </h3>
                             <span class="zone-accent-text text-xs sm:text-sm font-bold uppercase tracking-wider">Within 20 miles of Waterford</span>
                             <span class="zone-price-row zone-price text-4xl sm:text-5xl font-extrabold tracking-tight">$170 2-Hour Minimum</span>
-                            <p class="mt-2 text-sm text-gray-600">Strict 2-hour minimum: $100 first hour + $70 second hour; $70/hr after in 15-minute increments &mdash; covers travel, diagnostics, and the first two hours of labor.</p>
-                            <p class="mt-2 text-xs font-semibold text-slate-700 bg-white/70 py-1 px-2.5 rounded-lg border border-slate-200 inline-block">In-home estimates: $100 (credited in full toward same-day work; not applicable to return visits) &middot; Virtual/online: Complimentary ($0 / Free)</p>
+                            <p class="mt-2 text-sm text-gray-600">2-hour minimum: $100 first hour + $70 second hour; $70/hr after in 15-minute increments &mdash; covers travel, diagnostics, and the first two hours of labor.</p>
+                            <p class="mt-2 text-xs font-semibold text-slate-700 bg-white/70 py-1 px-2.5 rounded-lg border border-slate-200 inline-block">In-home estimates: $100 (credited in full toward same-day work; not applicable to return visits) &middot; Online and phone estimates: Free</p>
                         </div>
 
                         <div class="p-6 sm:p-8 flex-1">
-                            <p class="text-[11px] font-bold uppercase tracking-widest text-gray-500 mb-4">36 cities &middot; tap a chip to fly the map there</p>
+                            <p class="text-[11px] font-bold uppercase tracking-widest text-gray-500 mb-4">36 cities &middot; tap a city to see it on the map</p>
                             <div class=zone-chip-grid>
                                 <button type=button class=zone-chip data-city="Auburn Hills" data-lat=42.6875 data-lng=-83.2341>Auburn Hills</button>
                                 <button type=button class=zone-chip data-city=Berkley data-lat=42.5031 data-lng=-83.1838>Berkley</button>
@@ -331,13 +331,13 @@
                             </h3>
                             <span class="zone-accent-text text-xs sm:text-sm font-bold uppercase tracking-wider">Extended Travel / 20+ miles</span>
                             <span class="zone-price-row zone-price text-4xl sm:text-5xl font-extrabold tracking-tight">$215 2-Hour Minimum</span>
-                            <p class="mt-2 text-sm text-gray-600">Strict 2-hour minimum: $145 first hour + $70 second hour; $70/hr after in 15-minute increments &mdash; covers the longer drive, diagnostics, and the first two hours of labor.</p>
-                            <p class="mt-2 text-xs font-semibold text-slate-700 bg-white/70 py-1 px-2.5 rounded-lg border border-slate-200 inline-block">In-home estimates: $145 (credited in full toward same-day work; not applicable to return visits) &middot; Virtual/online: Complimentary ($0 / Free)</p>
+                            <p class="mt-2 text-sm text-gray-600">2-hour minimum: $145 first hour + $70 second hour; $70/hr after in 15-minute increments &mdash; covers the longer drive, diagnostics, and the first two hours of labor.</p>
+                            <p class="mt-2 text-xs font-semibold text-slate-700 bg-white/70 py-1 px-2.5 rounded-lg border border-slate-200 inline-block">In-home estimates: $145 (credited in full toward same-day work; not applicable to return visits) &middot; Online and phone estimates: Free</p>
                             <span class=zone-diff-badge><i class="fas fa-triangle-exclamation" aria-hidden=true></i> +$45 extended travel</span>
                         </div>
 
                         <div class="p-6 sm:p-8 flex-1">
-                            <p class="text-[11px] font-bold uppercase tracking-widest text-gray-500 mb-4">11 cities &middot; tap a chip to fly the map there</p>
+                            <p class="text-[11px] font-bold uppercase tracking-widest text-gray-500 mb-4">11 cities &middot; tap a city to see it on the map</p>
                             <div class=zone-chip-grid>
                                 <button type=button class=zone-chip data-city="Addison Twp." data-lat=42.8525 data-lng=-83.1205>Addison Twp.</button>
                                 <button type=button class=zone-chip data-city="Brandon Twp." data-lat=42.8464 data-lng=-83.4219>Brandon Twp.</button>
@@ -421,7 +421,7 @@
 
                 <div class="mt-12 sm:mt-16 text-center bg-blue-900 text-white py-12 px-8 sm:py-16 sm:px-16 rounded-3xl max-w-5xl mx-auto">
                     <p class="text-xl sm:text-2xl md:text-3xl font-medium">Ready to get pricing for your home?</p>
-                    <p class="mt-4 text-base sm:text-lg opacity-90">We serve all of Oakland County, MI. Book online, call for scheduling, or get an instant preliminary estimate with our AI Estimator.</p>
+                    <p class="mt-4 text-base sm:text-lg opacity-90">We serve all of Oakland County, MI. Book online, call for scheduling, or get an instant preliminary estimate with our AI Repair Estimator.</p>
                     <div class="mt-8 flex flex-wrap justify-center gap-4 cta-band">
                         <a href=tel:+12483853432 class="aaa-btn inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-full transition shadow-lg hover:shadow-green-600/30">
                             <i class="fas fa-phone" aria-hidden=true></i> (248) 385-3432
@@ -430,7 +430,7 @@
                             <i class="fas fa-calendar-check" aria-hidden=true></i> Book Online
                         </a>
                         <a href=/ai-estimate class="aaa-btn inline-flex items-center gap-2 bg-slate-950/80 hover:bg-slate-950 border border-red-500/50 text-white font-semibold px-6 py-3 rounded-full transition shadow-lg hover:shadow-red-600/20">
-                            <i class="fas fa-wand-magic-sparkles text-red-400" aria-hidden=true></i> Instant AI Estimate
+                            <i class="fas fa-wand-magic-sparkles text-red-400" aria-hidden=true></i> AI Repair Estimator
                         </a>
                     </div>
                 </div>
