@@ -13,6 +13,7 @@ const STATIC_NAV_PAGES = [
   // away. promoBanner:false keeps the promo off the legal pages (Terms/Privacy),
   // which intentionally carry no marketing banners.
   { path: 'public/index.html', active: 'none', promoCtaHref: '#quote' },
+  { path: 'public/about.html', active: 'about', promoCtaHref: '/book' },
   { path: 'public/services.html', active: 'services', promoCtaHref: '/book' },
   { path: 'public/service-areas.html', active: 'service-areas', promoCtaHref: '/book' },
   { path: 'public/rates.html', active: 'rates', removeSectionNav: false, promoCtaHref: '/book' },

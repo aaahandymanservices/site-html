@@ -36,6 +36,6 @@ export const OPENING_HOURS_SPEC = [
 export const FOOTER_HOURS_LI =
   '<li class="footer-hours flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-1.5 md:gap-3">' +
   '<i class="fas fa-clock text-amber-400 w-4 md:mt-1 text-center" aria-hidden="true"></i>' +
-  '<span class="text-center md:text-left">Mon&ndash;Fri: 9 a.m.&ndash;6 p.m.<br>' +
-  'Sat: 10 a.m.&ndash;5 p.m.<br>' +
+  '<span class="text-center md:text-left">Mon&ndash;Fri: 9:00 AM&ndash;6:00 PM<br>' +
+  'Sat: 10:00 AM&ndash;5:00 PM<br>' +
   'Sun: Closed (24/7 Emergency Services Available)</span></li>';
