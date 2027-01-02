@@ -52,6 +52,7 @@ export function getNewCustomerBanner({ ctaHref = '/book' } = {}) {
 }
 
 export function getUnifiedNav(activePage = 'none', { promoBanner = true, promoCtaHref = '/book' } = {}) {
+  const isAbout = activePage === 'about';
   const isServices = activePage === 'services';
   const isServiceAreas = activePage === 'service-areas';
   const isRates = activePage === 'rates';
@@ -88,7 +89,8 @@ ${promoBannerHtml}
 
         <!-- Desktop Navigation Container -->
         <nav class="site-nav__desktop hidden lg:flex items-center" aria-label="Main">
-            <ul class="nav-links site-nav__links flex items-center gap-5 list-none m-0 p-0 text-sm xl:text-base font-medium">
+            <ul class="nav-links site-nav__links flex items-center gap-4 xl:gap-5 list-none m-0 p-0 text-sm xl:text-base font-medium">
+                <li><a href="/about" class="${linkCls(isAbout)}"${ariaCurrent(isAbout)}>About</a></li>
                 <li><a href="/services" class="${linkCls(isServices)}"${ariaCurrent(isServices)}>Services</a></li>
                 <li><a href="/service-areas" class="${linkCls(isServiceAreas)}"${ariaCurrent(isServiceAreas)}>Service Areas</a></li>
                 <li><a href="/rates" class="${linkCls(isRates)}"${ariaCurrent(isRates)}>Rates</a></li>
@@ -114,6 +116,7 @@ ${promoBannerHtml}
     <!-- Mobile Navigation Drawer / Menu -->
     <nav id="mobile-menu" class="hidden bg-white/98 backdrop-blur-lg border-t border-gray-200 px-4 py-4 space-y-3 shadow-xl" hidden aria-hidden="true" aria-label="Main menu">
         <div class="space-y-1">
+            <a href="/about" class="${mobileLinkCls(isAbout)}"${ariaCurrent(isAbout)}>About</a>
             <a href="/services" class="${mobileLinkCls(isServices)}"${ariaCurrent(isServices)}>Services</a>
             <a href="/service-areas" class="${mobileLinkCls(isServiceAreas)}"${ariaCurrent(isServiceAreas)}>Service Areas</a>
             <a href="/rates" class="${mobileLinkCls(isRates)}"${ariaCurrent(isRates)}>Rates</a>

@@ -453,7 +453,8 @@
 
         <!-- Desktop Navigation Container -->
         <nav class="site-nav__desktop hidden lg:flex items-center" aria-label="Main">
-            <ul class="nav-links site-nav__links flex items-center gap-5 list-none m-0 p-0 text-sm xl:text-base font-medium">
+            <ul class="nav-links site-nav__links flex items-center gap-4 xl:gap-5 list-none m-0 p-0 text-sm xl:text-base font-medium">
+                <li><a href="/about" class="nav-link py-1 text-gray-700 hover:text-red-600 border-b-2 border-transparent transition">About</a></li>
                 <li><a href="/services" class="nav-link py-1 text-gray-700 hover:text-red-600 border-b-2 border-transparent transition">Services</a></li>
                 <li><a href="/service-areas" class="nav-link py-1 text-gray-700 hover:text-red-600 border-b-2 border-transparent transition">Service Areas</a></li>
                 <li><a href="/rates" class="nav-link py-1 text-gray-700 hover:text-red-600 border-b-2 border-transparent transition">Rates</a></li>
@@ -479,6 +480,7 @@
     <!-- Mobile Navigation Drawer / Menu -->
     <nav id="mobile-menu" class="hidden bg-white/98 backdrop-blur-lg border-t border-gray-200 px-4 py-4 space-y-3 shadow-xl" hidden aria-hidden="true" aria-label="Main menu">
         <div class="space-y-1">
+            <a href="/about" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">About</a>
             <a href="/services" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Services</a>
             <a href="/service-areas" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Service Areas</a>
             <a href="/rates" class="block text-gray-800 font-medium py-2.5 px-3 hover:bg-gray-50 hover:text-red-600 rounded-xl transition">Rates</a>
@@ -513,17 +515,18 @@
             <h1 class="hero-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight md:leading-tight mb-4 tracking-tight">
                 Reliable Residential & Commercial Repairs — Done Right, Guaranteed
             </h1>
-            <p class="hero-insured mb-4 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-300" aria-label="AAA Handyman Services LLC is insured">
-                <i class="fas fa-shield-halved" aria-hidden=true></i> Insured
+            <p class="hero-insured mb-4 inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-300" aria-label="AAA Handyman Services LLC is commercial general liability insured">
+                <i class="fas fa-shield-halved" aria-hidden=true></i> Commercial General Liability Insured &middot; Michigan LLC (Est. 2026)
             </p>
             <p class="hero-locale text-base sm:text-lg md:text-xl font-semibold text-slate-200 mb-6 max-w-3xl mx-auto tracking-wide">
-                <i class="fas fa-location-dot text-red-300 mr-1.5" aria-hidden=true></i>Serving Oakland County with 25+ Years of Hands-On Trade Experience
+                <i class="fas fa-location-dot text-red-300 mr-1.5" aria-hidden=true></i>Locally Owned &amp; Operated in Waterford, MI &middot; Serving Oakland County
             </p>
-            <div class="hero-trust mt-8" aria-label="Fast response, emergency availability, flat-rate pricing, and a one-year guarantee">
-                <a href=/contact class=hero-trust-item><i class="fas fa-bolt text-red-300" aria-hidden=true></i> Response Under 1 Hour</a>
-                <a href=/emergency class=hero-trust-item><i class="fas fa-shield-halved text-red-300" aria-hidden=true></i> 24 Hour Emergency Services</a>
+            <div class="hero-trust mt-8" aria-label="Michigan LLC, Commercial General Liability Insured, Upfront Flat Rates, 1-Year Workmanship Guarantee, and $50 loyalty credit">
+                <a href=/about class=hero-trust-item><i class="fas fa-shield-halved text-amber-300" aria-hidden=true></i> Michigan LLC (Est. 2026)</a>
+                <a href=/guarantee class=hero-trust-item><i class="fas fa-shield-heart text-emerald-300" aria-hidden=true></i> Commercial General Liability Insured</a>
                 <a href=/rates class=hero-trust-item><i class="fas fa-circle-check text-emerald-400" aria-hidden=true></i> Upfront Flat Rates</a>
-                <a href=/guarantee class="hero-trust-item border-red-400 bg-red-900/40 text-red-100 shadow-lg"><i class="fas fa-award text-red-300" aria-hidden=true></i> 1-Year Workmanship Guarantee</a>
+                <a href=/guarantee class="hero-trust-item border-red-400 bg-red-900/40 text-red-100 shadow-lg"><i class="fas fa-award text-amber-300" aria-hidden=true></i> 1-Year Workmanship Guarantee</a>
+                <a href=/book class=hero-trust-item><i class="fas fa-tags text-amber-300" aria-hidden=true></i> $50 Loyalty Credit on Follow-Up Visits</a>
             </div>
         </div>
     </header>
@@ -589,31 +592,28 @@
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
             <div>
                 <div class="uppercase tracking-widest text-red-600 font-semibold mb-2">Meet Your Local Craftsman</div>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-4 sm:mb-6">Locally Owned & Operated</h2>
-                <div class="prose prose-lg text-gray-600 space-y-4">
-                    <p>AAA Handyman Services LLC is your trusted, neighborhood home repair companion based right here in Waterford, Michigan. Our team brings over 25 years of hands-on trade experience to homeowners and local businesses across Oakland County.</p>
-                    <p>Our commitment is simple — friendly communication, absolute reliability, and transparent flat-rate pricing. From drywall patching to deck staining, window adjustments to fixture replacements, our craftsmen treat your home like our own — and no job is ever too small!</p>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-4 sm:mb-6">Locally Owned &amp; Operated</h2>
+                <div class="prose prose-lg text-gray-600">
+                    <p>Based in Waterford, MI, AAA Handyman Services LLC brings over 25 years of hands-on trade experience to homeowners and local businesses across Oakland County. From prompt punch list repairs and drywall patches to carpentry and fixture updates, our team shows up on time, provides honest upfront flat rates, and backs every project with a 1-Year Workmanship Guarantee.</p>
                 </div>
-                <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="bg-gray-50 border border-gray-200/80 rounded-2xl p-3.5 text-center shadow-sm">
-                        <span class="block text-red-600 font-extrabold text-sm uppercase tracking-wider mb-1"><i class="fas fa-clock mr-1 text-xs" aria-hidden=true></i> Anytime</span>
-                        <p class="text-xs text-gray-600 leading-snug">Flexible scheduling &amp; 24/7 emergency response</p>
-                    </div>
-                    <div class="bg-gray-50 border border-gray-200/80 rounded-2xl p-3.5 text-center shadow-sm">
-                        <span class="block text-red-600 font-extrabold text-sm uppercase tracking-wider mb-1"><i class="fas fa-map-location-dot mr-1 text-xs" aria-hidden=true></i> Anywhere</span>
-                        <p class="text-xs text-gray-600 leading-snug">Full coverage across all Oakland County communities</p>
-                    </div>
-                    <div class="bg-gray-50 border border-gray-200/80 rounded-2xl p-3.5 text-center shadow-sm">
-                        <span class="block text-red-600 font-extrabold text-sm uppercase tracking-wider mb-1"><i class="fas fa-screwdriver-wrench mr-1 text-xs" aria-hidden=true></i> Anything</span>
-                        <p class="text-xs text-gray-600 leading-snug">No repair, assembly, or punch list item too small</p>
-                    </div>
-                </div>
-                <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-red-50 border-l-4 border-red-600 text-gray-800 text-sm sm:text-base italic">
-                    "When you call us, you get honest answers, upfront rates, and work backed by a 1-year guarantee. We're proud to serve our Oakland County neighbors."
-                    <span class="block not-italic font-bold text-blue-900 mt-2">— AAA Handyman Services LLC</span>
+                <div class="mt-6">
+                    <a href="/about" class="inline-flex items-center gap-2.5 font-bold text-red-600 hover:text-red-700 text-base transition group">
+                        <span>Read Our Story, Standards &amp; Policies on About</span>
+                        <i class="fas fa-arrow-right text-sm transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
             <div class=relative>
+                <img src="/.netlify/images?url=/logo-circular.png&amp;w=800&amp;fm=avif&amp;q=80" srcset="/.netlify/images?url=/logo-circular.png&amp;w=400&amp;fm=avif&amp;q=80 400w, /.netlify/images?url=/logo-circular.png&amp;w=640&amp;fm=avif&amp;q=80 640w, /.netlify/images?url=/logo-circular.png&amp;w=800&amp;fm=avif&amp;q=80 800w, /.netlify/images?url=/logo-circular.png&amp;w=1200&amp;fm=avif&amp;q=80 1200w" sizes="(max-width: 496px) calc(100vw - 3rem), 448px" width=448 height=448 loading=lazy decoding=async alt="AAA Handyman Services LLC Circular Logo" class="rounded-full border-[3px] border-red-600 shadow-2xl w-full max-w-md mx-auto">
+                <div class="absolute -bottom-6 left-4 sm:-left-6 bg-white p-4 sm:p-6 rounded-3xl shadow-xl border-2 border-blue-900">
+                    <div class="flex items-center gap-4">
+                        <div class="text-3xl sm:text-5xl font-bold text-red-600">25+</div>
+                        <div class="text-xs sm:text-sm leading-tight font-semibold text-gray-900">Years Local<br>Trade Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
                 <img src="/.netlify/images?url=/logo-circular.png&amp;w=800&amp;fm=avif&amp;q=80" srcset="/.netlify/images?url=/logo-circular.png&amp;w=400&amp;fm=avif&amp;q=80 400w, /.netlify/images?url=/logo-circular.png&amp;w=640&amp;fm=avif&amp;q=80 640w, /.netlify/images?url=/logo-circular.png&amp;w=800&amp;fm=avif&amp;q=80 800w, /.netlify/images?url=/logo-circular.png&amp;w=1200&amp;fm=avif&amp;q=80 1200w" sizes="(max-width: 496px) calc(100vw - 3rem), 448px" width=448 height=448 loading=lazy decoding=async alt="AAA Handyman Services LLC Circular Logo" class="rounded-full border-[3px] border-red-600 shadow-2xl w-full max-w-md mx-auto">
                 <div class="absolute -bottom-6 left-4 sm:-left-6 bg-white p-4 sm:p-6 rounded-3xl shadow-xl border-2 border-blue-900">
                     <div class="flex items-center gap-4">
@@ -1611,7 +1611,7 @@
                                 <span>How quickly can I get an estimate and scheduled visit?</span>
                                 <i class="faq-item__chevron fas fa-chevron-down text-sm shrink-0" aria-hidden=true></i>
                             </summary>
-                            <div class=faq-item__answer>We typically respond to online estimate requests and AI photo estimates within one hour during standard business hours (Monday–Friday 9 a.m.–6 p.m., Saturday 10 a.m.–5 p.m.). Most standard service appointments can be scheduled within a few business days, with same-day emergency options available.</div>
+                            <div class=faq-item__answer>We typically respond to online estimate requests and AI photo estimates within one hour during standard business hours (Monday–Friday, 9:00 AM–6:00 PM; Saturday, 10:00 AM–5:00 PM). Most standard service appointments can be scheduled within a few business days, with same-day emergency options available.</div>
                         </details>
                     </div>
                 </details>
@@ -1620,7 +1620,7 @@
     </section>
     <div class="max-w-7xl mx-auto px-6 mb-4">
         <div class="availability-banner text-center bg-blue-900 text-white py-12 px-8 sm:py-20 sm:px-16 rounded-3xl">
-            <p class="text-xl sm:text-2xl md:text-3xl font-medium">Available Monday–Friday, 9 a.m.–6 p.m.; Saturday, 10 a.m.–5 p.m.</p>
+            <p class="text-xl sm:text-2xl md:text-3xl font-medium">Available Monday–Friday, 9:00 AM–6:00 PM; Saturday, 10:00 AM–5:00 PM</p>
             <p class="mt-6 text-base sm:text-lg md:text-xl opacity-90"><span class=flash-siren aria-hidden=true><i class="fas fa-triangle-exclamation" aria-hidden=true></i></span> <a href=/emergency class="underline underline-offset-4 hover:text-white transition">After-Hours Emergency Services Available</a> — Upfront flat rates &amp; transparent hourly pricing • No job too small!</p>
         </div>
     </div>
@@ -1657,7 +1657,7 @@
                         <li><a href=tel:+12483853432 class="inline-flex items-center gap-3 hover:text-white transition"><i class="fas fa-phone text-green-500 w-4 text-center" aria-hidden=true></i>(248) 385-3432</a></li>
                         <li><a href=mailto:contact@aaahandyman.services class="inline-flex items-center gap-3 hover:text-white transition break-all"><i class="fas fa-envelope text-blue-500 w-4 text-center" aria-hidden=true></i>contact@aaahandyman.services</a></li>
                         <li class="flex items-center justify-center md:justify-start gap-3"><i class="fas fa-map-marker-alt text-red-500 w-4 text-center" aria-hidden=true></i>Waterford, MI · Oakland County</li>
-                        <li class="footer-hours flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-1.5 md:gap-3"><i class="fas fa-clock text-amber-400 w-4 md:mt-1 text-center" aria-hidden="true"></i><span class="text-center md:text-left">Mon&ndash;Fri: 9 a.m.&ndash;6 p.m.<br>Sat: 10 a.m.&ndash;5 p.m.<br>Sun: Closed (24/7 Emergency Services Available)</span></li>
+                        <li class="footer-hours flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start gap-1.5 md:gap-3"><i class="fas fa-clock text-amber-400 w-4 md:mt-1 text-center" aria-hidden="true"></i><span class="text-center md:text-left">Mon&ndash;Fri: 9:00 AM&ndash;6:00 PM<br>Sat: 10:00 AM&ndash;5:00 PM<br>Sun: Closed (24/7 Emergency Services Available)</span></li>
                     </ul>
                     <a href=/book data-plain-booking-link class="mt-5 inline-flex items-center gap-3 text-sm hover:text-white transition"><i class="fas fa-calendar-check text-yellow-500 w-4 text-center" aria-hidden=true></i>Book Online Now</a>
                 </div>

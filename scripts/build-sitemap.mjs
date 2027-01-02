@@ -14,6 +14,7 @@ const currentDate = new Date().toISOString().split('T')[0];
 
 const staticPages = [
   { path: '', priority: '1.0', changefreq: 'monthly' },
+  { path: 'about', priority: '0.8', changefreq: 'monthly' },
   { path: 'rates', priority: '0.8', changefreq: 'monthly' },
   { path: 'services', priority: '0.9', changefreq: 'monthly' },
   { path: 'service-areas', priority: '0.8', changefreq: 'monthly' },
